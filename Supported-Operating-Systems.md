@@ -5,4 +5,7 @@ Code needs to support Windows 7 and higher. There can be cases where features "l
 
 # Unix
 For the code which is presently cross platform, we support the following distributions:
-* Ubuntu 14.04 LTS 
+* Ubuntu 14.04 LTS
+
+# OSX
+We plan to target OSX Mavericks (10.10) and above for OSX specific code.
