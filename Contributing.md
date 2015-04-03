@@ -60,7 +60,7 @@ Please review [Breaking Changes](Breaking Changes) before making changes. Please
 
 Typos
 -----
-Typos are embarrassing! We will acept most PRs that fix typos. In order to make it easier to review your PR, please focus on a given component with your fixes or on one type of typo across the entire repository. If it's going to take 30 mins to review your PR, then we will probably ask you to chunk it up.
+Typos are embarrassing! We will accept most PRs that fix typos. In order to make it easier to review your PR, please focus on a given component with your fixes or on one type of typo across the entire repository. If it's going to take 30 mins to review your PR, then we will probably ask you to chunk it up.
 
 Coding Style Changes
 --------------------
