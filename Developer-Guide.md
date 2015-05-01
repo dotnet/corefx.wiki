@@ -8,7 +8,7 @@ Visual Studio 2013 (Update 3 or later) or Visual Studio 2015 (Preview or later) 
 
 The following free downloads are compatible:
 * [Visual Studio Community 2013 (with Update 3)](http://www.visualstudio.com/en-us/visual-studio-community-vs.aspx)
-* [Visual Studio Ultimate 2015 Preview](http://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs)
+* [Visual Studio Enterprise 2015 RC](http://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs)
 
 ## Building From the Command Line
 
