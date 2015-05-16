@@ -17,5 +17,7 @@
  * Code Organization
     * [[Cross Platform Code Guidelines]]
     * [[Structuring Interop Code]]
+ * Cross Platform
+    * [[Building On Unix]]
 * [[Issue Guide]]
 * [[Pull Request Guide]]
