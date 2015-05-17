@@ -2,7 +2,7 @@
 ## Build Instructions
 CoreFx can be built using the cross-platform branch of MSBuild on top of current CI builds of Mono. These instructions have been validated on 15.04 and 12.04.
 ### Installing Mono
-_Instructions are taken from http://www.mono-project.com/docs/getting-started/install/linux/ and http://www.mono-project.com/docs/getting-started/install/linux/ci-packages/._
+_Mono installation instructions are taken from http://www.mono-project.com/docs/getting-started/install/linux/ and http://www.mono-project.com/docs/getting-started/install/linux/ci-packages/._
 
 Add Mono key and package sources.
 ```
@@ -15,10 +15,9 @@ Install a recent Mono build and the PCL reference assemblies. (_This instruction
 ```
 sudo apt-get install mono-snapshot-latest referenceassemblies-pcl
 ```
-Switch to the mono snapshot build and symlink the PCL reference assemblies into the snapshot build folder.
+Switch to the mono snapshot build.
 ```
 . mono-snapshot mono
-sudo ln -s /usr/lib/mono/xbuild-frameworks/.NETPortable/ $MONO_PREFIX/lib/mono/xbuild-frameworks/
 ```
 ### Building xplat MSBuild
 Clone MSBuild, install dependencies, then build. (This step will be replaced by a package dependency soon)
@@ -32,14 +31,23 @@ perl build.pl
 Clone CoreFx if you haven't already, and set the following workaround.
 ```
 git clone https://github.com/dotnet/corefx.git
+```
+Build via script if MSBuild is relative to your corefx enlistment as so `../MSBuild`.
+```
+./build.sh
+```
+_OR_ build manually, changing the paths to match where you've cloned MSBuild/CoreFx.
+```
 export MONO29679=1
-```
-Build, changing the paths to match where you've cloned MSBuild/CoreFx.
-```
+export ReferenceAssemblyRoot=/usr/lib/mono/xbuild-frameworks
 mono ~/repos/msbuild/bin/Unix/Debug-MONO/MSBuild.exe -t:Build -fl "-flp:LogFile=msbuild-corefx.log;V=diag;" -p:Configuration=Linux_Debug -p:UseRoslynCompiler=true ~/repos/corefx/build.proj
 ``` 
 ## Known Issues
-PCL reference assemblies and targets are not installed by default. They also are not available for snapshot builds, and must be copied or linked in. The instructions above link the PCL folder in the right place. If you are seeing errors like the following you likely either have not installed the package or haven't linked it properly.
+PCL reference assemblies and targets are not installed by default. They also are not available for snapshot builds, and must be copied, linked in, or use the ReferenceAssemblyRoot override. The instructions above show the root override, the following is how to link the PCL folder in the right place.
+```
+sudo ln -s /usr/lib/mono/xbuild-frameworks/.NETPortable/ $MONO_PREFIX/lib/mono/xbuild-frameworks/
+```
+If you are seeing errors like the following you likely either have not installed the package or haven't linked it properly.
 ```
 warning MSB3252: The currently targeted framework ".NETPortable,Version=v4.5,Profile=Profile7" does not include the referenced assembly
 MSB3644: The reference assemblies for framework ".NETPortable,Version=v4.5,Profile=Profile7" were not found.
