@@ -19,29 +19,16 @@ Switch to the mono snapshot build.
 ```
 . mono-snapshot mono
 ```
-### Building xplat MSBuild
-Clone MSBuild, install dependencies, then build. (This step will be replaced by a package dependency soon)
-```
-git clone https://github.com/microsoft/msbuild.git
-git checkout xplat
-sudo apt-get install curl perl
-perl build.pl
-```
 ### Building CoreFx
 Clone CoreFx if you haven't already, and set the following workaround.
 ```
 git clone https://github.com/dotnet/corefx.git
 ```
-Build via script if MSBuild is relative to your corefx enlistment as so `../MSBuild`.
+Install curl if you haven't, and build using the build.sh script.
 ```
+sudo apt-get install curl
 ./build.sh
 ```
-_OR_ build manually, changing the paths to match where you've cloned MSBuild/CoreFx.
-```
-export MONO29679=1
-export ReferenceAssemblyRoot=/usr/lib/mono/xbuild-frameworks
-mono ~/repos/msbuild/bin/Unix/Debug-MONO/MSBuild.exe -t:Build -fl "-flp:LogFile=msbuild-corefx.log;V=diag;" -p:Configuration=Linux_Debug -p:UseRoslynCompiler=true ~/repos/corefx/build.proj
-``` 
 ## Known Issues
 PCL reference assemblies and targets are not installed by default. They also are not available for snapshot builds, and must be copied, linked in, or use the ReferenceAssemblyRoot override. The instructions above show the root override, the following is how to link the PCL folder in the right place.
 ```
