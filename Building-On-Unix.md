@@ -20,13 +20,10 @@ Switch to the mono snapshot build.
 . mono-snapshot mono
 ```
 ### Building CoreFx
-Clone CoreFx if you haven't already, and set the following workaround.
+Clone CoreFx if you haven't already, and build.
 ```
 git clone https://github.com/dotnet/corefx.git
-```
-Install curl if you haven't, and build using the build.sh script.
-```
-sudo apt-get install curl
+cd corefx
 ./build.sh
 ```
 ## Known Issues
