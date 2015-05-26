@@ -1,9 +1,9 @@
 # General Information
-CoreFx can be built on top of current CI builds or sources of Mono. It builds using MSBuild and Roslyn and requires certain fixes that have not yet made it to public builds.
+CoreFx can be built on top of current CI builds or sources of Mono. It builds using MSBuild and Roslyn and requires changes that have not yet made it to official released builds.
 # Building CoreFx on Ubuntu
 These instructions have been validated on 15.04, 14.04, and 12.04.
 
-* Install Mono CI build or clone and build Mono directly
+* Install a [Mono CI build](https://github.com/dotnet/corefx/wiki/Building-On-Unix#installing-mono-packages) or clone and [build/install Mono directly](http://www.mono-project.com/docs/compiling-mono/linux/)
 * Clone CoreFx if you haven't already, and build.
 
 ```
@@ -12,7 +12,8 @@ cd corefx
 ./build.sh
 ```
 # Building CoreFx on Mac (Darwin)
-* Clone and build Mono directly
+These instructions have been validated on 10.10 (Yosemite)
+* Clone and [build/install Mono directly](http://www.mono-project.com/docs/compiling-mono/mac/)
 * Clone CoreFx if you haven't already, and build.
 
 ```
@@ -20,9 +21,10 @@ git clone https://github.com/dotnet/corefx.git
 cd corefx
 ./build.sh
 ```
-### Installing Mono
+# Installing Mono Packages
 _Mono installation instructions are taken from http://www.mono-project.com/docs/getting-started/install/linux/ and http://www.mono-project.com/docs/getting-started/install/linux/ci-packages/._
 
+## Ubuntu instructions
 Add Mono key and package sources.
 ```
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
@@ -30,7 +32,7 @@ echo "deb http://download.mono-project.com/repo/debian wheezy main" | sudo tee /
 echo "deb http://jenkins.mono-project.com/repo/debian sid main" | sudo tee /etc/apt/sources.list.d/mono-jenkins.list
 sudo apt-get update
 ```
-Install a recent Mono build and the PCL reference assemblies. (_This instruction installs latest. To see available Mono builds, use `apt-cache search mono-snapshot`_)
+Install a recent (CI) Mono build and the PCL reference assemblies. (_This instruction installs latest. To see available Mono builds, use `apt-cache search mono-snapshot`_)
 ```
 sudo apt-get install mono-snapshot-latest referenceassemblies-pcl
 ```
@@ -38,8 +40,6 @@ Switch to the mono snapshot build.
 ```
 . mono-snapshot mono
 ```
-
-### Building Mono
 
 # Known Issues
 PCL reference assemblies and targets are not installed by default. They also are not available for snapshot builds, and must be copied, linked in, or use the ReferenceAssemblyRoot override. The instructions above show the root override, the following is how to link the PCL folder in the right place.
