@@ -19,5 +19,7 @@
     * [[Structuring Interop Code]]
  * Cross Platform
     * [[Building On Unix]]
+       * [Ubuntu](https://github.com/dotnet/corefx/wiki/Building-On-Unix#building-corefx-on-ubuntu)
+       * [Mac](https://github.com/dotnet/corefx/wiki/Building-On-Unix#building-corefx-on-mac-darwin)
 * [[Issue Guide]]
 * [[Pull Request Guide]]
