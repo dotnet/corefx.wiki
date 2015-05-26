@@ -1,6 +1,25 @@
+# General Information
+CoreFx can be built on top of current CI builds or sources of Mono. It builds using MSBuild and Roslyn and requires certain fixes that have not yet made it to public builds.
 # Building CoreFx on Ubuntu
-## Build Instructions
-CoreFx can be built using the cross-platform branch of MSBuild on top of current CI builds of Mono. These instructions have been validated on 15.04 and 12.04.
+These instructions have been validated on 15.04, 14.04, and 12.04.
+
+* Install Mono CI build or clone and build Mono directly
+* Clone CoreFx if you haven't already, and build.
+
+```
+git clone https://github.com/dotnet/corefx.git
+cd corefx
+./build.sh
+```
+# Building CoreFx on Mac (Darwin)
+* Clone and build Mono directly
+* Clone CoreFx if you haven't already, and build.
+
+```
+git clone https://github.com/dotnet/corefx.git
+cd corefx
+./build.sh
+```
 ### Installing Mono
 _Mono installation instructions are taken from http://www.mono-project.com/docs/getting-started/install/linux/ and http://www.mono-project.com/docs/getting-started/install/linux/ci-packages/._
 
@@ -19,14 +38,10 @@ Switch to the mono snapshot build.
 ```
 . mono-snapshot mono
 ```
-### Building CoreFx
-Clone CoreFx if you haven't already, and build.
-```
-git clone https://github.com/dotnet/corefx.git
-cd corefx
-./build.sh
-```
-## Known Issues
+
+### Building Mono
+
+# Known Issues
 PCL reference assemblies and targets are not installed by default. They also are not available for snapshot builds, and must be copied, linked in, or use the ReferenceAssemblyRoot override. The instructions above show the root override, the following is how to link the PCL folder in the right place.
 ```
 sudo ln -s /usr/lib/mono/xbuild-frameworks/.NETPortable/ $MONO_PREFIX/lib/mono/xbuild-frameworks/
