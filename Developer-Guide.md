@@ -33,6 +33,11 @@ project, e.g.:
 cd src\System.Collections.Immutable\tests
 msbuild /t:BuildAndTest (or /t:Test to just re-run the tests)
 ```
+It is possible to pass parameters to the underlying xunit runner via the `XunitOptions` parameter, e.g.:
+````
+msbuild /t:Test "/p:XunitOptions=-class Test.ClassUnderTests -notrait category=outerloop"
+````
+
 In some test directories there may be multiple test projects or directories so you may need to specify the specific test project to get it to build and run the tests.
 
 ### Running tests from Visual Studio
