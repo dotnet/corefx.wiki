@@ -1,3 +1,6 @@
+Branching Guide
+===============
+
 We will have the following branches in the corefx repository:
 
 * **master**
