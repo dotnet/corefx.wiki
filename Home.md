@@ -1,7 +1,20 @@
-This is the developer wiki for .NET Core Framework repository. It covers the following topics:
+The .NET Core project does not use GitHub Wikis, but includes [documentation](https://github.com/dotnet/corefx/blob/master/Documentation/README.md) in the repo. We use the repo to enable the [GitHub Flow](https://guides.github.com/introduction/flow/index.html) on documentation, which the wiki does not provide. 
 
-* How to work with us
-* How we'd like contributions to be made
-* What coding guidelines we follow
+Check out the following links to find helpful information about the .NET Core product and for contributing to and using the code in the repo.
 
-You can browse the wiki by selecting topics from the sidebar on the right.
+### Learn about .NET Core
+
+- [.NET Core documentation](http://dotnet.readthedocs.org)
+- [Book of the Runtime](https://github.com/dotnet/coreclr/tree/master/Documentation#book-of-the-runtime)
+
+### .NET Core contributor info
+
+- [Project priorities](https://github.com/dotnet/coreclr/blob/master/Documentation/project-priorities.md)
+- [Contribution guidelines](https://github.com/dotnet/corefx/blob/master/Documentation/contributing.md)
+
+### Using .NET Core repo:
+
+- [Build the repository](https://github.com/dotnet/corefx/blob/master/Documentation/developer-guide.md)
+- [Use .NET Core](https://github.com/dotnet/coreclr/blob/master/Documentation#get-net-core)
+- [Repo documentation](https://github.com/dotnet/corefx/blob/master/Documentation)
+
