@@ -14,7 +14,7 @@ Check out the following links to find helpful information about the .NET Core pr
 
 ### Using .NET Core repo:
 
-- [Build the repository](https://github.com/dotnet/corefx/blob/master/Documentation/developer-guide.md)
+- [Build the repository](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md)
 - [Use .NET Core](https://github.com/dotnet/coreclr/blob/master/Documentation#get-net-core)
 - [Repo documentation](https://github.com/dotnet/corefx/blob/master/Documentation)
 
