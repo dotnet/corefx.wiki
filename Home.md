@@ -9,8 +9,8 @@ Check out the following links to find helpful information about the .NET Core pr
 
 ### .NET Core contributor info
 
-- [Project priorities](https://github.com/dotnet/coreclr/blob/master/Documentation/project-priorities.md)
-- [Contribution guidelines](https://github.com/dotnet/corefx/blob/master/Documentation/contributing.md)
+- [Project priorities](https://github.com/dotnet/coreclr/blob/master/Documentation/project-docs/project-priorities.md)
+- [Contribution guidelines](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/contributing.md)
 
 ### Using .NET Core repo:
 
