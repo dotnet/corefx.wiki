@@ -5,7 +5,7 @@ Check out the following links to find helpful information about the .NET Core pr
 ### Learn about .NET Core
 
 - [Getting started with .NET Core](http://dotnet.github.io/core/)
-- [.NET Core documentation](http://dotnet.readthedocs.org)
+- [.NET Core documentation](http://dotnet.github.io/docs/index.html)
 - [Book of the Runtime](https://github.com/dotnet/coreclr/tree/master/Documentation#book-of-the-runtime)
 
 ### .NET Core contributor info
