@@ -7,7 +7,9 @@ Once the docs are finalized, we will move them into CoreFX repo and we will make
 
 Feel free to create sub-pages as necessary, please try to link them/make them reachable from this page, so that we can eventually just "copy-paste" the content into CoreFX [README.md](https://github.com/dotnet/corefx/blob/master/README.md), without larger restructuring/redesign of the navigation layout. It is fine to leave TODOs and intermittent notes/ideas in all pages now.
 
-## <SKELETON TO KICK OFF>
+Below is a skeleton to start filling out content.
+
+## NEW CONTRIBUTOR INFORMATION
 
 
 **.NET Core**
