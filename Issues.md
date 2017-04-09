@@ -1,4 +1,8 @@
-### Existing docs (may need updates)
+Read first **[Motivation, goals, rules](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#motivation-goals-rules)**
+
+### Existing docs
+
+They docs may need updates:
   * [CoreFX repo issue guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md)
   * [How we triage](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/triage.md)
 
