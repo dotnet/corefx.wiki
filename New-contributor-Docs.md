@@ -11,87 +11,13 @@ Below is a skeleton to start filling out content.
 
 # NEW CONTRIBUTOR INFORMATION
 
-
-
-## .NET Core
-  * Releases: https://github.com/dotnet/core/tree/master/release-notes
-  * Road map - https://github.com/dotnet/core/blob/master/roadmap.md
-  * How to use (with VS, VS Code, command-line) - https://github.com/dotnet/core/#get-started
-  * Deploying apps - https://docs.microsoft.com/en-us/dotnet/articles/core/preview3/deploying/
-  * .NET documentation - https://docs.microsoft.com/en-us/dotnet/
-
-
-
 ## Issues
 
-Existing docs:
-  * [CoreFX repo issue guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md)
-  * [How we triage](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/triage.md)
-
-New content:
-  * Issue guide
-    * .NET Core product areas, various repos - https://github.com/dotnet/core/blob/master/README.md
-      * Note: Setup lives in CLI repo (not core-setup)
-  * API review process
-    * Adding APIs is hard: see HashCode example: https://twitter.com/terrajobst/status/799428189386747904
-
-
+See separate page: [[Issues]]
 
 ## Contributions
 
-Existing docs:
-* [Contributing Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/contributing.md)
-* [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md)
-
-New content:
-
-Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
-
-  * QUERY [is:issue is:open label:up-for-grabs no:assignee -label:api-needs-work](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Aup-for-grabs%20-label%3Aapi-needs-work%20no%3Aassignee)
-    * TODO: Point to [label:easy](https://github.com/dotnet/corefx/labels/easy)
-    * TODO: Point to ["add tests" issues](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Aup-for-grabs%20label%3A%22test%20enhancement%22)
-  * Enlist + GitHub usage + Prereqs
-    * sync.cmd
-    * uCRT: https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites
-    * GitHub usage help (MS): http://aka.ms/GitHelp
-  * CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
-    * The repo contains the source for each of the assemblies that comprises .NET Core.  Each ```Microsoft.*``` or ```System.*``` folder under [src](https://github.com/dotnet/corefx/tree/master/src) represents an individual library.  Each such folder may contain a ```ref``` folder, which contains the source representing the "contract" or "reference assembly" for that library.  It may also contain a ```src``` folder, which contains the source for some or all of the implementation for that library (some implementation may live in System.Private.Corelib in the [coreclr repo](https://github.com/dotnet/coreclr), with the build tooling generating type forwards from the library assembly to System.Private.Corelib.)
-    * It may also contain a ```test``` folder containing the tests associated with that library, whether the implementation source lives in corefx or in coreclr.
-  * Small change
-    * What kind of changes - LINK
-      * up for grabs / wishlist / 2.0.0 / simple - https://github.com/dotnet/corefx/issues/15663#issuecomment-276732806
-      * Add:
-        * Decisions to take / reject changes: https://github.com/dotnet/corefx/issues/6351#issuecomment-267779077
-        * Breaking changes: https://github.com/dotnet/coreclr/pull/8415#issuecomment-264267267
-          * Note: Was tweeted: https://twitter.com/matthewwarren/status/805711973467955200
-    * How to build - build.cmd
-    * How to run tests
-      * How to debug test failure
-        * msbuild /t:test /p:testdebugger=devenv.exe
-        * msbuild /t:test /p:testdebugger=c:\debuggers\windbg.exe
-      * How to rerun specific test
-      * How to run Outerloop tets
-    * How to submit PR
-      * General rules (titles, what kind of changes, don't mix changes, coding style)
-      * @dotnet-bot docs
-  * Expose API in CoreFX
-      * Note: http://aka.ms/api-review LINK is used in file licenses
-    * Add it for netcore20 (latest)
-    * How to add tests
-  * Expose API across CoreCLR/CoreFX
-    * Where to put tests
-    * How to run tests
-    * Exposing API: [#16996](https://github.com/dotnet/corefx/pull/16996) (Reflection.Emit)
-    * Magic: (JanK) https://github.com/dotnet/corefx/pull/14396#issuecomment-267440477
-  * Advanced changes
-    * Expose API only on Windows/Linux -- use Registry example?
-    * Documentation changes
-    * Desktop tests
-    * Perf tests
-      * https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/performance-tests.md
-       * How to add them: https://github.com/dotnet/corefx/pull/7152
-
-
+See separate page: [[Contributions]]
 
 ## Random useful stuff
 
