@@ -27,6 +27,7 @@ Below is a skeleton to start filling out content.
     * Adding APIs is hard: HashCode: https://twitter.com/terrajobst/status/799428189386747904
 
 **Contributions**
+
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
 
   * QUERY [is:issue is:open label:up-for-grabs no:assignee -label:api-needs-work](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Aup-for-grabs%20-label%3Aapi-needs-work%20no%3Aassignee)
@@ -60,7 +61,7 @@ Use parts of first-time Roslyn contribution blog post - [part1](https://blog.dec
   * Expose API across CoreCLR/CoreFX
     * Where to put tests
     * How to run tests
-    * Exposing API: #16996 (Reflection.Emit)
+    * Exposing API: [#16996](https://github.com/dotnet/corefx/pull/16996) (Reflection.Emit)
     * Magic: (JanK) https://github.com/dotnet/corefx/pull/14396#issuecomment-267440477
   * Advanced changes
     * Expose API only on Windows/Linux -- use Registry example?
@@ -76,8 +77,8 @@ Use parts of first-time Roslyn contribution blog post - [part1](https://blog.dec
     * Linux
     * Mac
   * How to investigate perf
-    * Production level profiling (e.g. needed in #13837)
-    * Memory analysis (GC happens too often) (e.g. needed in #14008)
+    * Production level profiling (e.g. needed in [#13837](https://github.com/dotnet/corefx/issues/13837))
+    * Memory analysis (GC happens too often) (e.g. needed in [#14008](https://github.com/dotnet/corefx/issues/14008))
     * https://github.com/dotnet/BenchmarkDotNet
     * Perf Analysis on .NET Core on Windows - [Vance's blog post](https://blogs.msdn.microsoft.com/vancem/2016/11/02/performance-analysis-on-net-core-applications-with-perfview-on-windows/)
     * Collecting perf data on .NET Core on Linux - [Vance's blog post](https://blogs.msdn.microsoft.com/vancem/2016/10/07/collecting-performance-data-on-linux-using-perfcollect-and-perfview/)
