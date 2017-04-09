@@ -9,24 +9,29 @@ Feel free to create sub-pages as necessary, please try to link them/make them re
 
 Below is a skeleton to start filling out content.
 
-## NEW CONTRIBUTOR INFORMATION
+# NEW CONTRIBUTOR INFORMATION
 
 
-**.NET Core**
+## .NET Core
   * Releases: https://github.com/dotnet/core/tree/master/release-notes
   * Road map - https://github.com/dotnet/core/blob/master/roadmap.md
   * How to use (with VS, VS Code, command-line) - https://github.com/dotnet/core/#get-started
   * Deploying apps - https://docs.microsoft.com/en-us/dotnet/articles/core/preview3/deploying/
   * .NET documentation - https://docs.microsoft.com/en-us/dotnet/
 
-**Issues**
+## Issues
   * Issue guide
-    * Issue areas - https://github.com/dotnet/core/
-    * Setup lives in CLI repo (not core-setup)
+    * .NET Core product areas, various repos - https://github.com/dotnet/core/blob/master/README.md
+      * Note: Setup lives in CLI repo (not core-setup)
+    * [CoreFX repo issue guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md)
   * API review process
-    * Adding APIs is hard: HashCode: https://twitter.com/terrajobst/status/799428189386747904
+    * Adding APIs is hard: see HashCode example: https://twitter.com/terrajobst/status/799428189386747904
 
-**Contributions**
+## Contributions
+
+Existing docs:
+* [Contributing Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/contributing.md)
+* [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md)
 
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
 
@@ -71,7 +76,8 @@ Use parts of first-time Roslyn contribution blog post - [part1](https://blog.dec
       * https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/performance-tests.md
        * How to add them: https://github.com/dotnet/corefx/pull/7152
 
-**Random useful**
+## Random useful stuff
+
   * How to debug (VS, VS Code, windbg)
     * Mixed mode
     * Linux
