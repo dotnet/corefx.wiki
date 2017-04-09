@@ -2,4 +2,4 @@
 
 [[New contributor Docs]]
 * [[Issues]]
-* [[Contributing]]
+* [[Contributions]]
