@@ -1,13 +1,21 @@
-Part of [[New contributor Docs]]
+Part of [[New contributor Docs]], read first **[Motivation, goals, rules](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#motivation-goals-rules)**
 
-### Existing docs
+### Main page section content
+
+This text will replace [Contributing Guide](https://github.com/dotnet/corefx/blob/master/README.md#contributing-guide) section on main page:
+
+TODO
+
+# Notes, ideas
+
+## Existing docs
 
 May need updates or to be entirely replaced
 
 * [Contributing Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/contributing.md)
 * [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md)
 
-New content:
+## New content ideas
 
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
 
