@@ -62,3 +62,5 @@ Use parts of first-time Roslyn contribution blog post - [part1](https://blog.dec
     * Perf tests
       * https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/performance-tests.md
        * How to add them: https://github.com/dotnet/corefx/pull/7152
+
+See also [Random useful stuff](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#random-useful-stuff)
