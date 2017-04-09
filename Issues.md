@@ -1,12 +1,22 @@
 Part of [[New contributor Docs]], read first **[Motivation, goals, rules](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#motivation-goals-rules)**
 
-### Existing docs
+### Main page section content
 
-They docs may need updates:
+This text will replace [Issue Guide](https://github.com/dotnet/corefx/blob/master/README.md#issue-guide) section on main page:
+
+TODO
+
+# Notes, ideas
+
+Some of them might flow into the main page section, some of them may form new documentation pages linked from the main page section or from other docs.
+
+## Existing docs
+
+These docs may need updates:
   * [CoreFX repo issue guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md)
   * [How we triage](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/triage.md)
 
-### New content ideas
+## New content ideas
   * Issue guide
     * .NET Core product areas, various repos - https://github.com/dotnet/core/blob/master/README.md
       * Note: Setup lives in CLI repo (not core-setup)
