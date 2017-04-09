@@ -12,6 +12,7 @@ Below is a skeleton to start filling out content.
 # NEW CONTRIBUTOR INFORMATION
 
 
+
 ## .NET Core
   * Releases: https://github.com/dotnet/core/tree/master/release-notes
   * Road map - https://github.com/dotnet/core/blob/master/roadmap.md
@@ -19,19 +20,30 @@ Below is a skeleton to start filling out content.
   * Deploying apps - https://docs.microsoft.com/en-us/dotnet/articles/core/preview3/deploying/
   * .NET documentation - https://docs.microsoft.com/en-us/dotnet/
 
+
+
 ## Issues
+
+Existing docs:
+  * [CoreFX repo issue guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md)
+  * [How we triage](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/triage.md)
+
+New content:
   * Issue guide
     * .NET Core product areas, various repos - https://github.com/dotnet/core/blob/master/README.md
       * Note: Setup lives in CLI repo (not core-setup)
-    * [CoreFX repo issue guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md)
   * API review process
     * Adding APIs is hard: see HashCode example: https://twitter.com/terrajobst/status/799428189386747904
+
+
 
 ## Contributions
 
 Existing docs:
 * [Contributing Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/contributing.md)
 * [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md)
+
+New content:
 
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
 
@@ -42,6 +54,9 @@ Use parts of first-time Roslyn contribution blog post - [part1](https://blog.dec
     * sync.cmd
     * uCRT: https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites
     * GitHub usage help (MS): http://aka.ms/GitHelp
+  * CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
+    * The repo contains the source for each of the assemblies that comprises .NET Core.  Each ```Microsoft.*``` or ```System.*``` folder under [src](https://github.com/dotnet/corefx/tree/master/src) represents an individual library.  Each such folder may contain a ```ref``` folder, which contains the source representing the "contract" or "reference assembly" for that library.  It may also contain a ```src``` folder, which contains the source for some or all of the implementation for that library (some implementation may live in System.Private.Corelib in the [coreclr repo](https://github.com/dotnet/coreclr), with the build tooling generating type forwards from the library assembly to System.Private.Corelib.)
+    * It may also contain a ```test``` folder containing the tests associated with that library, whether the implementation source lives in corefx or in coreclr.
   * Small change
     * What kind of changes - LINK
       * up for grabs / wishlist / 2.0.0 / simple - https://github.com/dotnet/corefx/issues/15663#issuecomment-276732806
@@ -75,6 +90,8 @@ Use parts of first-time Roslyn contribution blog post - [part1](https://blog.dec
     * Perf tests
       * https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/performance-tests.md
        * How to add them: https://github.com/dotnet/corefx/pull/7152
+
+
 
 ## Random useful stuff
 
