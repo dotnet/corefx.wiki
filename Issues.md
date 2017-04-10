@@ -22,3 +22,4 @@ These docs may need updates:
       * Note: Setup lives in CLI repo (not core-setup)
   * API review process
     * Adding APIs is hard: see HashCode example: https://twitter.com/terrajobst/status/799428189386747904
+    * Which APIs belong / don't belong into CoreFX: https://github.com/dotnet/corefx/issues/18159#issuecomment-293105964
