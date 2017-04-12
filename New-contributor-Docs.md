@@ -15,7 +15,7 @@ Below is a skeleton to start filling out content.
 
 See separate page: [[Issues]]
 
-## Contributions
+## Code Contributions
 
 See separate page: [[Contributions]]
 
