@@ -1,12 +1,12 @@
 # Setting Up
 
-This page describes the neccesary steps for setting up your environment in order to be able to make contributions to the repository.
+This page describes the necessary steps for setting up your environment in order to be able to make contributions to the repository.
 
 ## Installing the necessary workloads
 
 If you have not installed Visual studio yet, please do so by following the instructions provided here: [Visual Studio Installer](https://docs.microsoft.com/en-us/visualstudio/install/install-visual-studio) and install the required workloads as described in the [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).
 
-For enviromant specific requirements please refer to the following:
+For environment specific requirements please refer to the following:
 [Windows](https://github.com/dotnet/corefx/blob/master/Documentation/building/windows-instructions.md). 
 [Linux](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md).
 [OSX](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md).
@@ -19,12 +19,12 @@ If you have already install Visual Studio modify the installed workloads by foll
 ## Checking out the code
 
 ### Fork the repository
-Once you have setup your environmnet it is time to check out the code.
+Once you have setup your environment it is time to check out the code.
 From the projects [home page](https://github.com/dotnet/corefx) create a fork
  
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/1-Fork.png)
 
-This will create a fork of the repository in your personal github account.
+This will create a fork of the repository in your personal Github account.
 ### Clone the repository
 
 Navigate to the repository under your account, select Clone or download and copy the repository location.
@@ -37,7 +37,7 @@ It will look something like this:
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/3-Clone.png)
 
-It will take a while to downlaod to download but in the end you should see a succes message like this:
+It will take a while to download but in the end you should see a success message like this:
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/4-Clone.png)
 
@@ -50,22 +50,22 @@ If you want to get started quickly from a visual studio command prompt navigate 
 
 ![](https://github.com/haralabidis/FirstTimeContributors/blob/master/Assets/5-VSCommand.png?raw=true)
 
-###Clean
+### Clean
 clean - Cleans up the binary output and optionally the working directory (-all)  
 
 `It will look like C:\Users\Patrick\corefx>clean
 `  
-###Sync
+### Sync
 sync - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc)  
 
 `It will look like C:\Users\Patrick\corefx>sync
 `  
-###Build
+### Build
 build - Builds the shipping libraries in corefx.  
 
 `It will look like C:\Users\Patrick\corefx>build
 `  
-###Build Tests
+### Build Tests
 build-tests - Builds and runs the corefx tests.  
 
 `It will look like C:\Users\Patrick\corefx>build-tests
@@ -73,7 +73,7 @@ build-tests - Builds and runs the corefx tests.
 
 Most of these processes will take a bit of time, if they all succeed you are ready to start contributing!
 
-##Finding an issue and getting started
+## Finding an issue and getting started
 TODO  
 
 It should include project guidelines.  
@@ -82,9 +82,9 @@ Branching and committing
 
 In progress 
 
-##Testing the fix
+## Testing the fix
 TODO  
 Instructions for writing tests.
 
-##Raise a pull request
+## Raise a pull request
 In progress. 
