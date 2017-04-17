@@ -4,7 +4,7 @@ This page describes the necessary steps for setting up your environment in order
 
 ## Installing the necessary workloads
 
-If you have not installed Visual studio yet, please do so by following the instructions provided here: [Visual Studio Installer](https://docs.microsoft.com/en-us/visualstudio/install/install-visual-studio) and install the required workloads as described in the [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).
+If you have not installed Visual Studio yet, please do so by following the instructions provided here: [Visual Studio Installer](https://docs.microsoft.com/en-us/visualstudio/install/install-visual-studio) and install the required workloads as described in the [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).
 
 For environment specific requirements please refer to the following:
 [Windows](https://github.com/dotnet/corefx/blob/master/Documentation/building/windows-instructions.md). 
@@ -12,7 +12,7 @@ For environment specific requirements please refer to the following:
 [OSX](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md).
 [FreeBSD](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md).
 
-If you have already install Visual Studio modify the installed workloads by following the steps provided in [modify Visual Studio](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio).
+If you have already installed Visual Studio, modify the installed workloads by following the steps provided in [modify Visual Studio](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio).
 
 [CMake](https://cmake.org/) is required to build the native libraries for Windows. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). During the installation select the option to add it to your path.
 
@@ -20,7 +20,7 @@ If you have already install Visual Studio modify the installed workloads by foll
 
 ### Fork the repository
 Once you have setup your environment it is time to check out the code.
-From the projects [home page](https://github.com/dotnet/corefx) create a fork
+From the projects [home page](https://github.com/dotnet/corefx) create a fork.
  
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/1-Fork.png)
 
@@ -31,7 +31,7 @@ Navigate to the repository under your account, select Clone or download and copy
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/2-Clone.png)
 
-Open the command prompt, navigate to the location that you wish to clone the directory to and type the type the following command : **git clone "repository location copied above"**
+Open the command prompt, navigate to the location that you wish to clone the directory to and type the following command : **git clone "repository location copied above"**
 
 It will look something like this:
 
@@ -45,8 +45,8 @@ It will take a while to download but in the end you should see a success message
 
 Verify that you can build and execute tests.  
 
-Follow the instructions building the repository as described on [this page](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).  
-If you want to get started quickly from a visual studio command prompt navigate to the project directory and follow the development process below:  
+Follow the instructions building the repository as described on [this page].(https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).  
+If you want to get started quickly, from a Visual Studio command prompt, navigate to the project directory and follow the development process below:  
 
 ![](https://github.com/haralabidis/FirstTimeContributors/blob/master/Assets/5-VSCommand.png?raw=true)
 
