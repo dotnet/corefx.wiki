@@ -53,8 +53,8 @@ See the [Getting Started](https://github.com/dotnet/corefx/wiki/Getting-started)
     * Add it for netcore20 (latest)
     * How to add tests
   * Expose API across CoreCLR/CoreFX
-    * Where to put tests
-    * How to run tests
+    * Where to put tests (CoreFX)
+    * How to run tests - https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md#testing-with-private-coreclr-bits
     * Exposing API: [#16996](https://github.com/dotnet/corefx/pull/16996) (Reflection.Emit)
     * Magic: (JanK) https://github.com/dotnet/corefx/pull/14396#issuecomment-267440477
   * Advanced changes
