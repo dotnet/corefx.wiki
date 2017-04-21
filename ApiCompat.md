@@ -10,7 +10,7 @@ TODO: Add all entries from https://github.com/terrajobst/platform-compat/issues/
 
 #### System.Collections.Generic.ConcurrentDictionary<T>.ctor(...)
 * Affected platforms: Desktop
-* Description: APIs on Desktop throw `null` - TODO better details = see [#18441](https://github.com/dotnet/corefx/pull/18441#issuecomment-294672821)
+* Description: APIs on Desktop throw `NullReferenceException` - TODO better details = see [#18441](https://github.com/dotnet/corefx/pull/18441#issuecomment-294672821)
 
 # Obsolete/Deprecated APIs
 
