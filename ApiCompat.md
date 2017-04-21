@@ -3,6 +3,9 @@
 When editing this file, please do not delete pre-existing content. If you don't like it, make a comment, but do NOT DELETE it.
 It is honor system. There are no PRs, anyone on GitHub can edit our wiki docs.
 
+The content will serve as database for platform-compat tool
+TODO: Add all entries from https://github.com/terrajobst/platform-compat/issues/21
+
 # Behavioral changes across platforms (compat breaks)
 
 #### System.Collections.Generic.ConcurrentDictionary<T>.ctor(...)
