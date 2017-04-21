@@ -27,6 +27,11 @@ TODO: Add all entries from https://github.com/terrajobst/platform-compat/issues/
 * Replacement: N/A (you have to handcraft an encrypted string yourself)
 * Motivation: Unencrypted on all platforms except .NET Framework. The name suggests it is secure, but it is truly not - see [problems with SecureString](https://github.com/dotnet/apireviews/tree/master/2015/07-14-securestring#problems-with-securestring)
 
+#### System.Security.Permissions
+* API: `System.Security.Permissions`
+* Replacement: N/A - Remove usage
+* Motivation: This represents the older CAS security model which isn't used any longer in .NET.
+
 ### Networking
 
 #### System.Net.\*WebRequest
