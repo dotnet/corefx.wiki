@@ -24,8 +24,8 @@ TODO: Add all entries from https://github.com/terrajobst/platform-compat/issues/
 
 #### System.Security.SecureString
 * API: `System.Security.SecureString`
-* Replacement: N/A (you have to handcraft encrypted string yourself
-* Motivation: The name suggests it is secure, but it is truly not - see [problems with SecureString](https://github.com/dotnet/apireviews/tree/master/2015/07-14-securestring#problems-with-securestring)
+* Replacement: N/A (you have to handcraft an encrypted string yourself)
+* Motivation: Unencrypted on all platforms except .NET Framework. The name suggests it is secure, but it is truly not - see [problems with SecureString](https://github.com/dotnet/apireviews/tree/master/2015/07-14-securestring#problems-with-securestring)
 
 ### Networking
 
