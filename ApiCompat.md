@@ -14,7 +14,7 @@ TODO: Add all entries from https://github.com/terrajobst/platform-compat/issues/
 
 # Obsolete/Deprecated APIs
 
-Want to add something new? Please copy and past this section:
+Want to add something new? Please copy and paste this section:
 
 ```Markdown
 ### <Description of the API>
