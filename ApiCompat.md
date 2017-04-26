@@ -13,6 +13,12 @@ The content will serve as database for platform-compat tool
 * Affected platforms: Desktop
 * Description: APIs on Desktop throw `NullReferenceException` - TODO better details = see [#18441](https://github.com/dotnet/corefx/pull/18441#issuecomment-294672821)
 
+#### `ProtectedData`
+* Affected platforms: Non-Windows
+* Description: Throws `PlatformNotSupportedException` if not on Windows (https://github.com/dotnet/corefx/issues/6746)
+
+
+
 # Obsolete/Deprecated APIs
 
 Want to add something new? Please copy and paste this section, or follow steps in https://github.com/terrajobst/platform-compat/pull/24:
@@ -28,6 +34,7 @@ Want to add something new? Please copy and paste this section, or follow steps i
 
 *Placeholder: What are the placements?*
 ```
+
 
 ### Incorporated
 * System.Collections.\* (non-generic) - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0006.md
