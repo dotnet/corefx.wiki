@@ -35,6 +35,16 @@ Want to add something new? Please copy and paste this section, or follow steps i
 *Placeholder: What are the placements?*
 ```
 
+### System.Net.WebSockets - RegisterPrefixes and CreateClientWebSocket
+
+#### Motivation
+
+The APIs are documented already on MSDN as internal, not for external/direct consumption -- [`WebSocket.RegisterPrefixes`](https://msdn.microsoft.com/en-us/library/system.net.websockets.websocket.registerprefixes(v=vs.110).aspx) and [`WebSocket.CreateClientWebSocket`](https://msdn.microsoft.com/en-us/library/system.net.websockets.websocket.createclientwebsocket(v=vs.110).aspx)
+
+#### Replacement
+
+N/A
+
 
 ### Incorporated
 * System.Collections.\* (non-generic) - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0006.md
