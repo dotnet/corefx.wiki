@@ -39,7 +39,9 @@ Want to add something new? Please copy and paste this section, or follow steps i
 
 #### Motivation
 
-The APIs are documented already on MSDN as internal, not for external/direct consumption -- [`WebSocket.RegisterPrefixes`](https://msdn.microsoft.com/en-us/library/system.net.websockets.websocket.registerprefixes(v=vs.110).aspx) and [`WebSocket.CreateClientWebSocket`](https://msdn.microsoft.com/en-us/library/system.net.websockets.websocket.createclientwebsocket(v=vs.110).aspx)
+The APIs are documented already on MSDN as internal, not for external/direct consumption -- [`WebSocket.RegisterPrefixes`](https://msdn.microsoft.com/en-us/library/system.net.websockets.websocket.registerprefixes(v=vs.110).aspx) and [`WebSocket.CreateClientWebSocket`](https://msdn.microsoft.com/en-us/library/system.net.websockets.websocket.createclientwebsocket(v=vs.110).aspx).
+
+Details: [issue #18905](https://github.com/dotnet/corefx/issues/18905)
 
 #### Replacement
 
