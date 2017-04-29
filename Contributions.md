@@ -33,6 +33,10 @@ QUERY [is:issue is:open label:up-for-grabs no:assignee -label:api-needs-work](ht
 * uCRT: https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites
 * GitHub usage help (MS): http://aka.ms/GitHelp
 
+#### Tips and tricks
+
+* How to move NuGet cache to another disk: edit %APPDATA%\NuGet\NuGet.Config - see [docs](https://docs.microsoft.com/en-us/nuget/schema/nuget-config-file#config-section) for details. -- TODO: This could use better explanation from someone who actually did it. @WinCPP?
+
 ### Source code structure
 CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
 * The repo contains the source for each of the assemblies that comprises .NET Core.  Each ```Microsoft.*``` or ```System.*``` folder under [src](https://github.com/dotnet/corefx/tree/master/src) represents an individual library.  Each such folder may contain a ```ref``` folder, which contains the source representing the "contract" or "reference assembly" for that library.  It may also contain a ```src``` folder, which contains the source for some or all of the implementation for that library (some implementation may live in System.Private.Corelib in the [coreclr repo](https://github.com/dotnet/coreclr), with the build tooling generating type forwards from the library assembly to System.Private.Corelib.)
