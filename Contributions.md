@@ -43,8 +43,8 @@ There is a user level config file at "%APPDATA%\NuGet\NuGet.Config", edit this f
     <config>
         <add key="globalPackagesFolder" value="d:\code\packages" />
 ```
-Replacing the directory with the directory that you would like the packages to go to. This folder can quickly grow to several gigabytes so place it on a drive with plenty of space.
-< - see [docs](https://docs.microsoft.com/en-us/nuget/schema/nuget-config-file#config-section) for details.
+  * Replacing the directory with the directory that you would like the packages to go to. This folder can quickly grow to several gigabytes so place it on a drive with plenty of space. <- see [docs](https://docs.microsoft.com/en-us/nuget/schema/nuget-config-file#config-section) for details.
+  * Advanced trick: To avoid downloading GBs again, just move the directory to its new place when you modify the config.
 
 ### Source code structure
 CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
