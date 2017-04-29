@@ -9,9 +9,23 @@ The content will serve as database for platform-compat tool
 
 # Behavioral changes across platforms (compat breaks)
 
-#### System.Collections.Generic.ConcurrentDictionary<T>.ctor(...)
+### System.Collections.Concurrent
+
+#### ConcurrentDictionary<T>
+
+##### ctor(...)
 * Affected platforms: Desktop
 * Description: APIs on Desktop throw `NullReferenceException` - TODO better details = see [#18441](https://github.com/dotnet/corefx/pull/18441#issuecomment-294672821)
+
+### System.Net.Http
+
+#### HttpClient
+
+##### AllowAutoRedirects
+* Affected platforms: All
+* Description: When AllowAutoRedirects is true, the implementation on desktop will automatically follow redirects, even when redirecting from an https URI to an http URI.  For security reasons, the implementation in .NET Core does not follow such redirects, instead either failing the request or simply not following the redirection as if AllowAutoRedirects was false.
+
+### System.Security.Cryptography
 
 #### `ProtectedData`
 * Affected platforms: Non-Windows
