@@ -35,7 +35,16 @@ QUERY [is:issue is:open label:up-for-grabs no:assignee -label:api-needs-work](ht
 
 #### Tips and tricks
 
-* How to move NuGet cache to another disk: edit %APPDATA%\NuGet\NuGet.Config - see [docs](https://docs.microsoft.com/en-us/nuget/schema/nuget-config-file#config-section) for details. -- TODO: This could use better explanation from someone who actually did it. @WinCPP?
+* How to move NuGet cache to another disk: 
+There is a user level config file at "%APPDATA%\NuGet\NuGet.Config", edit this file and add the following key
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+    <config>
+        <add key="globalPackagesFolder" value="d:\code\packages" />
+```
+Replacing the directory with the directory that you would like the packages to go to. This folder can quickly grow to several gigabytes so place it on a drive with plenty of space.
+< - see [docs](https://docs.microsoft.com/en-us/nuget/schema/nuget-config-file#config-section) for details.
 
 ### Source code structure
 CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
