@@ -35,7 +35,7 @@ QUERY [is:issue is:open label:up-for-grabs no:assignee -label:api-needs-work](ht
 
 #### Tips and tricks
 
-* How to move NuGet cache to another disk: 
+* How to move the NuGet cache to another disk (other than the default c:): 
 There is a user level config file at "%APPDATA%\NuGet\NuGet.Config", edit this file and add the following key
 ``` xml
 <?xml version="1.0" encoding="utf-8"?>
