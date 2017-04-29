@@ -25,6 +25,8 @@ The content will serve as database for platform-compat tool
 * Affected platforms: All
 * Description: When AllowAutoRedirects is true, the implementation on desktop will automatically follow redirects, even when redirecting from an https URI to an http URI.  For security reasons, the implementation in .NET Core does not follow such redirects, instead either failing the request or simply not following the redirection as if AllowAutoRedirects was false.
 
+Details: [issue #19098](https://github.com/dotnet/corefx/issues/19098)
+
 ### System.Security.Cryptography
 
 #### `ProtectedData`
