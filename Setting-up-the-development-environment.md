@@ -1,5 +1,3 @@
-# Setting up the development environment
-
 This page describes the necessary steps for setting up your development environment in order to be able to make contributions to the repository.
 
 ## Installing the necessary workloads
