@@ -17,6 +17,14 @@ If you are a new contributor, begin by following the guides in the sections belo
 
 Refer to the page: [[Setting-up-the-development-environment]]
 
+## Checking out the code repository
+
+Refer to the page: [[Checking-out-the-code-repository]]
+
+## Build and run tests
+
+Refer to the page: [[Build-and-run-tests]]
+
 ## Issues
 
 See separate page: [[Issues]]
