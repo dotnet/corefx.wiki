@@ -30,4 +30,4 @@ build-tests - Builds and runs the corefx tests.
 
 Most of these processes will take a bit of time, if they all succeed you are ready to start contributing!
 
-Have a look at the issues section for selecting and working on an issue.
+Have a look at the [issues](https://github.com/dotnet/corefx/wiki/Issues) section for selecting and working on an issue.
