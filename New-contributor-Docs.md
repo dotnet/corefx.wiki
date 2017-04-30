@@ -11,6 +11,12 @@ Below is a skeleton to start filling out content.
 
 # NEW CONTRIBUTOR INFORMATION
 
+If you are a new contributor, begin by following the guides in the sections below in order to set up your environment and get familiar with the contributor guidelines.
+
+## Setting up the development environment
+
+Refer to the page [[Setting-up-the-development-environment]
+
 ## Issues
 
 See separate page: [[Issues]]
