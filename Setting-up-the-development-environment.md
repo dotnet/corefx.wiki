@@ -13,3 +13,5 @@ For environment specific requirements please refer to the following:
 If you have already installed Visual Studio, modify the installed workloads by following the steps provided in [modify Visual Studio](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio).
 
 [CMake](https://cmake.org/) is required to build the native libraries for Windows. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). During the installation select the option to add it to your path.
+
+Once you have completed setting up the environment, proceed by [cloning the code repository].(https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository)
