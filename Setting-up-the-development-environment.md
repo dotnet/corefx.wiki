@@ -1,5 +1,6 @@
 This page describes the necessary steps for setting up your development environment in order to be able to make contributions to the repository.
 
+Before you proceed make sure that you review the prerequisites for .NET Core on [Windows](https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites) or [MacOS](https://docs.microsoft.com/en-us/dotnet/articles/core/macos-prerequisites). 
 ## Installing the necessary workloads
 
 If you have not installed Visual Studio yet, please do so by following the instructions provided here: [Visual Studio Installer](https://docs.microsoft.com/en-us/visualstudio/install/install-visual-studio) and install the required workloads as described in the [Developer Guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).
