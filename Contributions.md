@@ -21,8 +21,6 @@ May need updates or to be entirely replaced
 
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
 
-See the [Getting Started](https://github.com/dotnet/corefx/wiki/Getting-started) page containing setup instructions for first time contributors.
-
 ### Issue Query
 QUERY [is:issue is:open label:up-for-grabs no:assignee -label:api-needs-work](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Aup-for-grabs%20-label%3Aapi-needs-work%20no%3Aassignee)
 * TODO: Point to [label:easy](https://github.com/dotnet/corefx/labels/easy)
