@@ -15,7 +15,7 @@ If you are a new contributor, begin by following the guides in the sections belo
 
 ## Setting up the development environment
 
-Refer to the page [[Setting-up-the-development-environment]
+Refer to the page: [[Setting-up-the-development-environment]
 
 ## Issues
 
