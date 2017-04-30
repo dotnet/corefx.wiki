@@ -23,5 +23,5 @@ It will take a while to download but in the end you should see a success message
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/4-Clone.png)
 
-Once you have successfully cloned the repository, verify that you can [compile and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests).
+Once you have successfully cloned the repository, verify that you can [build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests).
   
