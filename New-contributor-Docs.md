@@ -21,7 +21,7 @@ Note: Targeted at people just filing bugs - what to expect - e.g. API process, w
 
 [Old docs](https://github.com/dotnet/corefx/wiki/Issues#existing-docs)
 
-[New docs - ideas, notes](https://github.com/dotnet/corefx/wiki/Issues)
+TODO: See ideas in [[Issues]]
 
 ### Contributing Guide
 
