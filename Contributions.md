@@ -19,19 +19,6 @@ Use parts of first-time Roslyn contribution blog post - [part1](https://blog.dec
 * uCRT: https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites
 * [MS internal] GitHub usage help: http://aka.ms/GitHelp
 
-#### Tips and tricks
-
-* How to move the NuGet cache to another disk (other than the default c:): 
-There is a user level config file at "%APPDATA%\NuGet\NuGet.Config", edit this file and add the following key
-``` xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-    <config>
-        <add key="globalPackagesFolder" value="d:\code\packages" />
-```
-  * Replacing the directory with the directory that you would like the packages to go to. This folder can quickly grow to several gigabytes so place it on a drive with plenty of space. <- see [docs](https://docs.microsoft.com/en-us/nuget/schema/nuget-config-file#config-section) for details.
-  * Advanced trick: To avoid downloading GBs again, just move the directory to its new place when you modify the config.
-
 ### Source code structure
 CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
 * The repo contains the source for each of the assemblies that comprises .NET Core.  Each ```Microsoft.*``` or ```System.*``` folder under [src](https://github.com/dotnet/corefx/tree/master/src) represents an individual library.  Each such folder may contain a ```ref``` folder, which contains the source representing the "contract" or "reference assembly" for that library.  It may also contain a ```src``` folder, which contains the source for some or all of the implementation for that library (some implementation may live in System.Private.Corelib in the [coreclr repo](https://github.com/dotnet/coreclr), with the build tooling generating type forwards from the library assembly to System.Private.Corelib.)
