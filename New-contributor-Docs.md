@@ -11,27 +11,30 @@ Below is a skeleton to start filling out content.
 
 # NEW CONTRIBUTOR INFORMATION
 
-If you are a new contributor, begin by following the guides in the sections below in order to set up your environment and get familiar with the contributor guidelines.
+## Main page section content
 
-## Setting up the development environment
+This text will replace [Issue Guide](https://github.com/dotnet/corefx/blob/master/README.md#issue-guide) and [Contributing Guide](https://github.com/dotnet/corefx/blob/master/README.md#contributing-guide) sections on main page:
 
-Refer to the page: [[Setting-up-the-development-environment]]
+### Issue Guide
+TODO (target at people just filing bugs - what to expect - e.g. API process, where to file, how to file)
 
-## Checking out the code repository
+Notes: [Issues](https://github.com/dotnet/corefx/wiki/Issues)
 
-Refer to the page: [[Checking-out-the-code-repository]]
+### Contributing Guide
 
-## Build and run tests
+Basics:
+* Per-machine setup: [Machine setup](https://github.com/dotnet/corefx/wiki/Setting-up-the-development-environment) and [Fork and clone repo](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository)
+* [Build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests)
+* git commands and workflow - for newbies - TODO
+* [Pick issue](https://github.com/dotnet/corefx/wiki/Issues)
+* Coding guidelines - What to do and what not to do - TODO
+* Testing change - TODO
+* Creating PR - TODO (incl. PR guidelines)
 
-Refer to the page: [[Build-and-run-tests]]
+Advanced:
+* TODO - see ideas in [[Contributions]]
 
-## Issues
-
-See separate page: [[Issues]]
-
-## Code Contributions
-
-See separate page: [[Contributions]]
+# Raw Notes and TODOs
 
 ## Random useful stuff
 
