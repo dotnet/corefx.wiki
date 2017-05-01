@@ -15,7 +15,7 @@ These docs may need updates:
     * This is not support replacement, Desktop is not tracked here
     * Expectations after filing new issue (first-response turnaround - in days, fix turnaround - milestone only)
     * How to understand labels, milestones
-    * How to escalate important issue (for seasoned contributors) - tag @karelz / other repo-triagers
+    * How to escalate important issue (for seasoned contributors) - tag @karelz / other repo-triagers, explain clearly why it is so important
   * Issue guide
     * .NET Core product areas, various repos - https://github.com/dotnet/core/blob/master/README.md
       * Note: Setup lives in CLI repo (not core-setup)
