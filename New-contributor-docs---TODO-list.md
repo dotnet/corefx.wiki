@@ -2,7 +2,7 @@ Page for faster collaboration between people who work actively on the new docs -
 
 Feel free to join us on gitter if you want to collaborate with us.
 
-**[1]** [Issues main page section](https://github.com/dotnet/corefx/wiki/Issues#main-page-section-content) is too long to be on the main page, we need to move the content into a subpage and keep the text sweet & short - basically few key links (topics), which can be easily used as reference for 2nd read.
+~~**[1]** [Issues main page section](https://github.com/dotnet/corefx/wiki/Issues#main-page-section-content) is too long to be on the main page, we need to move the content into a subpage and keep the text sweet & short - basically few key links (topics), which can be easily used as reference for 2nd read.~~ - Done in [[Pick issue]]
 
 **[2]** [Getting Started - Installation](https://github.com/dotnet/corefx/wiki/Getting-started#installing-the-necessary-workloads) - I would love to see there a bullet point list of a few things. We may need special version for Windows / Linux / Mac - maybe split into subpages?
   * The Installation page is used also as reference when you setup a new machine, or another OS for experiments - we should IMO optimize for that - sweet list of things (like otehr [Quick Reference](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository#quick-reference))
