@@ -16,4 +16,4 @@ Feel free to join us on gitter if you want to collaborate with us.
 
 ~~**[6]** **DONE** Move 'clean' into Advanced, it is not needed in typical dev workflow.~~
 
-**[7]** [Clone repository](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository#clone-the-repository) - Make the cmd line screenshots smaller. To use similar font size as the web page screenshots. It will be still readable. In current form it stands out too much like a heading.
+~~**[7]** **DONE** [Clone repository](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository#clone-the-repository) - Make the cmd line screenshots smaller. To use similar font size as the web page screenshots. It will be still readable. In current form it stands out too much like a heading.~~
