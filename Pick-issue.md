@@ -2,10 +2,13 @@
 
 ### Quick Reference
 
-* [first-timers-only issues] - Query TODO - issues designed for first-time contributors, anyone else keep out (motivation: http://www.firsttimersonly.com/)
-* [Easy issues](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Aeasy%20no%3Aassignee) - good for starting contributors
-* [up-for-grabs issues](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Aup-for-grabs%20no%3Aassignee%20-label%3Aapi-needs-work) - Issues where we welcome
-* Get help if you're stuck: Ping [area owner](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md#areas) or [@karelz](https://github.com/karelz)
+* [first-timers-only issues] - Query TODO - issues designed for first-time contributors, anyone else should stay away (motivation: http://www.firsttimersonly.com/)
+* [Easy issues](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Aeasy%20no%3Aassignee) - Good for starting contributors.
+* [up-for-grabs issues](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Aup-for-grabs%20no%3Aassignee%20-label%3Aapi-needs-work) - Issues where we welcome help. Typically there is comment with hint where to start and how complex the issue likely is. Feel free to ping [area owners](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md#areas) if it is not clear.
+* Most impactful issues: (for seasoned contributors)
+  * [wishlist](https://github.com/dotnet/corefx/issues?q=is%3Aissue+is%3Aopen+label%3Awishlist) - Issues on top of our backlog we won't likely get to. Warning: Might not be easy.
+  * [2.0](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20milestone%3A2.0.0) - Issues in our 2.0 (next release) backlog. We think we will get to them. Help is welcome, but might be non-trivial. Especially now in 2017/5, closer to 2.0 release (see [Latest announcements](https://github.com/dotnet/corefx/blob/master/README.md#latest-news-and-announcements)).
+* **Get help** if you're stuck: Ping [area owners](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md#areas) or [@karelz](https://github.com/karelz)
 
 ## Details
 
