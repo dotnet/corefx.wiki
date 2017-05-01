@@ -14,6 +14,7 @@ If you have not installed Visual Studio yet, please do so by following the instr
     * VC++ 2017 v141 Toolset (x86, x64)
     * Windows 8.1 SDK and UCRT SDK
     * VC++ 2015.3 v140 Toolset (x86, x64)
+
 * When doing an 'Individual Components' based install, the following are the minimum requirements:
   * C# and Visual Basic Roslyn Compilers
   * Static Analysis Tools
@@ -26,13 +27,7 @@ If you have not installed Visual Studio yet, please do so by following the instr
   * Windows Universal CRT SDK
   * VC++ 2015.3 v140 Toolset (x86, x64)
 
-For environment specific requirements please refer to the following:
-[Windows](https://github.com/dotnet/corefx/blob/master/Documentation/building/windows-instructions.md). 
-[Linux](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md).
-[OSX](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md).
-[FreeBSD](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md).
-
-If you have already installed Visual Studio, modify the installed workloads by following the steps provided in [modify Visual Studio](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio).
+If you have already installed Visual Studio, include any of the missing workflows or components above by following the steps provided in [modify Visual Studio](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio).
 
 [CMake](https://cmake.org/) is required to build the native libraries for Windows. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). During the installation select the option to add it to your path.
 
