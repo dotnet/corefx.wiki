@@ -3,7 +3,7 @@ This page describes the process for compiling the repository and running tests.
 ### Quick Reference
 
 Typical workflow:
-1. `sync` - Pulls down all external dependencies (you can do the rest offline).
+1. `sync` - Pulls down all external dependencies (you can do the rest offline) (2 GB on disk + TODO in NuGet cache).
 2. `build` - Builds the product, not tests. Note: You need to run it from root first, after each major `sync`.
 3. `build-tests` - Builds and runs tests.
 
