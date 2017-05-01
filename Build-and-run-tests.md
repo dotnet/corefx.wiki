@@ -24,6 +24,20 @@ If you want to get started quickly, from a Visual Studio command prompt, navigat
 
 Usage: `C:\Users\Patrick\corefx>sync`
 
+Expect 2GB on disk + TODO in NuGet cache.
+
+#### NuGet Cache Customization
+
+NuGet cache defaults to C drive and can grow quickly to GBs. You can move it to another disk by editing [`%APPDATA%\NuGet\NuGet.Config` file](https://docs.microsoft.com/en-us/nuget/schema/nuget-config-file#config-section):
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+    <config>
+        <add key="globalPackagesFolder" value="D:\code\packages" />
+```
+
+Note: To avoid downloading GBs again, just move the directory to its new place when you modify the config.
+
 ### Build
 `build` script (.cmd/.sh) - Builds the shipping libraries in corefx.
 
