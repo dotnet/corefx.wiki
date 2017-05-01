@@ -8,7 +8,7 @@ Feel free to join us on gitter if you want to collaborate with us.
   * The Installation page is used also as reference when you setup a new machine, or another OS for experiments - we should IMO optimize for that - sweet list of things (like otehr [Quick Reference](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository#quick-reference))
   * Note: Installing VS is already Windows-only
 
-**[3]** [Getting Started - Installation](https://github.com/dotnet/corefx/wiki/Getting-started#installing-the-necessary-workloads) - "modify Visual Studio" - it doesn't say what/why to modify. Maybe it should be just a list of VS components that need to be installed in the "VS Install" step higher -- I would assume devs can figure out the 'modify' of installation. Maybe add it as Advanced trick / note?
+~~**[3]** **DONE** [Getting Started - Installation](https://github.com/dotnet/corefx/wiki/Getting-started#installing-the-necessary-workloads) - "modify Visual Studio" - it doesn't say what/why to modify. Maybe it should be just a list of VS components that need to be installed in the "VS Install" step higher -- I would assume devs can figure out the 'modify' of installation. Maybe add it as Advanced trick / note?~~
 
 ~~**[4]** **DONE** - Delete duplicated content (overlap with new subpages)~~
 
