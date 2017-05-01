@@ -4,7 +4,7 @@ This page describes the process for compiling the repository and running tests.
 
 Typical workflow:
 1. `sync` - Pulls down all external dependencies (you can do the rest offline).
-2. `build` - Builds the product, not tests.
+2. `build` - Builds the product, not tests. Note: You need to run it from root after major `sync`.
 3. `build-tests` - Builds and runs tests.
 
 Advanced scenarios:
