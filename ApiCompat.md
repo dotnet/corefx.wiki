@@ -29,6 +29,22 @@ Details: [issue #19098](https://github.com/dotnet/corefx/issues/19098)
 
 ### System.Security.Cryptography
 
+#### SignedXml is missing constants defining SHA2 related algorithms
+* Affected platforms: all except Desktop >= 4.6.2 and nuget packages released before mentioned change.
+* Workaround: Use hard-coded specification strings
+* Motivation: Members were removed in order to make System.Security.Crytography.Xml work on netstandard. Constants must be backported on Desktop in order to add them back.
+* Related changes: https://github.com/dotnet/corefx/pull/19189
+
+#### SignedXml will not be able to find public key for DSA certificates
+* Affected platforms: all except Desktop
+* Workaround: Find key for DSA certificate manually and use key directly
+* Motivation: Members were removed in order to make System.Security.Crytography.Xml work on netstandard.
+* Affected APIs:
+    - `bool SignedXml.CheckSignature(X509Certificate2 certificate, bool verifySignatureOnly)`
+    - (protected) `virtual SignedXml.AsymmetricAlgorithm GetPublicKey()`
+    - `bool SignedXml.CheckSignatureReturningKey(out AsymmetricAlgorithm signingKey)`
+* Related changes: https://github.com/dotnet/corefx/pull/19189
+
 #### `ProtectedData`
 * Affected platforms: Non-Windows
 * Description: Throws `PlatformNotSupportedException` if not on Windows (https://github.com/dotnet/corefx/issues/6746)
