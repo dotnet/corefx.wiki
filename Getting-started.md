@@ -16,30 +16,7 @@ If you have already installed Visual Studio, modify the installed workloads by f
 
 [CMake](https://cmake.org/) is required to build the native libraries for Windows. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). During the installation select the option to add it to your path.
 
-## Checking out the code
-
-### Fork the repository
-Once you have setup your environment it is time to check out the code.
-From the projects [home page](https://github.com/dotnet/corefx) create a fork.
- 
-![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/1-Fork.png)
-
-This will create a fork of the repository in your personal Github account.
-### Clone the repository
-
-Navigate to the repository under your account, select Clone or download and copy the repository location.
-
-![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/2-Clone.png)
-
-Open the command prompt, navigate to the location that you wish to clone the directory to and type the following command : **git clone "repository location copied above"**
-
-It will look something like this:
-
-![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/3-Clone.png)
-
-It will take a while to download but in the end you should see a success message like this:
-
-![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/4-Clone.png)
+## [Checking out the code](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository)
 
 ## [Building and running tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests)
 
