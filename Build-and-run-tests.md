@@ -8,8 +8,9 @@ Typical workflow:
 3. `build-tests` - Builds and runs tests.
 
 Tips & tricks:
-* Windows: Work from 'Developer Command Prompt for VS 2017'
+* Windows: Work from 'Developer Command Prompt for VS 2017'.
 * `clean` - Cleans up the binary output and optionally the working directory (-all). Useful if you get into messy state.
+* Move [NuGet cache](https://github.com/dotnet/corefx/wiki/Build-and-run-tests#nuget-cache-customization) location.
 
 ## Build and Run tests
 
@@ -24,7 +25,7 @@ If you want to get started quickly, from a Visual Studio command prompt, navigat
 
 Usage: `C:\Users\Patrick\corefx>sync`
 
-Expect 2GB on disk + TODO in NuGet cache.
+Expect 2 GB on disk + TODO in NuGet cache.
 
 #### NuGet Cache Customization
 
