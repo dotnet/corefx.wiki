@@ -7,11 +7,9 @@ Typical workflow:
 2. `build` - Builds the product, not tests. Note: You need to run it from root first, after each major `sync`.
 3. `build-tests` - Builds and runs tests.
 
-Advanced scenarios:
-* `clean` - Cleans up the binary output and optionally the working directory (-all).
-
 Tips & tricks:
 * Windows: Work from 'Developer Command Prompt for VS 2017'
+* `clean` - Cleans up the binary output and optionally the working directory (-all). Useful if you get into messy state.
 
 ## Build and Run tests
 
