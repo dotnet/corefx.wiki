@@ -32,6 +32,6 @@ Usage: `C:\Users\Patrick\corefx>build-tests`
 
 ## Notes
 
-Most of these processes will take a bit of time, if they all succeed you are ready to start contributing!
+Most of these steps will take a bit of time (10-30 mins). If they all succeed, you are ready to start contributing!
 
-Have a look at the [issues](https://github.com/dotnet/corefx/wiki/Issues) section for selecting and working on an issue.
+Have a look at the [issues](https://github.com/dotnet/corefx/wiki/Issues) section for picking up an issue to work on.
