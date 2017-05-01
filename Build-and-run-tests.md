@@ -1,5 +1,15 @@
 This page describes the process for compiling the repository and running tests.
 
+## Reference
+
+Typical workflow:
+1. `sync` - Pulls down all external dependencies (you can do the rest offline).
+2. `build` - Builds the product, not tests.
+3. `build-tests` - Builds and runs tests.
+
+Advanced scenarios:
+* `clean` - Cleans up the binary output and optionally the working directory (-all).
+
 ## Build and Run tests
 
 Verify that you can build and execute tests.
@@ -7,11 +17,6 @@ Verify that you can build and execute tests.
 Follow the instructions building the repository as described on [this page].(https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).
 If you want to get started quickly, from a Visual Studio command prompt, navigate to the project directory and follow the development process below:
 ![](https://github.com/haralabidis/FirstTimeContributors/blob/master/Assets/5-VSCommand.png?raw=true)
-
-### Clean
-`clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all).
-
-Usage: `C:\Users\Patrick\corefx>clean`
 
 ### Sync
 `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
@@ -29,6 +34,11 @@ Usage: `C:\Users\Patrick\corefx>build`
 `build-tests` script (.cmd/.sh) - Builds and **runs** the corefx tests.
 
 Usage: `C:\Users\Patrick\corefx>build-tests`
+
+### Clean
+`clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all). Useful when you get your clone into weird state.
+
+Usage: `C:\Users\Patrick\corefx>clean`
 
 ## Notes
 
