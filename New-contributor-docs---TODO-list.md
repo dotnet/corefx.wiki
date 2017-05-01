@@ -12,7 +12,7 @@ Feel free to join us on gitter if you want to collaborate with us.
 
 ~~**[4]** **DONE** - Delete duplicated content (overlap with new subpages)~~
 
-**[5]** [Build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests) ... can you plz update the screenshot with search of 1 more letter - i.e. "deve" ... the "Device Manager" on top highlighted confused me quite a bit.
+~~**[5]** **DONE** [Build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests) ... can you plz update the screenshot with search of 1 more letter - i.e. "deve" ... the "Device Manager" on top highlighted confused me quite a bit.
 
 ~~**[6]** **DONE** Move 'clean' into Advanced, it is not needed in typical dev workflow.~~
 
