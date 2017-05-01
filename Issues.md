@@ -1,4 +1,10 @@
-## Existing docs
+Part of [[New contributor Docs]], read first **[Motivation, goals, rules](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#motivation-goals-rules)**
+
+### [Main page section content](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#issue-guide)
+
+# Notes, ideas
+
+## Old docs
 
 These docs may need updates:
   * [CoreFX repo issue guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md)
