@@ -59,5 +59,3 @@ Usage: `C:\Users\Patrick\corefx>clean`
 ## Notes
 
 Most of these steps will take a bit of time (10-30 mins). If they all succeed, you are ready to start contributing!
-
-Have a look at the [issues](https://github.com/dotnet/corefx/wiki/Issues) section for picking up an issue to work on.
