@@ -1,6 +1,6 @@
 This page describes the process for compiling the repository and running tests.
 
-## Reference
+### Quick Reference
 
 Typical workflow:
 1. `sync` - Pulls down all external dependencies (you can do the rest offline).
@@ -9,6 +9,9 @@ Typical workflow:
 
 Advanced scenarios:
 * `clean` - Cleans up the binary output and optionally the working directory (-all).
+
+Tips & tricks:
+* Windows: Work from 'Developer Command Prompt for VS 2017'
 
 ## Build and Run tests
 
