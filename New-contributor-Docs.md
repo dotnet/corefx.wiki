@@ -16,9 +16,12 @@ Below is a skeleton to start filling out content.
 This text will replace [Issue Guide](https://github.com/dotnet/corefx/blob/master/README.md#issue-guide) and [Contributing Guide](https://github.com/dotnet/corefx/blob/master/README.md#contributing-guide) sections on main page:
 
 ### Issue Guide
-TODO (target at people just filing bugs - what to expect - e.g. API process, where to file, how to file)
 
-Notes: [Issues](https://github.com/dotnet/corefx/wiki/Issues)
+Note: Targeted at people just filing bugs - what to expect - e.g. API process, where to file, how to file, etc.
+
+[Old docs](https://github.com/dotnet/corefx/wiki/Issues#existing-docs)
+
+[New docs - ideas, notes](https://github.com/dotnet/corefx/wiki/Issues)
 
 ### Contributing Guide
 
