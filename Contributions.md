@@ -1,16 +1,10 @@
 Part of [[New contributor Docs]], read first **[Motivation, goals, rules](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#motivation-goals-rules)**
 
-### Main page section content
-
-This text will replace [Contributing Guide](https://github.com/dotnet/corefx/blob/master/README.md#contributing-guide) section on main page:
-
-TODO
-
-* [Getting Started](https://github.com/dotnet/corefx/wiki/Getting-started) page containing setup instructions for first time contributors.
+### [Main page section content](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#contributing-guide)
 
 # Notes, ideas
 
-## Older docs
+## Old docs
 
 May need updates or to be entirely replaced
 
@@ -20,11 +14,6 @@ May need updates or to be entirely replaced
 ## New content ideas
 
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
-
-### Issue Query
-QUERY [is:issue is:open label:up-for-grabs no:assignee -label:api-needs-work](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Aup-for-grabs%20-label%3Aapi-needs-work%20no%3Aassignee)
-* TODO: Point to [label:easy](https://github.com/dotnet/corefx/labels/easy)
-* TODO: Point to ["add tests" issues](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Aup-for-grabs%20label%3A%22test%20enhancement%22)
 
 ### Enlist + GitHub usage + Prereqs
 * uCRT: https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites
@@ -50,7 +39,6 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
 
 ### Small change
 * What kind of changes - LINK
-  * up for grabs / wishlist / 2.0.0 / simple - https://github.com/dotnet/corefx/issues/15663#issuecomment-276732806
   * Add:
     * Decisions to take / reject changes: https://github.com/dotnet/corefx/issues/6351#issuecomment-267779077
     * Breaking changes: https://github.com/dotnet/coreclr/pull/8415#issuecomment-264267267
