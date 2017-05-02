@@ -10,6 +10,7 @@ Feel free to join us on gitter if you want to collaborate with us.
 
 - Working on creating subpages for each OS ... migrating Windows.
 - I'm wondering if I should break up and re-use/re-write parts of the [Build Instructions](https://github.com/dotnet/corefx/blob/master/Documentation/building/unix-instructions.md) for the quick reference section.
+    * karelz: That sounds reasonable
 
 ~~**[3]** **DONE** [Getting Started - Installation](https://github.com/dotnet/corefx/wiki/Getting-started#installing-the-necessary-workloads) - "modify Visual Studio" - it doesn't say what/why to modify. Maybe it should be just a list of VS components that need to be installed in the "VS Install" step higher -- I would assume devs can figure out the 'modify' of installation. Maybe add it as Advanced trick / note?~~
 
