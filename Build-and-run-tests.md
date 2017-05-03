@@ -2,12 +2,13 @@ This page describes the process for compiling the repository and running tests.
 
 ### Quick Reference
 
-Typical workflow:
-1. `sync` - Pulls down all external dependencies (you can do the rest offline) (2 GB on disk + TODO in NuGet cache).
+#### Typical workflow
+1. [Optional] `sync` - Pulls down all external dependencies (so you can do the rest offline) (2 GB on disk + TODO in NuGet cache).
+    * Note: If you are online, you can skip this step as `build` will do it for you.
 2. `build` - Builds the product, not tests. Note: You need to run it from root first, after each major `sync`.
 3. `build-tests` - Builds and runs tests.
 
-Tips & tricks:
+#### Tips & tricks
 * Use 'Developer Command Prompt for VS 2017' on Windows.
 * `clean` - Cleans up the binary output and optionally the working directory (-all). Useful if you get into messy state.
 * Move [NuGet cache](https://github.com/dotnet/corefx/wiki/Build-and-run-tests#nuget-cache-customization) location.
