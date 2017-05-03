@@ -8,7 +8,7 @@
 * Most impactful issues: (for seasoned contributors)
   * [wishlist](https://github.com/dotnet/corefx/issues?q=is%3Aissue+is%3Aopen+label%3Awishlist) - Issues on top of our backlog we won't likely get to. Warning: Might not be easy.
   * [2.0](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20milestone%3A2.0.0) - Issues in our 2.0 (next release) backlog. We think we will get to them. Help is welcome, but might be non-trivial. Especially now in 2017/5, closer to 2.0 release (see [Latest announcements](https://github.com/dotnet/corefx/blob/master/README.md#latest-news-and-announcements)).
-* **Get help** if you're stuck: Ping [area owners](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md#areas) or [@karelz](https://github.com/karelz)
+* **Get help** if you're stuck: Ping [area owners](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/issue-guide.md#areas) or [@karelz](https://github.com/karelz) or [@danmosemsft](https://github.com/danmosemsft)
 
 ## Details
 
