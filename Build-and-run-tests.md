@@ -3,10 +3,10 @@ This page describes the process for compiling the repository and running tests.
 ### Quick Reference
 
 #### Typical workflow
-1. [Optional] `sync` - Pulls down all external dependencies (so you can do the rest offline) (2 GB on disk + TODO in NuGet cache).
+1. **[Optional]** `sync` - Pulls down all external dependencies (so you can do the rest offline) (2 GB on disk + TODO in NuGet cache).
     * Note: If you are online, you can skip this step as `build` will do it for you.
-2. `build` from root - Builds the product, not tests.
-    * **Note:** You need to **build from root first**, after each major update of sources (dependency packages change daily).
+2. `build` - Builds the product, not tests.
+    * **Note:** You need to **build from root** after each major update of sources.
 3. `build-tests` - Builds and runs tests.
 
 #### Tips & tricks
@@ -26,8 +26,9 @@ If you want to get started quickly, from a Visual Studio command prompt, navigat
 
 ### Sync
 `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
+Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
 
-Usage: `C:\Users\Patrick\corefx>sync`
+Usage: `C:\repos\corefx> sync`
 
 Expect 2 GB on disk + TODO in NuGet cache.
 
@@ -46,19 +47,19 @@ Note: To avoid downloading GBs again, just move the directory to its new place w
 ### Build
 `build` script (.cmd/.sh) - Builds the shipping libraries in corefx.
 
-Warning: You need to build from the root after each major sync, otherwise you may encounter weird build errors. [TODO: Verify if it is still truth with @mellinoe @weshaggard]
+**WARNING:** You need to **build from root** after each major update of sources, otherwise you may encounter weird build errors.
 
-Usage: `C:\Users\Patrick\corefx>build`
+Usage: `C:\repos\corefx> build`
 
 ### Build Tests
 `build-tests` script (.cmd/.sh) - Builds and **runs** the corefx tests.
 
-Usage: `C:\Users\Patrick\corefx>build-tests`
+Usage: `C:\repos\corefx> build-tests`
 
 ### Clean
 `clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all). Useful when you get your clone into weird state.
 
-Usage: `C:\Users\Patrick\corefx>clean`
+Usage: `C:\repos\corefx> clean`
 
 ## Notes
 
