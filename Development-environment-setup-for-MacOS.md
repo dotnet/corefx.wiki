@@ -21,6 +21,15 @@ ln -s /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/lib/
 
 After installing OpenSSL, download and install the .NET Core SDK from [.NET Downloads](https://www.microsoft.com/net/download/core). 
 
+[CMake](https://cmake.org/) is required to build the native libraries for MacOS. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). 
+When the installation is complete you need to add CMake to your path by executing the following on a terminal: 
+```Terminal
+sudo mkdir -p /usr/local/bin
+sudo /Applications/CMake.app/Contents/bin/cmake-gui --install=/usr/local/bin
+```
+Alternatively you can follow the steps provided on CMake: 
+From the "Tools" menu select "How to Install For Command Line Use".
+
 ## Visual Studio for Mac
 You can use [Visual Studio for Mac](https://www.visualstudio.com/vs/visual-studio-mac/) as your development IDE.
 
