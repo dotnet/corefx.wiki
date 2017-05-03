@@ -9,6 +9,8 @@ Before you proceed make sure that you review the prerequisites for .NET Core on 
 
 ## .NET Core dependencies
 
+###OpenSSL
+
 .NET Core requires OpenSSL when running on macOS. An easy way to obtain OpenSSL is by using the [Homebrew ("brew")](https://brew.sh/) package manager for macOS. After installing *brew*, install OpenSSL by executing the following commands at a Terminal (command) prompt:
 
 ```Terminal
@@ -18,8 +20,7 @@ mkdir -p /usr/local/lib
 ln -s /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/lib/
 ln -s /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/lib/
 ```
-
-After installing OpenSSL, download and install the .NET Core SDK from [.NET Downloads](https://www.microsoft.com/net/download/core). 
+###CMake
 
 [CMake](https://cmake.org/) is required to build the native libraries for MacOS. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). 
 When the installation is complete you need to add CMake to your path by executing the following on a terminal: 
@@ -29,6 +30,11 @@ sudo /Applications/CMake.app/Contents/bin/cmake-gui --install=/usr/local/bin
 ```
 Alternatively you can follow the steps provided on CMake: 
 From the "Tools" menu select "How to Install For Command Line Use".
+
+###.NET Core
+
+Download and install the .NET Core SDK from [.NET Downloads](https://www.microsoft.com/net/download/core). 
+
 
 ## Visual Studio for Mac
 You can use [Visual Studio for Mac](https://www.visualstudio.com/vs/visual-studio-mac/) as your development IDE.
