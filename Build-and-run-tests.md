@@ -16,7 +16,7 @@ Tips & tricks:
 
 Verify that you can build and execute tests.
 
-Follow the instructions building the repository as described on [this page].(https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).
+Follow the instructions building the repository as described on [this page](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md).
 If you want to get started quickly, from a Visual Studio command prompt, navigate to the project directory and follow the development process below:
 ![](https://github.com/haralabidis/FirstTimeContributors/blob/master/Assets/5-VSCommand.png?raw=true)
 
