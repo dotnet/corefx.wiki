@@ -2,14 +2,14 @@ This page describes the required steps for checking out the code repository.
 
 ### Quick Reference
 
-Typical workflow:
+#### Typical workflow
 
 1. [MS Internal] `\\fxcore\fxkit\install.cmd [<install_dir>]` - Downloads git.exe and friends.
     * TODO: Figure out public alternative, or publish the tooling repo.
 2. `git clone corefx` - Creates CoreFX repo copy in local dir 'corefx' (300 MB).
 3. `git remote add upstream dotnet` - Creates connection with https://github.com/dotnet/corefx. Powers `git get` custom command in FxKit.
 
-Tips & tricks:
+#### Tips & tricks
 
 * Git clone directory can be moved around (between disks/machines) without any harm.
 * [MS Internal] FxKit is a git repo (it can be moved around).
