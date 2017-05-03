@@ -2,6 +2,28 @@ This page describes the necessary steps for setting up your development environm
 
 Before you proceed make sure that you review the prerequisites for .NET Core on [MacOS](https://docs.microsoft.com/en-us/dotnet/articles/core/macos-prerequisites).
 
+## Supported macOS versions
+
+* macOS 10.12 "Sierra"
+* macOS 10.11 "El Capitan"
+
+## .NET Core dependencies
+
+.NET Core requires OpenSSL when running on macOS. An easy way to obtain OpenSSL is by using the [Homebrew ("brew")](https://brew.sh/) package manager for macOS. After installing *brew*, install OpenSSL by executing the following commands at a Terminal (command) prompt:
+
+```Terminal
+brew update
+brew install openssl
+mkdir -p /usr/local/lib
+ln -s /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/lib/
+ln -s /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/lib/
+```
+
+After installing OpenSSL, download and install the .NET Core SDK from [.NET Downloads](https://www.microsoft.com/net/download/core). 
+
+## Visual Studio for Mac
+You can use [Visual Studio for Mac](https://www.visualstudio.com/vs/visual-studio-mac/) as your development IDE.
+
 ## Installing the necessary workloads
 
 TODO
