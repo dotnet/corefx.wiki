@@ -18,4 +18,8 @@ TODO: We need reference table and also basic workflow (1 computer, 2 computers -
 | Delete file | Just delete file on disk + **git add <old_file>**, git will automatically detect deletes | tf delete &lt;file&gt; |
 | Undo (local) change | **git checkout -- &lt;file&gt;**<ul><li>Note: "git status" tells you the instructions</li></ul> | tf undo &lt;file&gt; |
 | **Sync / checkin / history** | | |
-
+| List pending & local-only changes | **git log**<ul><li>Lists changes which are not committed locally and which are not pushed to server yet</li></ul> | tf status |
+| Sync | **git pull -r**<ul><li>fetch + rebase</li></ul> | tf get |
+| Resolve conflicts | **tgit resolve** | tf resolve |
+| Diff | **tgit diff** | tf diff |
+| Checkin | <ul><li>Checkin locally (only into local history all edited files): **git commit -a**</li><li>Adjust local checkins before publishing them to server (e.g. squash=merge them together): **git rebase -i**<ul><li>Note: i=interactive mode (pops txt file editor)</li><li>Read the commands - use p/s/f as needed</li></ul></li><li>Push changes to server:<ul><li>**git push <repo_name> <branch_name>**</li><li>**git push origin my-feature**</li>Note: Never push into upstream</li><li>Review changes: **git compare**</li></ul> | tf checkin<br/>tf submit |
