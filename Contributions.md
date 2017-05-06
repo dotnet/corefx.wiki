@@ -13,6 +13,8 @@ May need updates or to be entirely replaced
 
 ## New content ideas
 
+Link [Contributing to .NET for Dummies](http://rion.io/2017/04/28/contributing-to-net-for-dummies/)
+
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
 
 ### Enlist + GitHub usage + Prereqs
