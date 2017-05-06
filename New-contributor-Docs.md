@@ -28,7 +28,7 @@ TODO: See ideas in [[Issues]]
 Basics:
 * Per-machine setup: [Machine setup](https://github.com/dotnet/corefx/wiki/Setting-up-the-development-environment) and [Fork and clone repo](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository)
 * [Build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests)
-* git commands and workflow - for newbies - TODO
+* [git commands and workflow](https://github.com/dotnet/corefx/wiki/git-reference) - for newbies
 * [Pick issue](https://github.com/dotnet/corefx/wiki/Pick-issue)
 * Coding guidelines - What to do and what not to do - TODO
 * Testing change - TODO
