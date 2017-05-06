@@ -35,9 +35,10 @@ TODO:
 | **Branches** | | |
 | Create branch / named set of changes ("shelveset") | **git checkout -b <branch_name>**<ul><li>Note: Branches are super-cheap, more like shelvesets</li><li>Beginner hint: Create a new branch before you try anything dangerous with git (pull / squash)</li></ul> | tf shelve |
 | Switch between branches ("shelvesets") | **git checkout <branch_name>**<br/>Hint: Use **master** as branch name | tf unshelve |
-| List active branch | **git status*<ul><li>Starts with active branch "On branch <branch_name>"</li></ul>Also in: **git branch** | -- |
+| List active branch | **git status**<ul><li>Starts with active branch "On branch <branch_name>"</li></ul>Also in: **git branch** | -- |
 | List branches | <ol><li>**git branch -a**</li><li>GitHub UI on your repo clone</li></ol> | tf shelvesets |
 | Merge branches | **git checkout <target_branch_name>**<br/>**git merge <source_branch_name>** | tf integrate |
 | Delete branch | <ol><li>Locally: **git branch -d <branch_name>**</li><li>Remotely: **git push origin --delete <branch_name>**</li></ol> | tf shelveset /delete |
-
-
+| **Other** | | |
+| Create stash / shelveset backup | <ul><li>Create: **git stash**</li><li>List all: **git stash list**</li><li>Restore: **git stash apply <stash_name>**</li><li>Delete: **git stash drop**</li></ul> | -- |
+| Rewriting history | http://sethrobertson.github.io/GitFixUm/fixup.html (incl. dangerous rewrite published history) | -- |
