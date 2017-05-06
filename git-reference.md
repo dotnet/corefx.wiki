@@ -1,10 +1,17 @@
 # git commands and workflow for beginners
 
+Goal: Keep it simple, no fancy stuff - just easiest way to get things done (and to understand them)
+
 ## Main text
 
-TODO: We need reference table and also basic workflow (1 computer, 2 computers - move work, PR updates / rebase)
+TODO:
+* We need reference table and also basic workflow (1 computer, 2 computers - move work, PR updates / rebase).
+* The workflow will naturally create branches for each fix (new git concept)
+* Picture with remote, origin and current will be worth thousands words ...
 
 ## Ideas / Notes
+
+**DISCLAIMER:** These are my old newbie zero-experience someone-told-me notes, they need to be validated.
 
 | Task             | Git command             | TFS command |
 |------------------|-------------------------|-------------|
@@ -23,3 +30,14 @@ TODO: We need reference table and also basic workflow (1 computer, 2 computers -
 | Resolve conflicts | **tgit resolve** | tf resolve |
 | Diff | **tgit diff** | tf diff |
 | Checkin | <ul><li>Checkin locally (only into local history all edited files): **git commit -a**</li><li>Adjust local checkins before publishing them to server (e.g. squash=merge them together): **git rebase -i**<ul><li>Note: i=interactive mode (pops txt file editor)</li><li>Read the commands - use p/s/f as needed</li></ul></li><li>Push changes to server:<ul><li>**git push <repo_name> <branch_name>**</li><li>**git push origin my-feature**</li>Note: Never push into upstream</li><li>Review changes: **git compare**</li></ul> | tf checkin<br/>tf submit |
+| Revert change | **TODO** | tf revert |
+| History view | **git log**<br/>UI: **gitk** | tf history |
+| **Branches** | | |
+| Create branch / named set of changes ("shelveset") | **git checkout -b <branch_name>**<ul><li>Note: Branches are super-cheap, more like shelvesets</li><li>Beginner hint: Create a new branch before you try anything dangerous with git (pull / squash)</li></ul> | tf shelve |
+| Switch between branches ("shelvesets") | **git checkout <branch_name>**<br/>Hint: Use **master** as branch name | tf unshelve |
+| List active branch | **git status*<ul><li>Starts with active branch "On branch <branch_name>"</li></ul>Also in: **git branch** | -- |
+| List branches | <ol><li>**git branch -a**</li><li>GitHub UI on your repo clone</li></ol> | tf shelvesets |
+| Merge branches | **git checkout <target_branch_name>**<br/>**git merge <source_branch_name>** | tf integrate |
+| Delete branch | <ol><li>Locally: **git branch -d <branch_name>**</li><li>Remotely: **git push origin --delete <branch_name>**</li></ol> | tf shelveset /delete |
+
+
