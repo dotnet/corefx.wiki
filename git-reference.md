@@ -11,6 +11,27 @@ TODO:
 
 ## Ideas / Notes
 
+### Logical worflow
+
+* Enlist / clone = get sources on your computer
+* Work on a fix/feature = create branch
+    * Tip: What if you forget and realize you have pending files in master, or if you committed to master
+* Update (sync) with latest master branch changes
+* File operations - edit, delete, rename (how)
+    * Note: Rename is auto-detected by file content, no 'rename' records in git
+* Publish (commit) changes locally
+    * Note: Don't worry about history too much, it can be cleaned up before final checkin
+    * ProTip: Don't mix unrelated changes, keep each bug fix / logical work separate - esp. separate larger code cleanup / refactoring / formatting changes (unlikely to introduce regressions) from real functional changes (which may potentially introduce regressions, etc.)
+* Backup changes on GitHub
+* Share changes between 2 computers (e.g. Laptop & main machine)
+* Create PR
+    * Cleanup your history prior to submitting PR
+    * //Link to Dos & Don't in PRs - TODO: Is this the right place?
+* Update PR to incorporate feedback
+    * Note: Do not merge master during PR work! Do rebase instead if history is too messy or if there are conflicting changes in master (which is rare!) - if unsure, do it only if you're asked. If you must merge, then do it only after all feedback is incorporated (to avoid restarting the code review from scratch). Note that rebase can be done automatically (by repo maintainers) upon merging your PR -- that should be the 95% case.
+
+### karelz's reference
+
 **DISCLAIMER:** These are my old newbie zero-experience someone-told-me notes, they need to be validated.
 
 | Task             | Git command             | TFS command |
