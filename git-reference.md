@@ -13,6 +13,8 @@ TODO:
 
 ### Logical worflow
 
+Idea: Describe this logical workflow and annotate it with git commands (in a table?)
+
 * Enlist / clone = get sources on your computer
 * Work on a fix/feature = create branch
     * Tip: What if you forget and realize you have pending files in master, or if you committed to master
