@@ -43,7 +43,7 @@ Advanced:
 
   * How to debug (VS, VS Code, windbg)
     * Mixed mode
-    * Linux
+    * Linux - [using SOS](https://blogs.msdn.microsoft.com/premier_developer/2017/05/02/debugging-net-core-with-sos-everywhere/)
     * Mac
   * How to investigate perf
     * Production level profiling (e.g. needed in [#13837](https://github.com/dotnet/corefx/issues/13837))
