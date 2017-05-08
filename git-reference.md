@@ -14,6 +14,8 @@ TODO:
 Very useful git blog posts - [Sara Ford's Blog](https://saraford.net/):
 * https://saraford.net/2017/05/02/how-to-fetch-down-updates-from-a-git-remote-repository-122/
 
+Useful starter: [Git and GitHub.com](https://guides.github.com/activities/hello-world/)
+
 ### Logical workflow
 
 Idea: Describe this logical workflow and annotate it with git commands (in a table?)
