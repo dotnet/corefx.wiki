@@ -17,9 +17,12 @@ Link [Contributing to .NET for Dummies](http://rion.io/2017/04/28/contributing-t
 
 Use parts of first-time Roslyn contribution blog post - [part1](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-getting-the-environment-ready/) and [part2](https://blog.decayingcode.com/post/contributing-to-open-source-my-first-roslyn-pull-request-fixing-the-bug/)
 
+Use / link [dotnet/docs contributing guide](https://github.com/dotnet/docs/blob/master/CONTRIBUTING.md) -- might be a good starter for people to get used to GitHub contributions, PR workflow, etc.
+
 ### Enlist + GitHub usage + Prereqs
 * uCRT: https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites
 * [MS internal] GitHub usage help: http://aka.ms/GitHelp
+* Great newbie article: [Git and GitHub.com](https://guides.github.com/activities/hello-world/)
 
 ### Source code structure
 CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
