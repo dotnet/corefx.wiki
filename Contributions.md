@@ -21,8 +21,6 @@ Use / link [dotnet/docs contributing guide](https://github.com/dotnet/docs/blob/
 
 ### Enlist + GitHub usage + Prereqs
 * uCRT: https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites
-* [MS internal] GitHub usage help: http://aka.ms/GitHelp
-* Great newbie article: [Git and GitHub.com](https://guides.github.com/activities/hello-world/)
 
 ### Source code structure
 CoreFX source code structure intro (pre-existing text, should be updated & moved appropriately)
