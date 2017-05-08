@@ -16,6 +16,8 @@ Very useful git blog posts - [Sara Ford's Blog](https://saraford.net/):
 
 Useful starter: [Git and GitHub.com](https://guides.github.com/activities/hello-world/)
 
+[MS internal] GitHub usage help: http://aka.ms/GitHelp
+
 ### Logical workflow
 
 Idea: Describe this logical workflow and annotate it with git commands (in a table?)
