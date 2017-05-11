@@ -1,4 +1,12 @@
-Build conference links
+## Build 2017 conference links
+
+### .NET Core
+
+* [Search: .NET Core](https://www.bing.com/search?q=.NET+Core) - 1st link
+* [Value of .NET Core](https://www.microsoft.com/net/core/platform)
+    * [TechEmpower benchmark](https://www.techempower.com/benchmarks/#section=data-r13&hw=ph&test=plaintext)
+
+### .NET Core 2.0 & .NET Standard 2.0
 
 * [2.0 Ship Dates](https://github.com/dotnet/core/blob/master/roadmap.md#ship-dates)
 * [2.0 APIs](https://github.com/dotnet/standard/blob/master/docs/faq.md#if-there-is-no-breaking-change-why-call-it-net-standard-20)
@@ -6,3 +14,14 @@ Build conference links
 * [2.0 Supported OS](https://github.com/dotnet/core/blob/master/roadmap.md#net-core-20---supported-os-versions)
     * [Respberry Pi](https://github.com/dotnet/core/blob/master/samples/RaspberryPiInstructions.md)
 * [.NET Standard versions](https://github.com/dotnet/standard/blob/master/docs/versions.md)
+* [CoreFX contributors](https://github.com/dotnet/corefx/graphs/contributors)
+    * [Pending PRs from community](https://github.com/dotnet/corefx/pulls) - see those with multiple assignees (temporarily blocked riskier non-essential changes for 2 weeks to ship high quality 2.0)
+    * [dotnet-bot](https://github.com/dotnet-bot)
+
+### .NET Framework
+
+* [What's new in .NET Framework (4.7)](https://msdn.microsoft.com/en-us/library/ms171868(v=vs.110).aspx)
+
+### Other
+
+* [.NET Conf](http://www.dotnetconf.net/)
