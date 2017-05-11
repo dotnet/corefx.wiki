@@ -1,7 +1,9 @@
 ## Build 2017 conference links
 
-### .NET Core
+### .NET
 
+* [.NET Standard Overview](https://weblog.west-wind.com/images/2016/ASP.NET%20Core%20Overview/NetPlatformOverviewTomorrow.png)
+    * [.NET platforms today](https://weblog.west-wind.com/images/2016/ASP.NET%20Core%20Overview/AspNetCoreToday.png)
 * [Search: .NET Core](https://www.bing.com/search?q=.NET+Core) - 1st link
 * [Value of .NET Core](https://www.microsoft.com/net/core/platform)
     * [TechEmpower benchmark](https://www.techempower.com/benchmarks/#section=data-r13&hw=ph&test=plaintext)
