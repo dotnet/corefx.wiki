@@ -53,6 +53,7 @@ Advanced:
     * Collecting perf data on .NET Core on Linux - [Vance's blog post](https://blogs.msdn.microsoft.com/vancem/2016/10/07/collecting-performance-data-on-linux-using-perfcollect-and-perfview/)
   * How trace Runtime event
     * On Windows - PerfView, on [Linux](http://blogs.microsoft.co.il/sasha/2017/03/30/tracing-runtime-events-in-net-core-on-linux/)
+  * How/when to run with GCStress (GCStress=3 on **retail build**)
   * How to change .NET Core docs
     * Tutorials, samples - https://github.com/dotnet/docs
     * API reference - same (should light up in ~April)
