@@ -42,6 +42,7 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
   * How to run Outerloop tets
 * How to submit PR
   * General rules (titles, what kind of changes, don't mix changes, coding style)
+    * Use [GitHub auto-closing](https://help.github.com/articles/closing-issues-via-commit-messages/) (e.g. "Fixes #12345" in PR text) - it creates nice links (see example: [#19732](https://github.com/dotnet/corefx/issues/19732))
   * @dotnet-bot docs
 
 ### Expose API in CoreFX
