@@ -23,3 +23,4 @@ These docs may need updates:
     * Adding APIs is hard: see HashCode example: https://twitter.com/terrajobst/status/799428189386747904
     * Which APIs belong / don't belong into CoreFX: https://github.com/dotnet/corefx/issues/18159#issuecomment-293105964
   * Motivation for formal API reviews and updating top post: https://github.com/dotnet/corefx/issues/4805#issuecomment-276447967
+  * How we prioritize - incl. importance of upvotes on top post of GitHub issues
