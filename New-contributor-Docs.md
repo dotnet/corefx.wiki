@@ -1,13 +1,11 @@
 ## Motivation, Goals, Rules
-We want to create better new-contributor docs, to encourage new contributors in CoreFX repo - see [#17534](https://github.com/dotnet/corefx/issues/17534)
+We want to create better new-contributor docs, to encourage new contributors in CoreFX repo and to make it easier for existing contributors to find the right information.
 
-To iterate really fast, we flipped CoreFX wiki into writable mode for everyone (for next few weeks), allowing fast collaboration without blocking on PR code reviews, etc. Feel free to improve the docs with your notes, gotchas, ideas, etc. If something as well covered in existing docs in the repo, please link rather than repeat the information. 
+To iterate really fast, CoreFX Wiki is now **writable for everyone**. It allows fast collaboration without blocking on PR code reviews, etc. Feel free to improve the docs with your notes, gotchas, ideas, etc. For even easier collaboration: [![Gitter](https://badges.gitter.im/dotnet/corefx-contrib-docs.svg)](https://gitter.im/dotnet/corefx-contrib-docs?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
 
-Once the docs are finalized, we will move them out of the wiki into CoreFX repo to return to the PR model.
+When the docs are finalized, we will move them back to CoreFX repo under PR model.
 
-Feel free to create sub-pages as necessary, please try to link them/make them reachable from this page, so that we can eventually just "copy-paste" the content into CoreFX [README.md](https://github.com/dotnet/corefx/blob/master/README.md), without larger restructuring/redesign of the navigation layout. It is fine to leave TODOs and intermittent notes/ideas in all pages now.
-
-Visit our collaboration space: [![Gitter](https://badges.gitter.im/dotnet/corefx-contrib-docs.svg)](https://gitter.im/dotnet/corefx-contrib-docs?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+Feel free to create sub-pages as necessary, please try to link them/make them reachable from this 'main' page, so that we can eventually just "copy-paste" the content into CoreFX [README.md](https://github.com/dotnet/corefx/blob/master/README.md), without larger restructuring/redesign of the navigation layout. It is fine to leave TODOs and intermittent notes/ideas in all pages for now - just follow the structure you see.
 
 Below is a skeleton to start filling out content.
 
