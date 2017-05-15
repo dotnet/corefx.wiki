@@ -32,7 +32,7 @@ Basics:
 * [Pick issue](https://github.com/dotnet/corefx/wiki/Pick-issue)
 * Coding guidelines - What to do and what not to do - TODO
 * Testing change - TODO
-* Creating PR - TODO (incl. PR guidelines)
+* [Creating a Pull Request](https://github.com/dotnet/corefx/wiki/Creating-a-Pull-Request)
 
 Advanced:
 * TODO - see ideas in [[Contributions]]
