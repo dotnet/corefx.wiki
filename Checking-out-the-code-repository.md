@@ -41,4 +41,23 @@ It will take a while to download but in the end you should see a success message
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/4-Clone.png)
 
+## Configure remote repository for synching
+
+In order to keep your fork up to date with the original repository you have to configure the remote repository.
+To list your current remote configured remote type the following command: **git remote -v** 
+
+You should see your personal repository configured for fetch and push, it will look something like this.
+origin	https://github.com/YourUsername/corefx.git/corefx.git (fetch)
+origin	https://github.com/YourUsername/corefx.git/corefx.git (push)
+
+Now configure the remote by typing the following command: **git remote add upstream https://github.com/dotnet/corefx.git**
+
+To verify that the remote has been setup correctly type again: **git remote -v** 
+
+You should now see your personal repository and the remote repository configured for fetch and push, it will look something like this.
+origin	https://github.com/YourUsername/corefx.git/corefx.git (fetch)
+origin	https://github.com/YourUsername/corefx.git/corefx.git (push)
+upstream https://github.com/dotnet/corefx.git (fetch)
+upstream https://github.com/dotnet/corefx.git (push)
+
 Once you have successfully cloned the repository, verify that you can [build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests).
