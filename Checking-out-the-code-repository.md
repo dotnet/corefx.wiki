@@ -7,6 +7,7 @@ This page describes the required steps for checking out the code repository.
 1. [MS Internal] `\\fxcore\fxkit\install.cmd [<install_dir>]` - Downloads git.exe and friends.
     * TODO: Figure out public alternative, or publish the tooling repo.
 2. `git clone corefx` - Creates CoreFX repo copy in local dir 'corefx' (300 MB).
+    * WARNING: Do not use directory with space until [#19883](https://github.com/dotnet/corefx/issues/19883) is fixed.
 3. `git remote add upstream dotnet` - Creates connection with https://github.com/dotnet/corefx. Powers `git get` custom command in FxKit.
 
 #### Tips & tricks
@@ -32,6 +33,8 @@ Navigate to the repository under your account, select Clone or download and copy
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/2-Clone.png)
 
 Open the command prompt, navigate to the location that you wish to clone the directory to and type the following command : **git clone "repository location copied above"**
+
+WARNING: Do not use directory with space until [#19883](https://github.com/dotnet/corefx/issues/19883) is fixed.
 
 It will look something like this:
 
