@@ -26,6 +26,25 @@ If you want to get started quickly, from a Visual Studio command prompt, navigat
 
 ![](https://github.com/haralabidis/FirstTimeContributors/blob/master/Assets/5-VSCommand.png?raw=true)
 
+### Running or Debugging a single test in Visual Studio
+To quickly run or debug a single test from within visual studio, you can use *trait filtering*. When applying the changes below, remove them before committing your changes, as they're only meant for local testing.
+
+* On your test, add a `TraitAttribute`. Example:
+```cs
+[Fact]
+[Trait("MyTrait", "MyTraitValue")]
+public void MyTest()
+{
+   // ...
+}
+```
+* Open properties of the test csproj in Visual Studio, by right-clicking the project in Solution Explorer and select *Properties*
+* Navigate to the Debug tab
+* In the command line arguments textbox, append ` -trait "MyTrait=MyTraitValue"`, where *MyTrait* and *MyTraitValue* are the values you specified in the `TraitAttribute` on your test. 
+* Right-click the test project in Solution explorer and select *Set as Startup Project*. 
+
+If you now press F5 to debug, the testrunner will only run the tests matching the specified trait filter, and if you set a breakpoint in your test it will be hit immediately. Pressing Ctrl-F5 will now run only the tests matching the trait filter.
+
 ### Sync
 `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
 Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
