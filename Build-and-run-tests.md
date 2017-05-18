@@ -1,5 +1,7 @@
 This page describes the process for compiling the repository and running tests.
 
+**TODO:** Rethink where to put the VS info (it is in 2 places in this doc), should be IMO at the end or called out from beginning. Now it IMO breaks the reading flow. We should also link it from Quick Reference IMO.
+
 ### Quick Reference
 
 #### Typical workflow
