@@ -45,6 +45,8 @@ public void MyTest()
 
 If you now press F5 to debug, the testrunner will only run the tests matching the specified trait filter, and if you set a breakpoint in your test it will be hit immediately. Pressing Ctrl-F5 will now run only the tests matching the trait filter.
 
+**Note** if you're done debugging your test, you should remove the `TraitAttribute` again and the trait filter from the debug tab in the project properties.
+
 ### Sync
 `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
 Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
