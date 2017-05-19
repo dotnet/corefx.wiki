@@ -47,8 +47,8 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
 
 ### Expose API in CoreFX
 Note: http://aka.ms/api-review LINK is used in file licenses
-* Add it for netcore20 (latest)
-* How to add tests
+* Add it for netcore20 (latest) - see [notes](https://github.com/dotnet/corefx/pull/19885#issuecomment-302827302)
+* How to add tests - see [notes](https://github.com/dotnet/corefx/pull/19885#issuecomment-302827302)
 
 ### Expose API across CoreCLR/CoreFX
 * Where to put tests (CoreFX)
