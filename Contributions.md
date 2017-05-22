@@ -52,6 +52,7 @@ Note: http://aka.ms/api-review LINK is used in file licenses
 
 ### Expose API across CoreCLR/CoreFX
 * Where to put tests (CoreFX)
+    * All new APIs are .NET Core-only, they should be in test file \*.netcoreapp.cs - see examples in [#19147](https://github.com/dotnet/corefx/pull/19147#issuecomment-301352244) or [#16996](https://github.com/dotnet/corefx/pull/16996)
 * How to run tests - https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md#testing-with-private-coreclr-bits
 * Exposing API: [#16996](https://github.com/dotnet/corefx/pull/16996) (Reflection.Emit)
 * Magic: (JanK) https://github.com/dotnet/corefx/pull/14396#issuecomment-267440477
