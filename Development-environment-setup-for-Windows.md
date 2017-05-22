@@ -17,16 +17,21 @@ If you have not installed Visual Studio yet, please do so by following the instr
     * VC++ 2015.3 v140 Toolset (x86, x64)
 
 * When doing an 'Individual Components' based install, the following are the minimum requirements:
-  * C# and Visual Basic Roslyn Compilers
-  * Static Analysis Tools
-  * .NET Portable Library Targeting Pack
-  * Windows 10 SDK or Windows 8.1 SDK
-  * Visual Studio C++ Core Features
-  * VC++ 2017 v141 Toolset (x86, x64)
-  * MSBuild
-  * .NET Framework 4.6 Targeting Pack
-  * Windows Universal CRT SDK
-  * VC++ 2015.3 v140 Toolset (x86, x64)
+  * .NET
+    * .NET Framework 4.6 Targeting Pack
+    * .NET Portable Library Targeting Pack
+  * Code tools
+    * Static Analysis Tools
+  * Compilers, build tools, and runtimes
+    * C# and Visual Basic Roslyn Compilers
+    * MSBuild
+    * VC++ 2015.3 v140 Toolset (x86, x64)
+    * VC++ 2017 v141 Toolset (x86, x64)
+    * Windows Universal CRT SDK
+  * Development activities
+    * Visual Studio C++ Core Features
+  * SDKs, libraries, and frameworks
+    * Windows 10 SDK or Windows 8.1 SDK
 
 If you have already installed Visual Studio, include any of the missing workflows or components above by following the steps provided in [modify Visual Studio](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio).
 
