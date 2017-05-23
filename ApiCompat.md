@@ -7,6 +7,15 @@ It is honor system. There are no PRs, anyone on GitHub can edit our wiki docs.
 
 The content will serve as database for platform-compat tool
 
+#### FAQ
+
+Q: Why not to use **Obsolete** instead?
+
+A: Obsolete attributes causes warnings. Warnings are often treated as Errors. Errors in compiler/framework update are viewed as breaking changes by large number of our customers. Roslyn team tried that in the past and fell back to do "warning waves" you have to opt-into.
+Tooling on the side has 2 pros:
+1. We can be agile and change/add things as we find them with fast shipping cycle.
+2. We can annotate already-shipped versions (.NET Framework 4.6.x/4.7/older, .NET Core 1.0/1.1)
+
 # Behavioral changes across platforms (compat breaks)
 
 ### System.Collections.Concurrent
