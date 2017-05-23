@@ -9,6 +9,24 @@ TODO:
 * The workflow will naturally create branches for each fix (new git concept)
 * Picture with remote, origin and current will be worth thousands words ...
 
+## Quick reference
+The table below describes the Git flow for creating and updating a pull request.
+
+| Task             | Git command             | Details     |
+|------------------|-------------------------|-------------|
+| Fork repository  | Fork the repository from the project's github page | See [Checking out the code repository](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository) |
+| Clone repository | `git clone https://github.com/YOUR-USERNAME/corefx.git` | See [Checking out the code repository](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository) |
+| Configure remote repository | `git remote add upstream https://github.com/dotnet/corefx.git` | See [Checking out the code repository](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository) |
+| Sync repository | `git fetch upstream`| Retrieve the latest code from the original fork. |
+| Sync repository | `git checkout master` | Checkout your fork's master branch. |
+| Sync repository | `git merge upstream/master` | Merge the latest code from the original to your fork's master branch. |
+| Create a branch | git branch < Name of the branch you want to create > | Creates a new branch on which you will add your code.|
+| Checkout a branch | git checkout < Name of the branch created above > | Sets your newly created branch as your current working branch | 
+| Add changes to the queue | git add --all | Stages all the files you have added and edited for commit| 
+| Commit changes with message | git commit -m < message > | Commits the changes to your local branch and includes the message as a description |
+| Push the changes to your remote branch | `git push` | Pushes the changes you committed earlier to your local branch to your remote branch| 
+| Raise a pull request| See details | See [Raising a pull request](https://github.com/dotnet/corefx/wiki/Creating-a-Pull-Request) |
+
 ## Ideas / Notes
 
 Very useful git blog posts - [Sara Ford's Blog](https://saraford.net/):
