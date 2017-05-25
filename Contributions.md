@@ -52,7 +52,14 @@ Note: http://aka.ms/api-review LINK is used in file licenses
 
 ### Expose API across CoreCLR/CoreFX
 * Where to put tests (CoreFX)
-    * All new APIs are .NET Core-only, they should be in test file \*.netcoreapp.cs - see examples in [#19147](https://github.com/dotnet/corefx/pull/19147#issuecomment-301352244) or [#16996](https://github.com/dotnet/corefx/pull/16996) or [#19885](https://github.com/dotnet/corefx/pull/19885#issuecomment-303040875) (which creates new netcoreapp configuration)
+    * All new APIs are initially .NET Core-Only, as such any tests covering a new API need to be in their own file (matching the *.netcoreapp.cs naming convention) which is conditioned to only be included in the .NET Core cross-compilation for the test project.
+    * As an end-to-end (using the System.MathF API as an example):
+        * Locate the [folder](https://github.com/dotnet/corefx/blob/master/src/System.Runtime.Extensions/tests/) containing the relevant test project
+        * Validate that the [Configuration.props](https://github.com/dotnet/corefx/blob/master/src/System.Runtime.Extensions/tests/Configurations.props) contains the relevant `BuildConfiguration` entries (this is a single property containing a `;` delimited list). There should be an entry for both `netcoreapp-Windows_NT` and `netcoreapp-Unix`.
+        * Validate that the [test project](https://github.com/dotnet/corefx/blob/master/src/System.Runtime.Extensions/tests/System.Runtime.Extensions.Tests.csproj) has a `<DefineConstants Condition="'$(TargetGroup)'=='netcoreapp'">$(DefineConstants);netcoreapp</DefineConstants>` entry.
+        * Validate that the test project contains the relevant build configuration entries (there should be a *-Debug and *-Release entry for each item in the `BuildConfiguration` list from the previous step). These should be `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Unix-Debug|AnyCPU'" />`, `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Unix-Release|AnyCPU'" />`, `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Windows_NT-Debug|AnyCPU'" />`, and `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Windows_NT-Release|AnyCPU'" />`.
+        * In the test project, locate an existing `ItemGroup` (or add a new `ItemGroup`) with `Condition="'$(TargetGroup)'=='netcoreapp'"` (it should be the only condition on the item group) and add a new `Compile` entry for the relevant test file (such as `<Compile Include="System\MathTests.netcoreapp.cs" />`). 
+    * Some other examples are [#19147](https://github.com/dotnet/corefx/pull/19147#issuecomment-301352244) or [#16996](https://github.com/dotnet/corefx/pull/16996) or [#19885](https://github.com/dotnet/corefx/pull/19885#issuecomment-303040875) (which creates new netcoreapp configuration)
 * How to run tests - https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md#testing-with-private-coreclr-bits
 * Exposing API: [#16996](https://github.com/dotnet/corefx/pull/16996) (Reflection.Emit)
 * Magic: (JanK) https://github.com/dotnet/corefx/pull/14396#issuecomment-267440477
