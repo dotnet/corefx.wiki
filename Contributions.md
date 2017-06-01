@@ -45,12 +45,10 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
     * Use [GitHub auto-closing](https://help.github.com/articles/closing-issues-via-commit-messages/) (e.g. "Fixes #12345" in PR text) - it creates nice links (see example: [#19732](https://github.com/dotnet/corefx/issues/19732))
   * @dotnet-bot docs
 
-### Expose API in CoreFX
+### Add & expose API in CoreFX (.NET Core only)
 Note: http://aka.ms/api-review LINK is used in file licenses
 * Add it for netcore20 (latest) - see [notes](https://github.com/dotnet/corefx/pull/19885#issuecomment-302827302)
 * How to add tests - see [notes](https://github.com/dotnet/corefx/pull/19885#issuecomment-302827302)
-
-### Expose API across CoreCLR/CoreFX
 * Where to put tests (CoreFX)
     * All new APIs are initially .NET Core-Only, as such any tests covering a new API need to be in their own file (matching the *.netcoreapp.cs naming convention) which is conditioned to only be included in the .NET Core cross-compilation for the test project.
     * As an end-to-end (using the System.MathF API as an example):
@@ -60,6 +58,8 @@ Note: http://aka.ms/api-review LINK is used in file licenses
         * Validate that the test project contains the relevant build configuration entries (there should be a *-Debug and *-Release entry for each item in the `BuildConfiguration` list from the previous step). These should be `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Unix-Debug|AnyCPU'" />`, `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Unix-Release|AnyCPU'" />`, `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Windows_NT-Debug|AnyCPU'" />`, and `<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'netcoreapp-Windows_NT-Release|AnyCPU'" />`.
         * In the test project, locate an existing `ItemGroup` (or add a new `ItemGroup`) with `Condition="'$(TargetGroup)'=='netcoreapp'"` (it should be the only condition on the item group) and add a new `Compile` entry for the relevant test file (such as `<Compile Include="System\MathTests.netcoreapp.cs" />`). 
     * Some other examples are [#19147](https://github.com/dotnet/corefx/pull/19147#issuecomment-301352244) or [#16996](https://github.com/dotnet/corefx/pull/16996) or [#19885](https://github.com/dotnet/corefx/pull/19885#issuecomment-303040875) (which creates new netcoreapp configuration)
+
+### Expose API across CoreCLR/CoreFX
 * How to run tests - https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md#testing-with-private-coreclr-bits
 * Exposing API: [#16996](https://github.com/dotnet/corefx/pull/16996) (Reflection.Emit)
 * Magic: (JanK) https://github.com/dotnet/corefx/pull/14396#issuecomment-267440477
