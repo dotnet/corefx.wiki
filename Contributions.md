@@ -28,6 +28,7 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
 * It may also contain a ```test``` folder containing the tests associated with that library, whether the implementation source lives in corefx or in coreclr.
 
 ### Small change
+* See [#20570](https://github.com/dotnet/corefx/issues/20570) discussion on the same topic
 * What kind of changes - LINK
   * Add:
     * Decisions to take / reject changes: https://github.com/dotnet/corefx/issues/6351#issuecomment-267779077
