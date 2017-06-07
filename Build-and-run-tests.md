@@ -2,7 +2,7 @@ This page describes the process for compiling the repository and running tests.
 
 **TODO:** Rethink where to put the VS info (it is in 2 places in this doc), should be IMO at the end or called out from beginning. Now it IMO breaks the reading flow. We should also link it from Quick Reference IMO.
 
-If you run into issues building on one of the OSes, see the [developer guide](https://github.com/dotnet/corefx/Documentation/project-docs/developer-guide.md) for some details (for instance the apt-get line for the packages needed on linux).
+If you run into issues building on one of the OSes, see the [developer guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md) for some details (for instance the apt-get line for the packages needed on linux).
 
 ### Quick Reference
 
