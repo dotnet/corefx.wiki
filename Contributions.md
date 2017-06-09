@@ -41,6 +41,7 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
     * msbuild /t:test /p:testdebugger=c:\debuggers\windbg.exe
   * How to rerun specific test
   * How to run Outerloop tets
+  * It is ok to test on just 1 platform locally and use CI to test the other platforms. Whatever is more convenient for contributor.
 * How to submit PR
   * General rules (titles, what kind of changes, don't mix changes, coding style)
     * Use [GitHub auto-closing](https://help.github.com/articles/closing-issues-via-commit-messages/) (e.g. "Fixes #12345" in PR text) - it creates nice links (see example: [#19732](https://github.com/dotnet/corefx/issues/19732))
