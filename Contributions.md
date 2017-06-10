@@ -45,7 +45,7 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
 * How to submit PR
   * General rules (titles, what kind of changes, don't mix changes, coding style)
     * Use [GitHub auto-closing](https://help.github.com/articles/closing-issues-via-commit-messages/) (e.g. "Fixes #12345" in PR text) - it creates nice links (see example: [#19732](https://github.com/dotnet/corefx/issues/19732))
-  * @dotnet-bot docs
+  * @dotnet-bot docs - use command "@dotnet-bot help" in PRs, or [search some older one](https://github.com/dotnet/corefx/pulls?utf8=%E2%9C%93&q=is%3Apr%20%22%40dotnet-bot%20help%22%20)
 
 ### Add & expose API in CoreFX (.NET Core only)
 Note: http://aka.ms/api-review LINK is used in file licenses
