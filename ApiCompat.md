@@ -9,7 +9,7 @@ The content will serve as database for platform-compat tool
 
 #### FAQ
 
-Q: Why not to use **Obsolete** instead?
+Q: Why not use **Obsolete** instead?
 
 A: Obsolete attributes causes warnings. Warnings are often treated as Errors. Errors in compiler/framework update are viewed as breaking changes by large number of our customers. Roslyn team tried that in the past and fell back to do "warning waves" you have to opt-into.
 Tooling on the side has 2 pros:
