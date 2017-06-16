@@ -40,7 +40,7 @@ CoreFX source code structure intro (pre-existing text, should be updated & moved
     * msbuild /t:test /p:testdebugger=devenv.exe
     * msbuild /t:test /p:testdebugger=c:\debuggers\windbg.exe
   * How to rerun specific test
-  * How to run Outerloop tets
+  * How to run Outerloop tets (explain Inner vs. Outer loop tests)
   * It is ok to test on just 1 platform locally and use CI to test the other platforms. Whatever is more convenient for contributor.
 * How to submit PR
   * General rules (titles, what kind of changes, don't mix changes, coding style)
