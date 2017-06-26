@@ -95,4 +95,4 @@ N/A
 * System.Security.Permissions - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0002.md
 * System.Net.\*WebRequest - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0003.md
 * System.Net.WebClient - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0004.md
-* System.Net.Mail.SmptClient - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0005.md
+* System.Net.Mail.SmtpClient - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0005.md
