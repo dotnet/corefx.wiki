@@ -34,14 +34,14 @@ Tooling on the side has 2 pros:
 * Affected platforms: All
 * Description: When AllowAutoRedirects is true, the implementation on desktop will automatically follow redirects, even when redirecting from an https URI to an http URI.  For security reasons, the implementation in .NET Core does not follow such redirects, instead either failing the request or simply not following the redirection as if AllowAutoRedirects was false.
 
-Details: [PR #21403](https://github.com/dotnet/corefx/pull/21403)
+Details: [issue #19098](https://github.com/dotnet/corefx/issues/19098)
 
 ##### PreAuthenticate
 * Affected platforms: UWP
 * Description: When PreAuthenticate is true, the HTTP stack will try to reuse any cached HTTP credentials (Authorization request header) for subsequent requests. The default is false. On the UWP platform, however, the default for this property is true. Setting the property to false is ignored. On UWP, HttpClientHandler is built on the WinRT
 APIs which in turn are built on WinInet. And WinInet always uses authentication caching internally.
 
-Details: [issue #19098](https://github.com/dotnet/corefx/issues/19098)
+Details: [PR #21403](https://github.com/dotnet/corefx/pull/21403)
 
 ### System.Security.Cryptography
 
