@@ -36,7 +36,20 @@ Tooling on the side has 2 pros:
 
 Details: [issue #19098](https://github.com/dotnet/corefx/issues/19098)
 
+##### MaxAutomaticRedirections
+* Affected platforms: UWP
+* Description: On the UWP platform, the default value for MaxAutomaticRedirections is 10. Setting the property to any other value is ignored. On UWP, HttpClientHandler is built on the WinRT APIs which use a hard-code value (default value of WinInet) for MaxAutomaticRedirections.
+
+Details: [PR #21511](https://github.com/dotnet/corefx/pull/21511)
+
+##### MaxResponseHeadersLength
+* Affected platforms: UWP
+* Description: On the UWP platform, the default value for MaxResponseHeadersLength is -1. This setting means that there is no limit. Setting the property to any other value is ignored. On UWP, HttpClientHandler is built on the WinRT APIs which use a hard-code value (default value of WinInet) for MaxResponseHeadersLength.
+
+Details: [PR #21511](https://github.com/dotnet/corefx/pull/21511)
+
 ##### PreAuthenticate
+
 * Affected platforms: UWP
 * Description: When PreAuthenticate is true, the HTTP stack will try to reuse any cached HTTP credentials (Authorization request header) for subsequent requests. The default is false. On the UWP platform, however, the default for this property is true. Setting the property to false is ignored. On UWP, HttpClientHandler is built on the WinRT
 APIs which in turn are built on WinInet. And WinInet always uses authentication caching internally.
