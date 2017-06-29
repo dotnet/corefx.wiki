@@ -56,6 +56,15 @@ APIs which in turn are built on WinInet. And WinInet always uses authentication 
 
 Details: [PR #21403](https://github.com/dotnet/corefx/pull/21403)
 
+##### UseDefaultCredentials
+
+* Affected platforms: UWP
+* Description: This property wil default to false (same as rest of .NET Core and .NET Framework). However, it cannot be
+set to true. The setter is a no-op. The UAP platform implementation of System.Net.Http uses a different set of rules for sending default credentials. It is based on whether the app has Enterprise Authentication capability as well as if the
+endpoint is specified in an intranet zone. This design is part of the base native WinInet and WinHTTP stacks. It was a design choice to provide optimum security as well as convenience for developers writing apps for enterprise scenarios.
+
+Details: [PR #21672](https://github.com/dotnet/corefx/pull/21672)
+
 ### System.Security.Cryptography
 
 #### SignedXml is missing constants defining SHA2 related algorithms
