@@ -65,6 +65,16 @@ endpoint is specified in an intranet zone. This design is part of the base nativ
 
 Details: [PR #21672](https://github.com/dotnet/corefx/pull/21672)
 
+### System.Net.HttpListener
+
+#### HttpListner
+
+* Affected platforms: UWP, Linux
+* Description: HTTPS connection support for HttpListener on the UWP or Linux platforms is not currently supported. Implementing this will require new APIs/behavior to configure TLS/SSL certificates in a cross-platform manner. This
+work be scheduled for a future release.
+
+Details: [issue #14691](https://github.com/dotnet/corefx/issues/14691)
+
 ### System.Net.WebSockets.Client
 
 #### ClientWebSocket
