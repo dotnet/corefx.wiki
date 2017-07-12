@@ -65,6 +65,16 @@ endpoint is specified in an intranet zone. This design is part of the base nativ
 
 Details: [PR #21672](https://github.com/dotnet/corefx/pull/21672)
 
+### System.Net.WebSockets.Client
+
+#### ClientWebSocket
+
+##### SendAsync
+* Affected platforms: UWP
+* Description: The UWP implementation of ClientWebSocket buffers the entire message before it can pass it to the underlying WinRT MessageWebSocket. This is due to missing support for sending partial messages in WinRT. This is a behavior difference from .NET Framework .NET Core.
+
+Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
+
 ### System.Security.Cryptography
 
 #### SignedXml is missing constants defining SHA2 related algorithms
