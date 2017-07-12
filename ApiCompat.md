@@ -71,7 +71,7 @@ Details: [PR #21672](https://github.com/dotnet/corefx/pull/21672)
 
 ##### SendAsync
 * Affected platforms: UWP
-* Description: The UWP implementation of ClientWebSocket buffers the entire message before it can pass it to the underlying WinRT MessageWebSocket. This is due to missing support for sending partial messages in WinRT. This is a behavior difference from .NET Framework .NET Core.
+* Description: The UWP implementation of ClientWebSocket buffers the entire message before it can pass it to the underlying WinRT MessageWebSocket. This is due to missing support for sending partial messages in WinRT. This is a behavior difference from .NET Framework and .NET Core.
 
 Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 
