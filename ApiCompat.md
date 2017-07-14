@@ -44,7 +44,7 @@ Details: [PR #21511](https://github.com/dotnet/corefx/pull/21511)
 
 ##### MaxRequestContentBufferSize
 * Affected platforms: .NET Core including UWP
-* Description: This property is not supported. In the .NET Framework it was only used when the handler needed to automatically buffer the request content. That only happened if neither 'Content-Length' nor 'Transfer-Encoding: chunked' request headers were specified. So, the handler thus needed to buffer in the request content to determine its length and then would choose 'Content-Length' semantics when POST'ing. In .NET Core and UAP platforms, the handler will resolve the ambiguity by always choosing 'Transfer-Encoding: chunked'. The handler will never automatically buffer in the request content. The property will always return a value of zero in the getter. The setter is ignored.
+* Description: This property is not supported. In the .NET Framework it was only used when the handler needed to automatically buffer the request content. That only happened if neither 'Content-Length' nor 'Transfer-Encoding: chunked' request headers were specified. So, the handler thus needed to buffer in the request content to determine its length and then would choose 'Content-Length' semantics when POST'ing. In .NET Core and UWP platforms, the handler will resolve the ambiguity by always choosing 'Transfer-Encoding: chunked'. The handler will never automatically buffer in the request content. The property will always return a value of zero in the getter. The setter is ignored.
 
 Details: [PR #22201](https://github.com/dotnet/corefx/pull/22201)
 
