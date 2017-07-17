@@ -81,6 +81,16 @@ work be scheduled for a future release.
 
 Details: [issue #14691](https://github.com/dotnet/corefx/issues/14691)
 
+### System.Net.NetworkInformation
+
+#### Ping
+
+##### Send/SendAsync/SendPingAsync
+* Affected platforms: UWP
+* Description: The UWP implementation of Ping.Send* APIs throws `PlatformNotSupportedException` due to missing Windows OS support for ICMP from AppContainer processes.
+
+Details: [issue #19583](https://github.com/dotnet/corefx/issues/19583)
+
 ### System.Net.WebSockets.Client
 
 #### ClientWebSocket
