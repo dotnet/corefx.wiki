@@ -142,7 +142,7 @@ Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 * In .NET Core the factory methods produce instances of private types, and the returned type cannot be controlled.
 
 #### Cryptographic algorithm instances with "Managed" in their name
-* Types such as SHA1Managed are written in managed code in .NET Framework. In .NET Core the types exist only for API compatibility, and they use the same system library that the `\[Algorithm\].Create()` instance would use.
+* Types such as SHA1Managed are written in managed code in .NET Framework. In .NET Core the types exist only for API compatibility, and they use the same system library that the `[Algorithm].Create()` instance would use.
   * Since SHA1Managed (et al) wraps an instance of `SHA1.Create()` (et al) it is marginally slower than using the factory.
   * Performance characteristics may differ between .NET Framework and .NET Core.
 
@@ -150,7 +150,7 @@ Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 * The "CryptoServiceProvider" suffix indicates types that are backed by the legacy Windows Cryptographic API (CAPI).
 * On Windows these types behave as their .NET Framework equivalent types behave.
 * On non-Windows OSes the types exist for compatibility, but as wrappers for (e.g.) `RSA.Create()`.
-  * Members which are specific to Windows CAPI, such as `ICspSymmetricAlgorithm.get_CspKeyContainerInfo()` will throw a `PlatformNotSupportedException`.
+  * Members which are specific to Windows CAPI, such as `ICspSymmetricAlgorithm.get_CspKeyContainerInfo()`, will throw a `PlatformNotSupportedException`.
 
 #### `Oid.FromFriendlyName(string)`, `new Oid(string).FriendlyName`, `Oid.FromValue(string).FriendlyName`
 * "Friendly Name" values for OIDs are provided by the system cryptographic libraries, with the exception of a small set of hard-coded lookups within .NET Core.
@@ -196,7 +196,7 @@ Details: [issue #18905](https://github.com/dotnet/corefx/issues/18905)
 
 N/A
 
-### System.Security.Cryptography.AsymmetricAlgorithm.KeyExchangeAlgorithm
+### `System.Security.Cryptography.AsymmetricAlgorithm.KeyExchangeAlgorithm`
 
 #### Motivation
 
@@ -262,18 +262,19 @@ The .NET Core implementation of Rijndael is functionally limited to the function
 
 #### Replacement
 
-System.Security.Cryptography.Aes
+`System.Security.Cryptography.Aes`
 
-`### `System.Security.Cryptography.RijndaelManaged`
+### `System.Security.Cryptography.RijndaelManaged`
 
 #### Motivation
 
 * The RijndaelManaged implementation on .NET Core is not implemented in managed code, it defers to Rijndael.Create().
+* The RijndaelManaged implementation on .NET Core is functionally limited to the AES behaviors.
 * On .NET Framework the RijndaelManaged class cannot be instantiated on computers with FIPS policy enforcement enabled.
 
 #### Replacement
 
-`Rijndael.Create()`
+`System.Security.Cryptography.Aes.Create()`.  (On .NET Framework, if non-AES Rijndael is required, `System.Security.Cryptography.Rijndael.Create()`)
 
 ### `System.Security.Cryptography.RSA.DecryptValue(byte[])`
 
@@ -295,7 +296,7 @@ This method has never been implemented by a subclass of RSA which was part of .N
 
 `System.Security.Cryptography.RSA.Encrypt(byte[], RSAEncryptionPadding)`
 
-`### `System.Security.Cryptography.SHA1Managed`
+### `System.Security.Cryptography.SHA1Managed`
 
 #### Motivation
 
@@ -304,9 +305,9 @@ This method has never been implemented by a subclass of RSA which was part of .N
 
 #### Replacement
 
-`SHA1.Create()`
+`System.Security.Cryptography.SHA1.Create()`
 
-`### `System.Security.Cryptography.SHA256Managed`
+### `System.Security.Cryptography.SHA256Managed`
 
 #### Motivation
 
@@ -315,9 +316,9 @@ This method has never been implemented by a subclass of RSA which was part of .N
 
 #### Replacement
 
-`SHA256.Create()`
+`System.Security.Cryptography.SHA256.Create()`
 
-`### `System.Security.Cryptography.SHA384Managed`
+### `System.Security.Cryptography.SHA384Managed`
 
 #### Motivation
 
@@ -326,9 +327,9 @@ This method has never been implemented by a subclass of RSA which was part of .N
 
 #### Replacement
 
-`SHA384.Create()`
+`System.Security.Cryptography.SHA384.Create()`
 
-`### `System.Security.Cryptography.SHA512Managed`
+### `System.Security.Cryptography.SHA512Managed`
 
 #### Motivation
 
@@ -337,7 +338,7 @@ This method has never been implemented by a subclass of RSA which was part of .N
 
 #### Replacement
 
-`SHA512.Create()`
+`System.Security.Cryptography.SHA512.Create()`
 
 ### `System.Security.Cryptography.AesCryptoServiceProvider`
 
@@ -441,7 +442,7 @@ On .NET Core RC2CryptoServiceProvider is written as a wrapper over RC2.Create(),
 
 #### Replacement
 
-`System.Security.Cryptography.SHA256.Create()`
+`System.Security.Cryptography.SHA256.Create()` (as of .NET Framework 4.6.2, SHA256.Create() no longer throws when FIPS policy enforcement is enabled)
 
 ### `System.Security.Cryptography.SHA384CryptoServiceProvider`
 
@@ -452,7 +453,7 @@ On .NET Core RC2CryptoServiceProvider is written as a wrapper over RC2.Create(),
 
 #### Replacement
 
-`System.Security.Cryptography.SHA384.Create()`
+`System.Security.Cryptography.SHA384.Create()`  (as of .NET Framework 4.6.2, SHA384.Create() no longer throws when FIPS policy enforcement is enabled)
 
 ### `System.Security.Cryptography.SHA512CryptoServiceProvider`
 
@@ -463,7 +464,7 @@ On .NET Core RC2CryptoServiceProvider is written as a wrapper over RC2.Create(),
 
 #### Replacement
 
-`System.Security.Cryptography.SHA512.Create()`
+`System.Security.Cryptography.SHA512.Create()`  (as of .NET Framework 4.6.2, SHA512.Create() no longer throws when FIPS policy enforcement is enabled)
 
 ### `System.Security.Cryptography.TripleDESCryptoServiceProvider`
 
@@ -588,6 +589,8 @@ using (var chain = new X509Chain())
     }
 }
 ```
+
+Or, if only the validity period was intended as a check, use the `cert.NotBefore` and `cert.NotAfter` values.
 
 ### `System.Security.Cryptography.X509Store.AddRange`
 
