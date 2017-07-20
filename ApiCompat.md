@@ -276,6 +276,54 @@ The .NET Core implementation of Rijndael is functionally limited to the function
 
 `System.Security.Cryptography.Aes.Create()`.  (On .NET Framework, if non-AES Rijndael is required, `System.Security.Cryptography.Rijndael.Create()`)
 
+### `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(byte[], byte[], int)`
+
+#### Motivation
+
+This constructor overload chooses SHA-1 as the basis for the HMAC, hiding the algorithm choice.
+
+#### Replacement
+
+.NET Core users should change to `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(byte[], byte[], int, HashAlgorithmName)`, using HashAlgorithmName.SHA1 when needed for compatibility.
+
+The new overload is not available in .NET Framework at this time.
+
+### `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, byte[])`
+
+#### Motivation
+
+This constructor overload chooses SHA-1 as the basis for the HMAC, hiding the algorithm choice; it also chooses an iteration count of 1000, which is considered too low by modern standards.
+
+#### Replacement
+
+.NET Core users should change to `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, byte[], int, HashAlgorithmName)`, using HashAlgorithmName.SHA1 and 1000 iterations when needed for compatibility.
+
+While the HashAlgorithmName overload is not available to current .NET Framework versions, the `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, byte[], int)` overload should be preferred.
+
+### `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, int)`
+
+#### Motivation
+
+This constructor overload chooses SHA-1 as the basis for the HMAC, hiding the algorithm choice.  It also choses 1000 for the iteration count, a value considered too low by modern standards.
+
+#### Replacement
+
+.NET Core users should change to `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, int, int, HashAlgorithmName)`, using HashAlgorithmName.SHA1 and 1000 iterations when needed for compatibility.
+
+While the HashAlgorithmName overload is not available to current .NET Framework versions, the `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, int, int)` overload should be preferred.
+
+### `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, int, int)`
+
+#### Motivation
+
+This constructor overload chooses SHA-1 as the basis for the HMAC, hiding the algorithm choice.
+
+#### Replacement
+
+.NET Core users should change to `System.Security.Cryptography.Rfc2898DeriveBytes.ctor(string, int, int, HashAlgorithmName)`, using HashAlgorithmName.SHA1 when needed for compatibility.
+
+The new overload is not available in .NET Framework at this time.
+
 ### `System.Security.Cryptography.RSA.DecryptValue(byte[])`
 
 #### Motivation
