@@ -123,7 +123,50 @@ Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 * Affected platforms: Non-Windows
 * Description: Throws `PlatformNotSupportedException` if not on Windows (https://github.com/dotnet/corefx/issues/6746)
 
+#### `X509Certificates` on macOS
+* In .NET Core 1.x certificates were backed by OpenSSL, now they are backed by Security.framework
+  * X509Certificate2.Handle is now a SecIdentityRef or SecCertificateRef value, as appropriate.
+  * new X509Certificate2(IntPtr) will only work for a SecIdentityRef or SecCertificateRef value, not an OpenSSL X509\*.
+* X509Store is now driven by Keychain services
+  * Data previously added to an X509Store will not be discovered X509Store any longer.
+  * Custom stores can not be created, because Keychain creation requires data not available in the API surface.
+* X509Certificate2.PrivateKey
+  * On .NET Framework this returns instances of RSACryptoServiceProvider or DSACryptoServiceProvider, and no other types.
+  * On .NET Core this returns the value of cert.GetRSAPrivateKey() or cert.GetDSAPrivateKey(), which are not tightly constrained in their specific return type.
 
+#### `AsymmetricAlgorithm.FromXmlString` (or `ToXmlString`)
+* In .NET Core these methods are not implemented due to a cycle in dependencies between XML, HTTP, and cryptography.
+
+#### `[Algorithm].Create()`
+* In .NET Framework the `Create()` factories for cryptographic algorithms (`Aes.Create()`, `RSA.Create()`, et cetera) produce instances of public types (e.g. `RSACryptoServiceProvider`), and the returned type can be controlled via CryptoConfig.
+* In .NET Core the factory methods produce instances of private types, and the returned type cannot be controlled.
+
+#### Cryptographic algorithm instances with "Managed" in their name
+* Types such as SHA1Managed are written in managed code in .NET Framework. In .NET Core the types exist only for API compatibility, and they use the same system library that the `\[Algorithm\].Create()` instance would use.
+  * Since SHA1Managed (et al) wraps an instance of `SHA1.Create()` (et al) it is marginally slower than using the factory.
+  * Performance characteristics may differ between .NET Framework and .NET Core.
+
+#### Cryptographic algorithm instances with "CryptoServiceProvider" in their name
+* The "CryptoServiceProvider" suffix indicates types that are backed by the legacy Windows Cryptographic API (CAPI).
+* On Windows these types behave as their .NET Framework equivalent types behave.
+* On non-Windows OSes the types exist for compatibility, but as wrappers for (e.g.) `RSA.Create()`.
+  * Members which are specific to Windows CAPI, such as `ICspSymmetricAlgorithm.get_CspKeyContainerInfo()` will throw a `PlatformNotSupportedException`.
+
+#### `Oid.FromFriendlyName(string)`, `new Oid(string).FriendlyName`, `Oid.FromValue(string).FriendlyName`
+* "Friendly Name" values for OIDs are provided by the system cryptographic libraries, with the exception of a small set of hard-coded lookups within .NET Core.
+  * In general FriendlyName should only be used to display data, and never as a programmatic decision.
+  * .NET Core on Windows will behave as .NET Framework behaved.
+    * Caution: Many OID Friendly Name values are localized on Windows.
+  * .NET Core on Linux uses the OpenSSL "long name" string for a given object ID.
+  * .NET Core on macOS only has the hard-coded lookup table, resulting in significantly more exceptions from `Oid.FromFriendlyName(string)`.
+
+#### `System.Security.Cryptography.Rijndael`, `System.Security.Cryptography.RijndaelManaged`
+* In .NET Framework the `Rijndael` class represents the Rijndael algorithm, which permits `BlockSize` values other than 128-bit.
+* In .NET Core the `Rijndael` class exists only for compatibility. The `RijndaelManaged` class uses the subset of the Rijndael algorithm which is standardized as AES.
+
+#### `System.Security.Cryptography.RSAOAEPKeyExchangeFormatter`, `System.Security.Cryptography.RSAOAEPKeyExchangeDeformatter`
+* The .NET Framework version of these classes has a legacy fallback which may present pre-padded data to the `RSA.EncryptValue(byte[])` method, permitting interoperability to custom RSA types implemented before .NET 4.6 added the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
+* .NET Core only uses the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 
 # Obsolete/Deprecated APIs
 
@@ -152,6 +195,423 @@ Details: [issue #18905](https://github.com/dotnet/corefx/issues/18905)
 #### Replacement
 
 N/A
+
+### System.Security.Cryptography.AsymmetricAlgorithm.KeyExchangeAlgorithm
+
+#### Motivation
+
+This `string` value has inconsistent behavior across the algorithm implementations.
+
+#### Replacement
+
+* `KeyExchangeAlgorithm` only makes sense for RSA, so one easy replacement is the [pattern matching expression](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-7#pattern-matching) `if (key is RSA rsa)`.
+* For an RSA algorithm instance the KeyExchangeAlgorithm was a coarse proxy for testing if the key had encryption enabled. The correct replacement is a `try { encrypt/decrypt } catch (CryptographicException) { }` statement.
+
+### `System.Security.Cryptography.AsymmetricAlgorithm.SignatureAlgorithm`
+
+#### Motivation
+
+This `string` value has inconsistent behavior across the algorithm implementations.
+
+#### Replacement
+
+A type check (`is`, `as`, or pattern-is-assignment).
+
+### `System.Security.Cryptography.AesManaged`
+
+#### Motivation
+
+* The AesManaged implementation on .NET Core is not implemented in managed code, it defers to Aes.Create().
+* On .NET Framework the AesManaged class cannot be instantiated on computers with FIPS policy enforcement enabled.
+
+#### Replacement
+
+`Aes.Create()`
+
+### System.Security.Cryptography.DES
+
+#### Motivation
+
+DES (Data Encryption Standard) is a weak algorithm due to its small keyspace (56 bits) and small block size (64 bits). DES should not be used for directly encrypting data, but may be appropriate in specialized circumstances:
+
+* Decrypting data already encrypted with DES.
+* Used where required as part of a specification
+* Used as a primitive in the construction of a larger algorithm, such as DES-EDE, aka 3DES, aka TripleDES.
+
+#### Replacement
+
+System.Security.Cryptography.Aes is a representation of the AES (Advanced Encryption Standard) algorithm, the replacement recommended by [NIST SP 800-57, Part 1, Revision 4](http://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r4.pdf).
+
+### `System.Security.Cryptography.RC2`
+
+#### Motivation
+
+RC2 is an old algorithm which should not be used for encrypting new data.
+
+#### Replacement
+
+System.Security.Cryptography.Aes is a representation of the AES (Advanced Encryption Standard) algorithm, the replacement recommended by [NIST SP 800-57, Part 1, Revision 4](http://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r4.pdf).
+
+### `System.Security.Cryptography.Rijndael`
+
+#### Motivation
+
+The AES algorithm is the Rijndael algorithm with a BlockSize value fixed at 128-bit. Few platforms support Rijndael, but most support AES.
+
+The .NET Core implementation of Rijndael is functionally limited to the functionality of AES.
+
+#### Replacement
+
+System.Security.Cryptography.Aes
+
+`### `System.Security.Cryptography.RijndaelManaged`
+
+#### Motivation
+
+* The RijndaelManaged implementation on .NET Core is not implemented in managed code, it defers to Rijndael.Create().
+* On .NET Framework the RijndaelManaged class cannot be instantiated on computers with FIPS policy enforcement enabled.
+
+#### Replacement
+
+`Rijndael.Create()`
+
+### `System.Security.Cryptography.RSA.DecryptValue(byte[])`
+
+#### Motivation
+
+This method has never been implemented by a subclass of RSA which was part of .NET Core or the .NET Framework, and it has no officially defined behavior.
+
+#### Replacement
+
+`System.Security.Cryptography.RSA.Decrypt(byte[], RSAEncryptionPadding)`
+
+### `System.Security.Cryptography.RSA.EncryptValue(byte[])`
+
+#### Motivation
+
+This method has never been implemented by a subclass of RSA which was part of .NET Core or the .NET Framework, and it has no officially defined behavior.
+
+#### Replacement
+
+`System.Security.Cryptography.RSA.Encrypt(byte[], RSAEncryptionPadding)`
+
+`### `System.Security.Cryptography.SHA1Managed`
+
+#### Motivation
+
+* The SHA1Managed implementation on .NET Core is not implemented in managed code, it defers to SHA1.Create().
+* On .NET Framework the SHA1Managed class cannot be instantiated on computers with FIPS policy enforcement enabled.
+
+#### Replacement
+
+`SHA1.Create()`
+
+`### `System.Security.Cryptography.SHA256Managed`
+
+#### Motivation
+
+* The SHA256Managed implementation on .NET Core is not implemented in managed code, it defers to SHA256.Create().
+* On .NET Framework the SHA256Managed class cannot be instantiated on computers with FIPS policy enforcement enabled.
+
+#### Replacement
+
+`SHA256.Create()`
+
+`### `System.Security.Cryptography.SHA384Managed`
+
+#### Motivation
+
+* The SHA384Managed implementation on .NET Core is not implemented in managed code, it defers to SHA384.Create().
+* On .NET Framework the SHA384Managed class cannot be instantiated on computers with FIPS policy enforcement enabled.
+
+#### Replacement
+
+`SHA384.Create()`
+
+`### `System.Security.Cryptography.SHA512Managed`
+
+#### Motivation
+
+* The SHA512Managed implementation on .NET Core is not implemented in managed code, it defers to SHA512.Create().
+* On .NET Framework the SHA512Managed class cannot be instantiated on computers with FIPS policy enforcement enabled.
+
+#### Replacement
+
+`SHA512.Create()`
+
+### `System.Security.Cryptography.AesCryptoServiceProvider`
+
+#### Motivation
+
+* On .NET Framework AesCryptoServiceProvider uses the legacy Windows Cryptographic API (API). In Windows 8.1 and newer the CAPI implementation calls the CNG implementation, making this type automatically marginally slower than AesCng.
+* On .NET Core AesCryptoServiceProvider is written as a wrapper over Aes.Create(), making this type marginally slower than calling Aes.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.Aes.Create()`
+
+### `System.Security.Cryptography.DESCryptoServiceProvider`
+
+#### Motivation
+
+* DES (Data Encryption Standard) is a weak algorithm.
+* On .NET Core DESCryptoServiceProvider is written as a wrapper over DES.Create(), making this type marginally slower than calling DES.Create() directly.
+
+#### Replacement
+
+When DES is required, `System.Security.Cryptography.DES.Create()`.
+
+Otherwise, `System.Security.Cryptography.Aes` is a representation of the AES (Advanced Encryption Standard) algorithm, the replacement recommended by [NIST SP 800-57, Part 1, Revision 4](http://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r4.pdf). 
+
+### `System.Security.Cryptography.DSACryptoServiceProvider`
+
+#### Motivation
+
+* DSACryptoServiceProvider only supports FIPS 186-2 DSA, which has a keysize limitation of 1024-bit and SHA-1 as the only choice for digest algorithm.
+* On .NET Core on non-Windows systems DSACryptoServiceProvider is written as a wrapper over DSA.Create(), making this type marginally slower than calling DSA.Create() directly, and CAPI-specific members will throw exceptions.
+
+#### Replacement
+
+* If direct interop is required to Windows CAPI, no replacement exists.
+* If DSA is required, use `System.Security.Cryptography.DSA.Create()`.
+* If the algorithm choice is flexible, consider changing to RSA (`System.Security.Cryptography.RSA.Create()`) or Elliptic-Curve DSA (ECDSA) (`System.Security.Cryptography.ECDsa.Create()`).
+
+### `System.Security.Cryptography.MD5CryptoServiceProvider`
+
+#### Motivation
+
+On .NET Core MD5CryptoServiceProvider is written as a wrapper over MD5.Create(), making this type marginally slower than calling MD5.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.MD5.Create()`
+
+### `System.Security.Cryptography.RC2CryptoServiceProvider`
+
+#### Motivation
+
+On .NET Core RC2CryptoServiceProvider is written as a wrapper over RC2.Create(), making this type marginally slower than calling RC2.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.RC2.Create()`
+
+### `System.Security.Cryptography.RNGCryptoServiceProvider`
+
+#### Motivation
+
+* On .NET Framework RNGCryptoServiceProvider is the implementation returned by RandomNumberGenerator.Create()
+* On .NET Core RNGCryptoServiceProvider is written as a wrapper over RandomNumberGenerator.Create(), making this type marginally slower than calling RandomNumberGenerator.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.RandomNumberGenerator.Create()`
+
+### `System.Security.Cryptography.RSACryptoServiceProvider`
+
+#### Motivation
+
+* RSACryptoServiceProvider does not have support for OAEP encryption or decryption with SHA-2 (SHA256, SHA384, SHA512) as the choice of hash algorithm.
+* RSACryptoServiceProvider does not have support for RSA-PSS signature generation or validation.
+* On .NET Core on non-Windows systems RSACryptoServiceProvider is written as a wrapper over RSA.Create(), making this type marginally slower than calling RSA.Create() directly, and CAPI-specific members will throw exceptions.
+
+#### Replacement
+
+* If direct interop is required to Windows CAPI, no replacement exists.
+* Otherwise, `System.Security.Cryptography.RSA.Create()`
+  * On .NET Framework `RSA.Create()` returns an instance of RSACryptoServiceProvider. This behavior can be changed via CryptoConfig, or callers may need to cross-compile and instantiate `System.Security.Cryptography.RSACng` directly.
+
+### `System.Security.Cryptography.SHA1CryptoServiceProvider`
+
+#### Motivation
+
+* On .NET Framework SHA1CryptoServiceProvider uses the legacy Windows Cryptographic API (API). In Windows 8.1 and newer the CAPI implementation calls the CNG implementation, making this type automatically marginally slower than SHA1Cng.
+* On .NET Core SHA1CryptoServiceProvider is written as a wrapper over SHA1.Create(), making this type marginally slower than calling SHA1.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.SHA1.Create()`
+
+### `System.Security.Cryptography.SHA256CryptoServiceProvider`
+
+#### Motivation
+
+* On .NET Framework SHA256CryptoServiceProvider uses the legacy Windows Cryptographic API (API). In Windows 8.1 and newer the CAPI implementation calls the CNG implementation, making this type automatically marginally slower than SHA256Cng.
+* On .NET Core SHA256CryptoServiceProvider is written as a wrapper over SHA256.Create(), making this type marginally slower than calling SHA256.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.SHA256.Create()`
+
+### `System.Security.Cryptography.SHA384CryptoServiceProvider`
+
+#### Motivation
+
+* On .NET Framework SHA384CryptoServiceProvider uses the legacy Windows Cryptographic API (API). In Windows 8.1 and newer the CAPI implementation calls the CNG implementation, making this type automatically marginally slower than SHA384Cng.
+* On .NET Core SHA384CryptoServiceProvider is written as a wrapper over SHA384.Create(), making this type marginally slower than calling SHA384.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.SHA384.Create()`
+
+### `System.Security.Cryptography.SHA512CryptoServiceProvider`
+
+#### Motivation
+
+* On .NET Framework SHA512CryptoServiceProvider uses the legacy Windows Cryptographic API (API). In Windows 8.1 and newer the CAPI implementation calls the CNG implementation, making this type automatically marginally slower than SHA512Cng.
+* On .NET Core SHA512CryptoServiceProvider is written as a wrapper over SHA512.Create(), making this type marginally slower than calling SHA512.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.SHA512.Create()`
+
+### `System.Security.Cryptography.TripleDESCryptoServiceProvider`
+
+#### Motivation
+
+* On .NET Framework TripleDESCryptoServiceProvider uses the legacy Windows Cryptographic API (API). In Windows 8.1 and newer the CAPI implementation calls the CNG implementation, making this type automatically marginally slower than TripleDESCng.
+* On .NET Core TripleDESCryptoServiceProvider is written as a wrapper over TripleDES.Create(), making this type marginally slower than calling TripleDES.Create() directly.
+
+#### Replacement
+
+`System.Security.Cryptography.TripleDES.Create()`
+
+### `System.Security.Cryptography.X509Certificates.PublicKey.Key`
+
+#### Motivation
+
+* This property returns the same object on each call.  Since the returned value is `IDisposable`, but the containing class is not, it is difficult to properly manage the object lifetime.
+* This property is limited to the RSA and DSA algorithms, it has no support for ECDSA.
+* On .NET Framework this property returns instances of RSACryptoServiceProvider and DSACryptoServiceProvider, which are no longer recommended for use.
+* On .NET Core the returned objects may not be of the same type as .NET Framework, leading to exceptions when the caller performs a hard-cast.
+
+#### Replacement
+
+Usually this property is only invoked in the context of a certificate, e.g. `cert.PublicKey.Key`. In those cases:
+
+* RSA: `cert.GetRSAPublicKey()`
+* DSA: `cert.GetDSAPublicKey()`
+* ECDSA: `cert.GetECDsaPublicKey()`
+
+### `System.Security.Cryptography.X509Certificates.X509Certificate..ctor` (all overloads)
+
+#### Motivation
+
+The X509Certificate2 class provides more functionality than the X509Certificate class and has essentially no extra cost to instantiation.
+
+#### Replacement
+
+The equivalent signature overload of the `System.Security.Cryptography.X509Certificate2` constructor.
+
+### `System.Security.Cryptography.X509Certificates.X509Certificate.Import` (all overloads)
+
+#### Motivation
+
+* Most users of X509Certificate and X509Certificate2 objects assume that the object is immutable except for the `Reset()`/`Dispose()` methods, the use of `Import` violates this assumption.
+* These methods are not implemented in .NET Core.
+
+#### Replacement
+
+The equivalent signature overload of the `System.Security.Cryptography.X509Certificate2` constructor.
+
+### `System.Security.Cryptography.X509Certificates.X509Certificate2.set_FriendlyName`
+
+#### Motivation
+
+This method is only available on Windows (other operating systems result in a `PlatformNotSupportedException`). When used on an X509Certificate2 instance whose underlying PCCERT_CONTEXT belongs to a persisted certificate store, assigning this property changes the value persisted within the store, affecting future copies.
+
+#### Replacement
+
+If `FriendlyName` is being used as a means of temporarily identifying a certificate instance, use an application-local construction, such as a `Dictionary<string, X509Certificate2>`.
+
+If `FriendlyName` is being used for the purpose of a side effect to the persisted Windows certificate store, continue using it, but be aware of the platform-specific limitations.
+
+### `System.Security.Cryptography.X509Certificates.get_PrivateKey`
+
+#### Motivation
+
+* This property returns the same object on each call.  Since the returned value is `IDisposable`, but the containing class is not, it is difficult to properly manage the object lifetime.
+* This property is limited to the RSA and DSA algorithms, it has no support for ECDSA.
+* On .NET Framework this property returns instances of RSACryptoServiceProvider and DSACryptoServiceProvider, which are no longer recommended for use.
+  * The returned RSACryptoServiceProvider will use whatever CSP it had at the time of import (or creation). Frequently this is PROV_RSA_FULL, which is not capable of SHA-2 based signature generation or verification.
+  * RSACryptoServiceProvider and DSACryptoServiceProvider are unable to access keys stored within a CNG Key Storage Provider.
+* On .NET Core the returned objects may not be of the same type as .NET Framework, leading to exceptions when the caller performs a hard-cast.
+
+#### Replacement
+
+* RSA: `cert.GetRSAPrivateKey()`
+* DSA: `cert.GetDSAPrivateKey()`
+* ECDSA: `cert.GetECDsaPrivateKey()`
+
+### `System.Security.Cryptography.X509Certificates.X509Certificate2.set_FriendlyName`
+
+#### Motivation
+
+This property setter is not available in .NET Core (invoking it results in a `PlatformNotSupportedException`).
+
+On .NET Framework, when used on an X509Certificate2 instance whose underlying PCCERT_CONTEXT belongs to a persisted certificate store, assigning this property changes the value persisted within the store, affecting future copies.
+
+Utilizing the property setter may violate assumptions other users of this object may have about object immutability.
+
+#### Replacement
+
+The new methods `cert.CopyWithPrivateKey(RSA)`, `cert.CopyWithPrivateKey(DSA)`, and `cert.CopyWithPrivateKey(ECDsa)` will produce a new X509Certificate2 object with the private key associated.
+
+If the persisted store side effect of this property is desired:
+* Ensure that the private key reference is a persisted key
+  * `if (key is ICspAsymmetricAlgorithm capiKey) check that capiKey.CspKeyContainerInfo.KeyContainerName is not null or empty`
+  * `if (key is RSACng rsaCng) check that rsaCng.Key.KeyName is not null or empty`
+    * (similar for DSACng and ECDsaCng)
+* Use the appropriate `CopyWithPrivateKey` (extension) method.
+* Open the appropriate `X509Store` with `OpenFlags.ReadWrite`
+* Add the new certificate to the store, this will replace the existing store certificate with the new one.
+  * Other data such as FriendlyName, Archived, and other certificate properties may be lost.
+
+Alternatively, P/Invoke `CertSetCertificateContextProperty` appropriately, using `cert.Handle` as the value for `pCertContext`.
+
+### `System.Security.Cryptography.X509Certificate2.Verify()`
+
+#### Motivation
+
+The `Verify` method simply returns the result of `X509Chain.Build(cert)` (revocation-enabled, with DateTime.Now as the effective time).  If `Verify` returns `false` many callers call X509Chain.Build to determine the source of the error, which leads to duplicated work.
+
+#### Replacement
+
+```c#
+using (var chain = new X509Chain())
+{
+    bool verified = chain.Build(cert);
+
+    if (!verified)
+    {
+       // custom logic as needed
+    }
+}
+```
+
+### `System.Security.Cryptography.X509Store.AddRange`
+
+#### Motivation
+
+When an Exception is thrown it is possible that the store is in a modified state.
+
+X509Store.Add has cases where Add has no visible effect, but during attempted cleanup from an Exception being thrown `AddRange` will call `Remove` on every element which was already added.  This may result in a net deletion of certificates from an X509Store.
+
+#### Replacement
+
+Use `X509Store.Add` and application-specific logic for handling rollback (or not) in the event of an Exception.
+
+### `System.Security.Cryptography.X509Store.RemoveRange`
+
+#### Motivation
+
+When an Exception is thrown it is possible that the store is in a modified state.
+
+X509Store.Remove succeeds when invoked with a certificate which is not present in the store.  If an Exception is thrown on a later element `RemoveRange` will try to restore state by calling `Add` on all certificates which have been "removed". In this state it is possible that a net addition of certificate has happened to the X509Store.
+
+#### Replacement
+
+Use `X509Store.Add` and application-specific logic for handling rollback (or not) in the event of an Exception.
 
 
 ### Incorporated
