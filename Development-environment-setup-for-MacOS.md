@@ -35,6 +35,9 @@ ln -s /usr/local/opt/openssl/lib/pkgconfig/libcrypto.pc /usr/local/lib/pkgconfig
 ln -s /usr/local/opt/openssl/lib/pkgconfig/libssl.pc /usr/local/lib/pkgconfig/
 ln -s /usr/local/opt/openssl/lib/pkgconfig/openssl.pc /usr/local/lib/pkgconfig/
 
+# Install pkg-config to prepare for the next step
+brew install pkg-config
+
 # Check pkg-config configuration
 pkg-config --libs openssl
 ```
