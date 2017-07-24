@@ -26,6 +26,14 @@ Tooling on the side has 2 pros:
 * Affected platforms: Desktop
 * Description: APIs on Desktop throw `NullReferenceException` - TODO better details = see [#18441](https://github.com/dotnet/corefx/pull/18441#issuecomment-294672821)
 
+### System.Globalization
+
+#### RegionInfo
+
+##### Name
+* Affected platforms: .Net Core
+* Description: When creating a RegionInfo object using a culture name (e.g. "en-US") and then requesting the region name using RegionInfo.Name, on the Desktop the returned name will be the culture name (e.g. "en-US") while on .Net core the returned name will be the region name only (e.g. "US")
+
 ### System.Net.Http
 
 #### HttpClientHandler
