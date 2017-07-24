@@ -46,7 +46,7 @@ Tooling on the side has 2 pros:
 
 ##### GetEncoding(int codepage), GetEncoding(String name)
 * Affected platforms: .Net Core
-* Description: .Net Core by default doesn't support all encodings which is supported on the Desktop. It only supports a limited set of encoding Unicode, UTF8, UTF32, UTF7, ASCII, and ISO-8859-1. For the applications which need to use other encodings, the app will need to opt-in registering CodePagesEncodingProvider or other custom encoding provider which support the desired encoding.
+* Description: .Net Core by default doesn't support all encodings which is supported on the Desktop. It only supports a limited set of the following encodings: Unicode, UTF8, UTF32, UTF7, ASCII, and ISO-8859-1. For the applications which need to use other encodings, the app will need to opt-in registering CodePagesEncodingProvider or other custom encoding provider which support the desired encoding.
 The Remarks section in the page https://msdn.microsoft.com/en-us/library/system.text.encodingprovider(v=vs.110).aspx has more information how this can be done.
 
 
