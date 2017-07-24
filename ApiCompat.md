@@ -680,6 +680,14 @@ X509Store.Remove succeeds when invoked with a certificate which is not present i
 Use `X509Store.Remove` and application-specific logic for handling rollback (or not) in the event of an Exception.
 
 
+### `System.Globalization.CultureTypes.WindowsOnlyCultures`
+### `System.Globalization.CultureTypes.FrameworkCultures`
+
+#### Motivation
+
+After the framework design changed to read all culture data from the underlying OS, the enum values WindowsOnlyCultures and FrameworkCultures became none sense. This applies to all .Net platforms. The applications can continue use these enum values but will get a compilation warning and will not have any noticable effect during the runtime 
+
+
 ### Incorporated
 * System.Collections.\* (non-generic) - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0006.md
 * System.Security.SecureString - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0001.md
