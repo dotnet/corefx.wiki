@@ -106,7 +106,7 @@ Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 #### SignedXml is missing constants defining SHA2 related algorithms
 * Affected platforms: all except Desktop >= 4.6.2 and nuget packages released before mentioned change.
 * Workaround: Use hard-coded specification strings
-* Motivation: Members were removed in order to make System.Security.Crytography.Xml work on netstandard. Constants must be backported on Desktop in order to add them back.
+* Motivation: Members were removed in order to make System.Security.Cryptography.Xml work on netstandard. Constants must be backported on Desktop in order to add them back.
 * Related changes: https://github.com/dotnet/corefx/pull/19189
 
 #### SignedXml will not be able to find public key for DSA certificates
