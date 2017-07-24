@@ -34,6 +34,13 @@ Tooling on the side has 2 pros:
 * Affected platforms: .Net Core
 * Description: When creating a RegionInfo object using a culture name (e.g. "en-US") and then requesting the region name using RegionInfo.Name, on the Desktop the returned name will be the culture name (e.g. "en-US") while on .Net Core the returned name will be the region name only (e.g. "US")
 
+#### CultureInfo
+
+##### GetCultures(CultureTypes types)
+* Affected platforms: .Net Core on Linux and OSX
+* Description: When enumerating the cultures on Linux/OSX using CultureInfo.GetCultures and passing the CultureTypes enums, only the values CultureTypes.NeutralCultures and CultureTypes.SpecificCultures will be honored and any other value will be ignored. The reason is the other CultureTypes values are Windows specific and not applicable to Linux systems.
+
+
 ### System.Net.Http
 
 #### HttpClientHandler
