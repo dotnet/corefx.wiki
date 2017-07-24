@@ -40,6 +40,15 @@ Tooling on the side has 2 pros:
 * Affected platforms: .Net Core on Linux and OSX
 * Description: When enumerating the cultures on Linux/OSX using CultureInfo.GetCultures and passing the CultureTypes enums, only the values CultureTypes.NeutralCultures and CultureTypes.SpecificCultures will be honored and any other value will be ignored. The reason is the other CultureTypes values are Windows specific and not applicable to Linux systems.
 
+### System.Text
+
+#### Encoding
+
+##### GetEncoding(int codepage), GetEncoding(String name)
+* Affected platforms: .Net Core
+* Description: .Net Core by default doesn't support all encodings which the Desktop is supporting. It only supports a limited set of encoding Unicode, UTF8, UTF32, UTF7, ASCII, and ISO-8859-1. For the applications which need to use other encodings, the app will need to opt-in registering CodePagesEncodingProvider or other custom encoding provider which support the desired encoding.
+The Remarks section in the page https://msdn.microsoft.com/en-us/library/system.text.encodingprovider(v=vs.110).aspx has more information how this can be done.
+
 
 ### System.Net.Http
 
@@ -47,7 +56,7 @@ Tooling on the side has 2 pros:
 
 ##### AllowAutoRedirects
 * Affected platforms: All
-* Description: When AllowAutoRedirects is true, the implementation on desktop will automatically follow redirects, even when redirecting from an https URI to an http URI.  For security reasons, the implementation in .NET Core does not follow such redirects, instead either failing the request or simply not following the redirection as if AllowAutoRedirects was false.
+* Description: When AllowAutoRedirects is true, the implementation on the desktop will automatically follow redirects, even when redirecting from an https URI to an http URI.  For security reasons, the implementation in .NET Core does not follow such redirects, instead either failing the request or simply not following the redirection as if AllowAutoRedirects was false.
 
 Details: [issue #19098](https://github.com/dotnet/corefx/issues/19098)
 
