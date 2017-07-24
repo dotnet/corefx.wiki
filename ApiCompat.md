@@ -116,6 +116,25 @@ Details: [issue #19583](https://github.com/dotnet/corefx/issues/19583)
 
 Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 
+### System.Numerics
+
+#### Complex
+
+##### Sqrt
+
+* A new algorithm has been adopted for Complex.Sqrt, and several other related Complex functions. The new algorithm is more efficient, more accurate, and has better handling for numerical edge cases. This will affect the return value of these functions. In all cases, the result will be at least as accurate as the old algorithm.
+  * Affected functions: Sqrt, Abs, Asin
+  * Most notably, Complex.Sqrt(-1) now correctly returns Complex.ImaginaryOne, as expected.
+  * In many other cases, operations previously returning NaN or Infinity will now return valid, accurate, and finite results.
+
+Details: [PR #15338](https://github.com/dotnet/corefx/pull/15338)
+
+##### Sin, Cos, Tan
+
+* A new algorithm has been adopted for the Complex trigonometric functions, Sin, Cos, and Tan. The new algorithm has different behavior for numerical edge cases, but is at least as accurate as before. This change will primarily result in different return values for trig functions with extremely large input values.
+
+Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
+
 ### System.Security.Cryptography
 
 #### SignedXml is missing constants defining SHA2 related algorithms
