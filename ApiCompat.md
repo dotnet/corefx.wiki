@@ -49,6 +49,17 @@ Tooling on the side has 2 pros:
 * Description: .Net Core by default doesn't support all encodings which is supported on the Desktop. It only supports a limited set of the following encodings: Unicode, UTF8, UTF32, UTF7, ASCII, and ISO-8859-1. For the applications which need to use other encodings, the app will need to opt-in registering CodePagesEncodingProvider or other custom encoding provider which support the desired encoding.
 The Remarks section in the page https://msdn.microsoft.com/en-us/library/system.text.encodingprovider(v=vs.110).aspx has more information how this can be done.
 
+### System.Text
+
+#### Encoding
+
+##### Default
+* Affected platforms: .Net Core
+* Description: On the Desktop when requesting the default encoding using Encoding.Default, we read the value of the active code page on the system and then we return the matching encoding object. On .Net Core, we always return UTF8 as the default encoding. The reason is, UTF8 should be the default encoding because that cover all possible code points. Also .Net Core doesn't support all encodings by default so returning encoding matches the active code page on the system will not possible. The apps want to get the same value we used to get from Encoding.Default on the desktop can do the following:
+- register the CodePagesEncodingProvider. Look at the Remarks section in the page https://msdn.microsoft.com/en-us/library/system.text.encodingprovider(v=vs.110).aspx to know how to do that.
+- Issue the call Encoding.GetEncoding(0)
+
+Note, on Linux systems we always return UTF8 even if registered the encoding provider.
 
 ### System.Net.Http
 
