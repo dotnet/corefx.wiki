@@ -58,6 +58,27 @@ Tooling on the side has 2 pros:
 
 ---
 
+
+### System.Console
+##### Unsupported Members
+| Member | Platform | Action |
+| ------ | -------------------- | ------------- |
+MoveBufferArea | AnyUnix | throws PNSE
+set_BufferHeight | AnyUnix | throws PNSE
+set_BufferWidth | AnyUnix | throws PNSE
+set_WindowWidth | AnyUnix | throws PNSE
+set_WindowHeight | AnyUnix | throws PNSE
+set_WindowLeft | AnyUnix | throws PNSE
+set_WindowTop | AnyUnix | throws PNSE
+get_CursorVisible| AnyUnix | throws PNSE
+get_Title| AnyUnix | throws PNSE
+Beep| AnyUnix | throws PNSE
+set_CursorSize | AnyUnix | throws PNSE
+SetWindowPosition | AnyUnix | throws PNSE
+SetWindowSize | AnyUnix | throws PNSE
+
+---
+
 ### System.Globalization
 
 #### RegionInfo
