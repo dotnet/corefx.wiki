@@ -26,7 +26,7 @@ Tooling on the side has 2 pros:
 * Affected platforms: Desktop
 * Description: APIs on Desktop throw `NullReferenceException` - TODO better details = see [#18441](https://github.com/dotnet/corefx/pull/18441#issuecomment-294672821)
 
-#### System.Collections.NonGeneric
+### System.Collections.NonGeneric
 ##### Modified Exceptions
 | Member | netcore2.0 | netfx | Details |
 | ------ | --------- | --------- | ---- |
@@ -46,7 +46,7 @@ Tooling on the side has 2 pros:
 
 ---
 
-#### System.Collections.Immutable
+### System.Collections.Immutable
 ##### Modified Exceptions
 | Member | netcore2.0 | netfx | Details |
 | ------ | --------- | --------- | ---- |
