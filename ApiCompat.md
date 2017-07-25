@@ -206,6 +206,23 @@ Details: [PR #15338](https://github.com/dotnet/corefx/pull/15338)
 
 Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 
+### System.Security
+#### Unsupported Members
+| Member | Unsupported on |
+| ------ | -------------------- |
+| System.Security.AccessControl.**** | non-Windows |
+| System.Security.Principal.IdentityNotMappedException | non-Windows |
+| System.Security.Principal.IdentityReference | non-Windows |
+| System.Security.Principal.IdentityReferenceCollection | non-Windows |
+| System.Security.Principal.NTAccount | non-Windows |
+| System.Security.Principal.SecurityIdentifier | non-Windows |
+| System.Security.Principal.TokenAccessLevels | non-Windows |
+| System.Security.Principal.WellKnownSidType | non-Windows |
+| System.Security.Principal.WindowsBuiltInRole | non-Windows |
+| System.Security.Principal.WindowsIdentity | non-Windows |
+| System.Security.Principal.WindowsPrincipal | non-Windows |
+| Microsoft.Win32.SafeHandles.SafeAccessTokenHandle | non-Windows |
+
 ### System.Security.Cryptography
 
 #### SignedXml is missing constants defining SHA2 related algorithms
