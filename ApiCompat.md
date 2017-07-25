@@ -26,6 +26,38 @@ Tooling on the side has 2 pros:
 * Affected platforms: Desktop
 * Description: APIs on Desktop throw `NullReferenceException` - TODO better details = see [#18441](https://github.com/dotnet/corefx/pull/18441#issuecomment-294672821)
 
+#### System.Collections.NonGeneric
+##### Modified Exceptions
+| Member | netcore2.0 | netfx | Details |
+| ------ | --------- | --------- | ---- |
+| SortedList.GetValueList.CopyTo | ANE("destinationArray") | ANE("dest") | Array is null |
+| SortedList.GetValueList.CopyTo | AE("array") | AE(null) | Array is multidimensional |
+| SortedList.GetValueList.CopyTo | AOoRE("destinationIndex") | AOoRE("dstIndex") | negative index |
+| SortedList.GetValueList.CopyTo | AE("destinationArray") | AE("") | Index + list.Count > array.Count |
+| SortedList.GetKeyList.CopyTo | ANE("destinationArray") | ANE("dest") | Array is null |
+| SortedList.GetKeyList.CopyTo | AE("array") | AE(null) | Array is multidimensional |
+| SortedList.GetKeyList.CopyTo | AOoRE("destinationIndex") | AOoRE("dstIndex") | negative index |
+| SortedList.GetKeyList.CopyTo | AE("destinationArray") | AE("") | Index + list.Count > array.Count |
+| CollectionBase.CopyTo | AOoRE("destinationIndex") | AOoRE("dstIndex") | Index < 0 |
+| CollectionBase.CopyTo | AE("destinationArray") | AE("") | Index + array.Length > collection.Count |
+| ReadOnlyCollectionBase.CopyTo | ANE("destinationArray") | ANE("dest") | Array is null |
+| ReadOnlyCollectionBase.CopyTo | AOoRE("destinationIndex") | AOoRE("dstIndex") | Index < 0 |
+| ReadOnlyCollectionBase.CopyTo | AE("destinationArray") | AE("") | Index + array.Length > collection.Count |
+
+---
+
+#### System.Collections.Immutable
+##### Modified Exceptions
+| Member | netcore2.0 | netfx | Details |
+| ------ | --------- | --------- | ---- |
+| ImmutableArray.CopyTo | ANE("destinationArray") | ANE("dest") | destinationArray is null |
+| ImmutableArray.CopyTo | AOoRE("sourceIndex") | AOoRE("srcIndex") | negative sourceIndex |
+| ImmutableArray.CopyTo | AOoRE("destinationIndex") | AOoRE("dstIndex") | negative destinationIndex |
+| ImmutableArray.CopyTo | AE("sourceArray") | AE("") | Index + list.Count > sourceArray.Count |
+| ImmutableArray.CopyTo | AE("destinationArray") | AE("") | Index + list.Count > destinationArray.Count |
+
+---
+
 ### System.Globalization
 
 #### RegionInfo
