@@ -112,6 +112,52 @@ The Remarks section in the page https://msdn.microsoft.com/en-us/library/system.
 
 Note, on Linux systems we always return UTF8 even if registered the encoding provider.
 
+### System.IO.Pipes
+#### Unsupported Members
+| Member | Unsupported on |
+| ------ | -------------------- |
+| System.IO.Pipes.PipeAccessRights | non-Windows |
+| System.IO.Pipes.PipeAccessRule | non-Windows |
+| System.IO.Pipes.PipeAuditRule | non-Windows |
+| System.IO.Pipes.PipesAclExtensions | non-Windows |
+| System.IO.Pipes.PipeSecurity | non-Windows |
+#### Platform Differences
+There are a large number of differences in behavior between Pipes on Windows and on Unix. Where possible we matched behavior but due to functional differences inherent in the platforms, some differences had to remain. Some of these manifest in the form of PNSEs while others result in functional differences. See https://github.com/dotnet/corefx/pull/1056 for details.
+
+### System.IO
+#### System.IO.UnmanagedMemoryStream.set_Position
+- NetFX allows a negative Position following some PositionPointer overflowing inputs. See dotnet/coreclr#11376.On Netcoreapp we throw an AOoRE.
+#### System.IO.MemoryMappedFile.CreateView/CreateFromFile
+- ##### Unix/Windows differences
+   - On Unix, permission errors come from CreateView*
+   - On Windows, permission errors come from CreateFromFile
+   - On Unix, map names are not supported
+   - FileShare is limited on Unix, with None == exclusive, everything else == concurrent
+   - Unix model for executable MemoryMappedFileAccess differs from Windows
+- ##### Netfx/Netcoreapp differences
+   - On netfx, the MMF.CreateFromFile default FileShare is None. We intentionally changed it in netcoreapp in #6092.
+   - CreateFromFile in desktop uses FileStream's ctor that takes a FileSystemRights in order to specify execute privileges. This means that it can use MemoryMappedFileAccess.*Execute, whereas netcoreapp throws UnauthorizedAccessExceptions.
+#### System.IO.RenamedEventArgs
+- On netfx, creating a RenamedEventArgs with a given OldName or OldFullPath leads to a demand for FileIOPermissions and validity checking for that path. On netcoreapp we allow any path and do not check it or assert permissions against it.
+#### System.IO.FileSystemWatcher.EnableRaisingEvents
+- Desktop FSW disallows modification of the watched folder. On netcoreapp it is allowed and events against it will be properly caught
+- There are a number of differences in the thrown events between Windows and Unix. This is mostly due to large differences in how the Linux, OSX, and Windows filesystem watchers interact. For example, Unix often throws a paired Created+Deleted event instead of a Renamed event. 
+#### Modified Exceptions
+| Member | netcore2.0 | netfx | Details |
+| ------ | --------- | --------- | ---- |
+| System.IO.MemoryMappedFile.CreateFromFile | AE("mode") | ANE(null) | FileMode.Truncate disallowed |
+| System.IO.FileSystemWatcher.ctor | AE("path") | null | empty or invalid path |
+#### Unsupported Members
+| Member | Unsupported on |
+| ------ | -------------------- |
+| System.IO.FileSystemAclExtensions | non-Windows |
+| System.Security.AccessControl.DirectoryObjectSecurity | non-Windows |
+| System.Security.AccessControl.DirectorySecurity | non-Windows |
+| System.Security.AccessControl.FileSecurity | non-Windows |
+| System.Security.AccessControl.FileSystemAccessRule | non-Windows |
+| System.Security.AccessControl.FileSystemAuditRule | non-Windows |
+| System.Security.AccessControl.FileSystemSecurity | non-Windows |
+
 ### System.Net.Http
 
 #### HttpClientHandler
