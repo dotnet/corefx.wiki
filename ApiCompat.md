@@ -220,6 +220,47 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 * The .NET Framework version of these classes has a legacy fallback which may present pre-padded data to the `RSA.EncryptValue(byte[])` method, permitting interoperability to custom RSA types implemented before .NET 4.6 added the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 * .NET Core only uses the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 
+### System.Xml
+
+#### XmlAttributeCollection
+
+##### InsertAfter
+* Affected platforms: .Net Core
+* Description: When the reference node is the last in the collection and it's a duplicate of the new node, InsertAfter is unable to handle the case on Desktop and throws `System.ArgumentOutOfRangeException` further in List<T>.Insert() due to an incorrectly calculated insert position. To be consistent with what InsertBefore does, the duplicate node (attribute) needed to be removed before inserting. This change was made in Core.
+
+##### SetNamedItem
+* Affected platforms: .Net Core
+* Description: Desktop does not check for null argument and throws `System.NullReferenceException`. Core returns null instead.
+
+#### XmlNamedNodeMap
+
+##### SetNamedItem
+* Affected platforms: .Net Core
+* Description: Desktop does not check for null argument and throws `System.NullReferenceException`. Core returns null instead.
+
+### System.Xml.Schema
+
+#### XmlSchemaSet
+
+##### Add
+* Affected platforms: .NET Core
+* Description: If the schema being added imports another schema through external URI, Core does not allow resolving that URI by default while Desktop does. To allow the resolution on Core, the following needs to be called before adding the schema:
+`AppContext.SetSwitch("Switch.System.Xml.AllowDefaultResolver", true);`
+
+### System.Xml.Xsl
+
+#### XslCompiledTransform
+
+##### Load
+* Affected platforms: .Net Core
+* Description: Due to unavailability of some System.CodeDom APIs XslCompiledTransform.Load throws `PlatformNotSupportedException` if `msxsl:script` is used in the stylesheet on .NET Core.
+
+#### XslTransform
+
+##### Load
+* Affected platforms: .Net Core
+* Description: Due to unavailability of some System.CodeDom APIs XslTransform.Load throws `PlatformNotSupportedException` if `msxsl:script` is used in the stylesheet on .NET Core.
+
 # Obsolete/Deprecated APIs
 
 Want to add something new? Please copy and paste this section, or follow steps in https://github.com/terrajobst/platform-compat/pull/24:
