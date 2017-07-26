@@ -142,6 +142,10 @@ There are a large number of differences in behavior between Pipes on Windows and
 #### System.IO.FileSystemWatcher.EnableRaisingEvents
 - Desktop FSW disallows modification of the watched folder. On netcoreapp it is allowed and events against it will be properly caught
 - There are a number of differences in the thrown events between Windows and Unix. This is mostly due to large differences in how the Linux, OSX, and Windows filesystem watchers interact. For example, Unix often throws a paired Created+Deleted event instead of a Renamed event. 
+#### System.IO.BinaryReader.Read
+- Difference in behavior that added extra checks to BinaryReader/Writer buffers on .Net Core.
+#### System.IO.StreamWriter.WriteLineAsync 
+- On netfx, calling WriteLineAsync with an empty string would throw a NullReferenceException. On netcoreapp we changed it to instead write a new line.
 #### Modified Exceptions
 | Member | netcore2.0 | netfx | Details |
 | ------ | --------- | --------- | ---- |
