@@ -18,9 +18,49 @@ Tooling on the side has 2 pros:
 
 # Behavioral changes across platforms (compat breaks)
 
+### System.Diagnostics.Process
+
+- ```Process.Start``` with identity is not supported on Unix platforms.
+- ```Process.UseShellExecute``` may not work on all Windows versions.
+- Remote processes are not supported on Unix platforms.
+
+Unsupported members in .NET Core
+
+Key:
+
+- PNSE : PlatformNotSupportedException
+- Nop : No operation
+
+| Member | Platform | Action |
+| ------ | -------------------- | ------------- |
+| Process.set_MaxWorkingSet() | Linux | PNSE |
+| Process.set_MinWorkingSet() | Linux | PNSE |
+| Process.get_MaxWorkingSet() | OSX | PNSE for other processes |
+| Process.set_MaxWorkingSet() | OSX | PNSE for other processes and value cannot be samller than current |
+| Process.get_ProcessorAffinity() | OSX | PNSE |
+| Process.set_ProcessorAffinity() | OSX | PNSE |
+| Process.get_MainWindowHandle() | Unix | PNSE |
+| ProcessStartInfo.get_UserName() | Unix | PNSE |
+| ProcessStartInfo.set_UserName() | Unix | PNSE |
+| ProcessStartInfo.get_PasswordInClearText() | Unix | PNSE |
+| ProcessStartInfo.set_PasswordInClearText() | Unix | PNSE |
+| ProcessStartInfo.get_Domain() | Unix | PNSE |
+| ProcessStartInfo.set_Domain() | Unix | PNSE |
+| ProcessStartInfo.get_LoadUserProfile() | Unix | PNSE |
+| ProcessStartInfo.set_LoadUserProfile() | Unix | PNSE |
+| ProcessThread.get_BasePriority() | OSX | PNSE |
+| ProcessThread.set_BasePriority() | Unix | PNSE |
+| ProcessThread.set_ProcessorAffinity() | Unix | PNSE |
+| ProcessThread.set_IdealProcessor() | Unix | Nop |
+| ProcessThread.ResetIdealProcessor() | Unix | Nop |
+| ProcessThread.get_PriorityBoostEnabled() | Unix | false |
+| ProcessThread.set_PriorityBoostEnabled() | Unix | Nop |
+
+---
+
 ### System.Codedom
 
-Compilation support not enabled in Codedom, throws ```PlatformNotSupportedException``` in .NET Core. See [#12180](https://github.com/dotnet/corefx/issues/12180)
+- Compilation support not enabled in Codedom, throws ```PlatformNotSupportedException``` in .NET Core. See [#12180](https://github.com/dotnet/corefx/issues/12180)
 
 ---
 
