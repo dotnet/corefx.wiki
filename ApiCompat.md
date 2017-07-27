@@ -18,6 +18,12 @@ Tooling on the side has 2 pros:
 
 # Behavioral changes across platforms (compat breaks)
 
+### System.Codedom
+
+Compilation support not enabled in Codedom, throws ```PlatformNotSupportedException``` in .NET Core. See [#12180](https://github.com/dotnet/corefx/issues/12180)
+
+---
+
 ### System.Collections.Concurrent
 
 #### ConcurrentDictionary<T>
