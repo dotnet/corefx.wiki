@@ -340,6 +340,13 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 * The .NET Framework version of these classes has a legacy fallback which may present pre-padded data to the `RSA.EncryptValue(byte[])` method, permitting interoperability to custom RSA types implemented before .NET 4.6 added the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 * .NET Core only uses the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 
+### System.Transactions
+
+#### Distributed transactions are not supported in .NET Core
+* Affected platforms: .NET Core
+* Description: Only local transaction is supported on .NET Core for now.
+Details: issue #16755
+
 ### System.Xml
 
 #### XmlAttributeCollection
