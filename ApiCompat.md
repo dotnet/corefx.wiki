@@ -464,6 +464,18 @@ Want to add something new? Please copy and paste this section, or follow steps i
 *Placeholder: What are the placements?*
 ```
 
+### System.Xml.Serialization
+
+#### Issue with Soap Encoded Message Serialization (https://github.com/dotnet/corefx/issues/18964)
+
+If an application is built on .Net Standard2.0 and uses Soap encoded serialization, the application needs to be built against .Net Framework before it can run on .Net Framework because of https://github.com/dotnet/corefx/issues/18964.
+
+### System.Runtime.Serialization
+
+#### DataContractSerializer/DataContractJsonSerializer serializes Exceptions differently between .Net Core 1.1 and .Net Core 2.0
+
+Exception types implements ISerializable interface on .Net Framework. As ISerializable was not available in .Net Core 1.1, DataContractSerializer dealt with Exception types specially to support Exception serialization. ISerializable is now available in .Net Core 2.0. As a result, DataContractSerializer serializes Exceptions as normal ISerializable types. The serialization payloads of Exceptions are different between .Net Core 1.1 and .Net Core 2.0.
+
 ### System.Net.WebSockets - RegisterPrefixes and CreateClientWebSocket
 
 #### Motivation
