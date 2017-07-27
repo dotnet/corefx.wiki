@@ -58,6 +58,12 @@ Key:
 
 ---
 
+### System.Diagnostics.EventSource
+
+Channel support APIs (e.g. EvenData.Channel) are present (they will compile on .NET Core and .NET Native)
+however they do not do anything on a non-windows system.  Channel support on windows has not been tested
+on .NET Core or .NET Native platforms.  
+
 ### System.Codedom
 
 - Compilation support not enabled in Codedom, throws ```PlatformNotSupportedException``` in .NET Core. See [#12180](https://github.com/dotnet/corefx/issues/12180)
