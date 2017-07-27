@@ -36,7 +36,7 @@ Key:
 | Process.set_MaxWorkingSet() | Linux | PNSE |
 | Process.set_MinWorkingSet() | Linux | PNSE |
 | Process.get_MaxWorkingSet() | OSX | PNSE for other processes |
-| Process.set_MaxWorkingSet() | OSX | PNSE for other processes and value cannot be samller than current |
+| Process.set_MaxWorkingSet() | OSX | PNSE for other processes; for current process value cannot be decreased |
 | Process.get_ProcessorAffinity() | OSX | PNSE |
 | Process.set_ProcessorAffinity() | OSX | PNSE |
 | Process.get_MainWindowHandle() | Unix | PNSE |
