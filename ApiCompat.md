@@ -24,7 +24,7 @@ Tooling on the side has 2 pros:
 - ```Process.UseShellExecute``` may not work on all Windows versions.
 - Remote processes are not supported on Unix platforms.
 
-Unsupported members in .NET Core
+#### Unsupported members in .NET Core
 
 Key:
 
@@ -138,6 +138,14 @@ SetWindowSize | AnyUnix | throws PNSE
 ##### GetCultures(CultureTypes types)
 * Affected platforms: .Net Core on Linux and OSX
 * Description: When enumerating the cultures on Linux/OSX using CultureInfo.GetCultures and passing the CultureTypes enums, only the values CultureTypes.NeutralCultures and CultureTypes.SpecificCultures will be honored and any other value will be ignored. The reason is the other CultureTypes values are Windows specific and not applicable to Linux systems.
+
+---
+
+### System.ServiceProcess.ServiceController
+
+- ```System.ServiceProcess.TimeoutException``` is not a ```Serializable``` type in .NET Core. Using ```TimeoutException(SerializationInfo, StreamingContext)``` ctor() will result in ```PlatformNotSupportedException```.
+
+---
 
 ### System.Text
 
