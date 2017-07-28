@@ -381,9 +381,10 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 * In .NET Framework the `Create()` factories for cryptographic algorithms (`Aes.Create()`, `RSA.Create()`, et cetera) produce instances of public types (e.g. `RSACryptoServiceProvider`), and the returned type can be controlled via CryptoConfig.
 * In .NET Core the factory methods produce instances of private types, and the returned type cannot be controlled.
 
-#### '[Algorithm].Create(string)'
+#### `[Algorithm].Create(string)`
 * `AsymmetricAlgorithm`, `HashAlgorithm`, `HMAC`, `KeyedHashAlgorithm`, `SymmetricAlgorithm` all have Create(string) methods that throw `PlatformNotSupportedException`s on netcoreapp.
 * To work around the PNSEs, replace `[Algorithm].Create(string)` with `([Algorithm])CryptoConfig.CreateFromName(string)`
+* See https://github.com/dotnet/corefx/issues/22626
 
 #### Cryptographic algorithm instances with "Managed" in their name
 * Types such as SHA1Managed are written in managed code in .NET Framework. In .NET Core the types exist only for API compatibility, and they use the same system library that the `[Algorithm].Create()` instance would use.
