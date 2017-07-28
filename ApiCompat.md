@@ -110,6 +110,14 @@ on .NET Core or .NET Native platforms.
 
 ---
 
+### System.Collections.Generic
+##### Modified Exceptions
+| Member | netcore2.0 | netfx | Details |
+| ------ | --------- | --------- | ---- |
+| SortedSet<T>.GetViewBetween | AE("lowerValue") | AE(null) | lowerValue > upperValue |
+| SortedSet<T>.IntersectWith | No Exception | InvalidOperationException | Collection was modified after the Enumerator was instantiated |
+---
+
 
 ### System.Console
 ##### Unsupported Members
