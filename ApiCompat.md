@@ -214,6 +214,11 @@ There are a large number of differences in behavior between Pipes on Windows and
 - Difference in behavior that added extra checks to BinaryReader/Writer buffers on .Net Core.
 #### System.IO.StreamWriter.WriteLineAsync 
 - On netfx, calling WriteLineAsync with an empty string would throw a NullReferenceException. On netcoreapp we changed it to instead write a new line.
+#### System.IO.IsolatedStorage
+- Enumerating `IsolatedStorageFile`'s (via `IsolatedStorageFile.GetEnumerator(IsolatedStorageScope)`) does not yield any results. See #10936.
+- `IsolatedStorageFile.GetUserStoreForSite()` throws `NotSupportedException` as NetFX does as it applies only to Silverlight.
+- `IsolatedStorageFile.GetStore()` methods throw `PlatformNotSupportedException` when specifying identity or evidence types. `GetUserStore*` and `GetMachineStore*` methods should be used.
+- Machine wide scope is not supported on UAP.
 #### Modified Exceptions
 | Member | netcore2.0 | netfx | Details |
 | ------ | --------- | --------- | ---- |
@@ -229,6 +234,9 @@ There are a large number of differences in behavior between Pipes on Windows and
 | System.Security.AccessControl.FileSystemAccessRule | non-Windows |
 | System.Security.AccessControl.FileSystemAuditRule | non-Windows |
 | System.Security.AccessControl.FileSystemSecurity | non-Windows |
+| System.IO.IsolatedStorage.IsolatedStorage.GetPermission(System.Security.PermissionSet) | all |
+| System.IO.IsolatedStorage.IsolatedStorageFile.GetPermission(System.Security.PermissionSet) | all |
+| System.IO.IsolatedStorage.IsolatedStorageFile.GetStore(System.IO.IsolatedStorage.IsolatedStorageScope, System.Security.Policy.Evidence, System.Type, System.Security.Policy.Evidence, System.Type) | all |
 
 ### System.Net.Http
 
