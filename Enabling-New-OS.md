@@ -9,4 +9,3 @@ In the future this will (hopefully) be a list of instructions to follow to enabl
 ## PRs
 * [Add RIDs for Android](https://github.com/dotnet/corefx/pull/16729)
 * [First Steps for Generating Packages for ARM64/Android](https://github.com/dotnet/coreclr/pull/10286)
-* 
