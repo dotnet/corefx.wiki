@@ -421,6 +421,35 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 * The .NET Framework version of these classes has a legacy fallback which may present pre-padded data to the `RSA.EncryptValue(byte[])` method, permitting interoperability to custom RSA types implemented before .NET 4.6 added the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 * .NET Core only uses the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 
+### `System.Threading`
+
+#### `ExecutionContext`
+
+##### .NET Framework to .NET Core
+
+###### `SynchronizationContext` is not captured or applied
+* `SynchronizationContext` is no longer part of the `ExecutionContext`. `Run` does not apply the synchronization context that was current at the point when it was captured with `ExecutionContext.Capture`.
+* See https://blogs.msdn.microsoft.com/pfxteam/2012/06/15/executioncontext-vs-synchronizationcontext/ under the section titled "Isn’t SynchronizationContext part of ExecutionContext?" for some more information and some of the reasoning behind this change.
+
+###### Changing an `AsyncLocal` instance's value changes the current `ExecutionContext`
+* .NET Framework keeps `ExecutionContext` instances mutable, and generally tries to create a new instance on Capture, such that captured instances don’t change. .NET Core on the other hand, keeps EC instances immutable and does not need to copy on Capture. So as a result, multiple Captures may share the same EC instance.
+* This transfers the negative performance impact from allocation from the frequent operations `Capture` and `Run`, to less frequent operations, including changing an `AsyncLocal`'s value among
+
+###### `Run` does not throw in some cases based on the execution context
+* .NET Framework does not allow `Run` for an execution context acquired from `Thread.CurrentThread.ExecutionContext`. It is recommended to use an instance provided by `ExecutionContext.Capture` instead.
+
+###### `Run` can be called multiple times with the same execution context
+* .NET Framework only allows one call to `Run` for an instance of `ExecutionContext` obtained from `ExecutionContext.Capture`. .NET Core allows multiple calls.
+
+###### `CreateCopy` does not throw in some cases based on the execution context
+* .NET Framework does not allow `CreateCopy` on an execution context that has been passed into `Run`, or for an execution context obtained from `Thread.CurrentThread.ExecutionContext`. .NET Core allows these.
+
+###### `AsyncFlowControl.Undo` allows restoring flow on a different `ExecutionContext` instance
+* `AsyncFlowControl.Undo` allows restoring flow on a different `ExecutionContext` instance than the one that was current at the time of the corresponding `ExecutionContext.SuppressFlow`. `AsyncFlowControl` is disposable and may be used with a `using` block in C#.
+
+###### `AsyncFlowControl` equality does not behave equivalently in all scenarios
+* The contents of `AsyncFlowControl` have changed, and two instances may not compare equal similarly to how they compared before. `AsyncFlowControl` is a struct for performance reasons and its contents are implementation-defined.
+
 ### System.Transactions
 
 #### Distributed transactions are not supported in .NET Core
