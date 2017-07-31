@@ -426,7 +426,7 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 #### Unsupported members
 
 | Member | Runtimes | Platforms |
-| - | - |
+| - | - | - |
 | Thread.Abort() | .NET Core | All |
 | Thread.Abort(object) | .NET Core | All |
 | Thread.ResetAbort() | .NET Core | All |
