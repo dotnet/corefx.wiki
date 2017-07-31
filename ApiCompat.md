@@ -425,13 +425,13 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 
 #### Unsupported members
 
-| Member | Platform |
+| Member | Runtimes | Platforms |
 | - | - |
-| Thread.Abort() | All |
-| Thread.Abort(object) | All |
-| Thread.ResetAbort() | All |
-| Thread.Resume | All |
-| Thread.Suspend | All |
+| Thread.Abort() | .NET Core | All |
+| Thread.Abort(object) | .NET Core | All |
+| Thread.ResetAbort() | .NET Core | All |
+| Thread.Resume | .NET Core | All |
+| Thread.Suspend | .NET Core | All |
 
 #### `ExecutionContext`
 
