@@ -433,8 +433,6 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 | Thread.Resume | All |
 | Thread.Suspend | All |
 
----
-
 #### `ExecutionContext`
 
 ##### .NET Framework -> .NET Core
