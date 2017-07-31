@@ -425,7 +425,7 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 
 #### `ExecutionContext`
 
-##### .NET Framework to .NET Core
+##### .NET Framework -> .NET Core
 
 ###### `SynchronizationContext` is not captured or applied
 * `SynchronizationContext` is no longer part of the `ExecutionContext`. `Run` does not apply the synchronization context that was current at the point of the corresponding `ExecutionContext.Capture`.
@@ -449,6 +449,30 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 
 ###### `AsyncFlowControl` equality does not behave equivalently in all scenarios
 * The contents of `AsyncFlowControl` have changed, and two instances may not compare equal similarly to how they compared before. `AsyncFlowControl` is a struct for performance reasons and its contents are implementation-defined.
+
+#### `ReaderWriterLock`
+
+##### .NET Framework -> .NET Core
+
+###### `Int32` timeout parameter values cannot be less than `-1`
+* .NET Framework treats the `Int32` timeout parameter values as unsigned, where `-1` is considered an infinite timeout. .NET Core throws `ArgumentOutOfRangeException` for values less than `-1`.
+
+#### `CancellationTokenSource`
+
+##### .NET Framework -> .NET Core
+
+###### The `AppContext` switch "Switch.System.Threading.ThrowExceptionIfDisposedCancellationTokenSource" has no effect
+* .NET Core behaves as though that switch is set to false, and there is no way to override this behavior. As one example, `CancellationToken.Register` does not throw after the token source is disposed.
+
+#### `Thread`
+
+##### .NET Framework -> .NET Core
+
+###### `CurrentCulture`, `CurrentUICulture` sometimes throw `InvalidOperationException`
+* .NET Core requires that these properties are accessed from the thread corresponding to the thread instance. If a thread tries to read or write these properties on a thread instance corresponding to a different thread, `InvalidOperationException` is thrown. Consider using `CultureInfo.CurrentCulture` and `CultureInfo.CurrentUICulture` instead where appropriate.
+
+###### `Interrupt` may interrupt a wait in a finally block
+* .NET Framework does not interrupt a thread while it is inside a finally block, .NET Core does.
 
 ### System.Transactions
 
