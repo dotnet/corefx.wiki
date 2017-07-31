@@ -423,6 +423,18 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 
 ### `System.Threading`
 
+#### Unsupported members
+
+| Member | Platform |
+| - | - |
+| Thread.Abort() | All |
+| Thread.Abort(object) | All |
+| Thread.ResetAbort() | All |
+| Thread.Resume | All |
+| Thread.Suspend | All |
+
+---
+
 #### `ExecutionContext`
 
 ##### .NET Framework -> .NET Core
@@ -471,8 +483,8 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 ###### `CurrentCulture`, `CurrentUICulture` sometimes throw `InvalidOperationException`
 * .NET Core requires that these properties are accessed from the thread corresponding to the thread instance. If a thread tries to read or write these properties on a thread instance corresponding to a different thread, `InvalidOperationException` is thrown. Consider using `CultureInfo.CurrentCulture` and `CultureInfo.CurrentUICulture` instead where appropriate.
 
-###### `Interrupt` may interrupt a wait in a finally block
-* .NET Framework does not interrupt a thread while it is inside a finally block, .NET Core does.
+###### `Interrupt` may interrupt a wait in a `finally` block
+* .NET Framework does not interrupt a thread while it is inside a `finally` block, .NET Core does.
 
 ### System.Transactions
 
