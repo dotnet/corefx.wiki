@@ -428,7 +428,7 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 ##### .NET Framework to .NET Core
 
 ###### `SynchronizationContext` is not captured or applied
-* `SynchronizationContext` is no longer part of the `ExecutionContext`. `Run` does not apply the synchronization context that was current at the point when it was captured with `ExecutionContext.Capture`.
+* `SynchronizationContext` is no longer part of the `ExecutionContext`. `Run` does not apply the synchronization context that was current at the point of the corresponding `ExecutionContext.Capture`.
 * See https://blogs.msdn.microsoft.com/pfxteam/2012/06/15/executioncontext-vs-synchronizationcontext/ under the section titled "Isn’t SynchronizationContext part of ExecutionContext?" for some more information and some of the reasoning behind this change.
 
 ###### Changing an `AsyncLocal` instance's value changes the current `ExecutionContext`
