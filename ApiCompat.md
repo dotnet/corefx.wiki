@@ -274,6 +274,13 @@ APIs which in turn are built on WinInet. And WinInet always uses authentication 
 
 Details: [PR #21403](https://github.com/dotnet/corefx/pull/21403)
 
+##### SendAsync (using the 'TRACE' HttpMethod)
+
+* Affected platforms: UWP
+* Description: Sending an HttpRequestMessage with the 'TRACE' method is not supported on UWP platform. Doing so will return an HttpRequestException. Please see related article: https://www.rapid7.com/db/vulnerabilities/http-trace-method-enabled
+
+Details: [Issue #22161](https://github.com/dotnet/corefx/issues/22161)
+
 ##### UseDefaultCredentials
 
 * Affected platforms: UWP
