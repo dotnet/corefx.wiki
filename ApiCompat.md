@@ -249,10 +249,10 @@ There are a large number of differences in behavior between Pipes on Windows and
 Details: [issue #19098](https://github.com/dotnet/corefx/issues/19098)
 
 ##### MaxAutomaticRedirections
-* Affected platforms: UWP
-* Description: On the UWP platform, the default value for MaxAutomaticRedirections is 10. Setting the property to any other value is ignored. On UWP, HttpClientHandler is built on the WinRT APIs which use a hard-code value (default value of WinInet) for MaxAutomaticRedirections.
+* Affected platforms: .NET Core (Windows, Linux)
+* Description: On .NET Framework and UWP platforms, sending a request that exceeds the maximum automatic redirections setting will result in a final 3xx HTTP response status code.  On .NET Core (Windows, Linux), exceeding the maximum will result in an HttpRequestException being thrown.
 
-Details: [PR #21511](https://github.com/dotnet/corefx/pull/21511)
+Details: [Issue #8947](https://github.com/dotnet/corefx/issues/8947)
 
 ##### MaxRequestContentBufferSize
 * Affected platforms: .NET Core including UWP
