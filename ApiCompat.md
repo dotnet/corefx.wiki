@@ -238,6 +238,16 @@ There are a large number of differences in behavior between Pipes on Windows and
 | System.IO.IsolatedStorage.IsolatedStorageFile.GetPermission(System.Security.PermissionSet) | all |
 | System.IO.IsolatedStorage.IsolatedStorageFile.GetStore(System.IO.IsolatedStorage.IsolatedStorageScope, System.Security.Policy.Evidence, System.Type, System.Security.Policy.Evidence, System.Type) | all |
 
+### System.Net
+
+#### HttpWebRequest
+
+##### Sending a POST request
+* Affected platforms: UWP
+* Description: TBD.
+
+Details: [issue #5565](https://github.com/dotnet/corefx/issues/5565)
+
 ### System.Net.Http
 
 #### HttpClientHandler
