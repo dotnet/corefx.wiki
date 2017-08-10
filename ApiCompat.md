@@ -244,7 +244,9 @@ There are a large number of differences in behavior between Pipes on Windows and
 
 ##### Sending a POST request
 * Affected platforms: UWP
-* Description: TBD.
+* Description: HttpWebRequest has historically allowed any request header to be sent. However, in CoreFx and the UWP platform, it is built on top of System.Net.Http. And System.Net.Http has a stricter object model where it requires headers to be added only to specific collections, either regular request headers or entity-body (content) related headers (such as 'Content-Type', 'Content-Length').
+
+Prior releases of the UWP platform prevented content-related request headers from being added to a request if the request (i.e. POST) had no actual request body. This was a different behavior than .NET Framework. The current release of the UWP platform fixes that matching the .NET Framework behavior. This means that any content-related request header can be sent even if there is no actual request body content.
 
 Details: [issue #5565](https://github.com/dotnet/corefx/issues/5565)
 
