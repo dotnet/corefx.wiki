@@ -589,6 +589,39 @@ Details: [issue #18905](https://github.com/dotnet/corefx/issues/18905)
 
 N/A
 
+### `System.Security.Cryptography.AsymmetricAlgorithm.Create()`
+
+#### Motivation
+
+Callers may expect this method to provide them with a good choice of asymmetric algorithm, but it always returns a default-keysize `RSA` object.  While RSA can be used for both asymmetric encryption and asymmetric digital signature, it cannot be used for asymmetric key agreement (no supported algorithm supports all three).  The resulting `AsymmetricAlgorithm` object would have to be cast to a specific algorithm type before being used.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and call that algorithm-specific `Create()` method:
+
+* Encryption: `System.Security.Cryptography.RSA.Create()`
+* Digital Signature: `System.Security.Cryptography.RSA.Create()`, `System.Security.Cryptography.ECDsa.Create()`, or `System.Security.Cryptography.DSA.Create()`
+* Key Agreement: `System.Security.Cryptography.ECDiffieHellman.Create()` (.NET Framework only)
+
+### `System.Security.Cryptography.AsymmetricAlgorithm.Create(string)`
+
+#### Motivation
+
+The AsymmetricAlgorithm class does not provide sufficient members to perform any asymmetric operations, so callers must always cast the return type anyways.
+
+On .NET Core this method throws `PlatformNotSupportedException`.
+
+#### Replacement
+
+The most direct replacement is `(AsymmetricAlgorithm)CryptoConfig.CreateFromName(algName)`, but that has the same problems.
+
+The recommended replacement is to identify what algorithm you are expecting and make use of the type-specific methods:
+
+* RSA: `System.Security.Cryptography.RSA.Create()` or `System.Security.Cryptography.RSA.Create(string)`
+* ECDSA: `System.Security.Cryptography.ECDsa.Create()`, or `System.Security.Cryptography.ECDsa.Create(string)`
+* DSA: `System.Security.Cryptography.DSA.Create()` or `System.Security.Cryptography.DSA.Create(string)`
+* EC Diffie-Hellman: `System.Security.Cryptography.ECDiffieHellman.Create()` (.NET Framework only) or `System.Security.Cryptography.ECDiffieHellman.Create(string)` (.NET Framework only)
+
 ### `System.Security.Cryptography.AsymmetricAlgorithm.KeyExchangeAlgorithm`
 
 #### Motivation
@@ -609,6 +642,100 @@ This `string` value has inconsistent behavior across the algorithm implementatio
 #### Replacement
 
 A type check (`is`, `as`, or pattern-is-assignment).
+
+### `System.Security.Cryptography.HashAlgorithm.Create()`
+
+#### Motivation
+
+Callers may expect this method to provide them with a good choice of hash/digest algorithm, but it always returns SHA-1 (for compatibility reasons).
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and call that algorithm-specific `Create()` method. For example, `System.Security.Cryptography.SHA256.Create()`.
+
+### `System.Security.Cryptography.HashAlgorithm.Create(string)`
+
+#### Motivation
+
+The algorithm chosen may require options to be set using members not available on the `KeyedHashAlgorithm` class, making it possible that casting would be required before safe utilization of the cryptographic object.  For example, `KeyedHashAlgorithm` derives from `HashAlgorithm`, so all HMAC types can be returned from this method.
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and instantiate the algorithm appropriately.  For example, `System.Security.Cryptography.SHA256.Create()`.
+
+### `System.Security.Cryptography.KeyedHashAlgorithm.Create()`
+
+#### Motivation
+
+Callers may expect this method to provide them with a good choice of a keyed hash/digest algorithm, but it always returns HMAC-SHA-1 (for compatibility reasons).  Even if that were not the case, the specific chosen algorithm could have options not available at the base class level, making it possible that casting would be required before safe utilization of the cryptographic object.
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and instantiate the algorithm appropriately.  For example, `new System.Security.Cryptography.HMACSHA256()` or `new System.Security.Cryptography.HMACSHA256(byte[])`.
+
+### `System.Security.Cryptography.KeyedHashAlgorithm.Create(string)`
+
+#### Motivation
+
+The algorithm chosen may require options to be set using members not available on the `KeyedHashAlgorithm` class, making it possible that casting would be required before safe utilization of the cryptographic object.
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and instantiate the algorithm appropriately.  For example, `new System.Security.Cryptography.HMACSHA256()` or `new System.Security.Cryptography.HMACSHA256(byte[])`.
+
+### `System.Security.Cryptography.HMAC.Create()`
+
+#### Motivation
+
+Callers may expect this method to provide them with a good choice of a HMAC algorithm, but it always returns HMAC-SHA-1 (for compatibility reasons).
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and instantiate the algorithm appropriately.  For example, `new System.Security.Cryptography.HMACSHA256()` or `new System.Security.Cryptography.HMACSHA256(byte[])`.
+
+### `System.Security.Cryptography.HMAC.Create(string)`
+
+#### Motivation
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and instantiate the algorithm appropriately.  For example, `new System.Security.Cryptography.HMACSHA256()` or `new System.Security.Cryptography.HMACSHA256(byte[])`.
+
+### `System.Security.Cryptography.SymmetricAlgorithm.Create()`
+
+#### Motivation
+
+Callers may expect this method to provide them with a good choice of a keyed hash/digest algorithm, but it always returns Rijndael (for compatibility reasons).  Even if that were not the case, the specific chosen algorithm could have options not available at the base class level, making it possible that casting would be required before safe utilization of the cryptographic object.
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and instantiate the algorithm appropriately.  For example, `System.Security.Cryptography.Aes.Create()`.
+
+### `System.Security.Cryptography.SymmetricAlgorithm.Create(string)`
+
+#### Motivation
+
+The algorithm chosen may require options to be set using members not available on the `SymmetricAlgorithm` class, making it possible that casting would be required before safe utilization of the cryptographic object.
+
+This method throws `PlatformNotSupportedException` in .NET Core.
+
+#### Replacement
+
+Choose an algorithm based upon your needs, and instantiate the algorithm appropriately.  For example, `System.Security.Cryptography.Aes.Create()`.
 
 ### `System.Security.Cryptography.AesManaged`
 
