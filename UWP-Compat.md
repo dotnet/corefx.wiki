@@ -365,7 +365,8 @@ Note: This data was collected from comments on UWP specific disabled tests
 - Loading modules from paths not supported
 - Satellite assemblies are not supported
 - Loading StrongNameKeyPair from path is not supported
-- Reflection support for global members is not supported:
+- Reflection support for global members is not supported
+- System.Reflection.Pointer - while Pointer itself works, passing them as arguments to late-bound invokes will not. Workaround is to pass IntPtr instead. 
 
 ```
 [System.Private.Reflection.Core] System.Reflection.Runtime.Modules.RuntimeModule::ResolveField(int, Type[], Type[])
