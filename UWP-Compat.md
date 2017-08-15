@@ -504,8 +504,6 @@ Note: This data was collected from comments on UWP specific disabled tests
 [System.Private.CoreLib] System.MarshalByRefObject::InitializeLifetimeService()
 ```
 
-- Loading assemblies from paths not supported
-
 ```
 [System.Private.CoreLib] System.Runtime.Loader.AssemblyLoadContext::LoadFromAssemblyPath(string)
 ```
