@@ -354,16 +354,16 @@ Note: This data was collected from comments on UWP specific disabled tests
 # System.Reflection
 
 - Type.InvokeMember will throw PlatformNotSupportedException when passed a wrapped COM object
-- Passing a type not implemented by the runtime type to System.Reflection.Runtime.TypeInfos.RuntimeTypeInfo::MakeGenericType(Type[]) on runtime type types is not supported (on CoreCLR, you could do this to produce a RefEmit.TypeBuilder)
+- Passing a type not implemented by the runtime type to Type.MakeGenericType(Type[]) is not supported (on CoreCLR, you could do this to produce a RefEmit.TypeBuilder)
 - Type.TypeHandle throws PlatformNotSupportedException on open types or types created by Type.GetTypeFromCLSID()
 - Loading assembly from byte array or file paths is not supported
 - Late-bound invoking delegate constructors is not supported
 - Reflecting over IL bodies is not supported
 - MethodBase.MethodHandle is not supported on array constructor
-- `System.Reflection.Assembly::GetCallingAssembly()` is not supported
-- Multi-modules assemblies are not supported
+- Assembly::GetCallingAssembly() is not supported
+- Multi-module assemblies are not supported
 - Loading modules from paths not supported
-- Sattelite assemblies are not supported
+- Satellite assemblies are not supported
 - Loading StrongNameKeyPair from path is not supported
 - Reflection support for global members is not supported:
 
