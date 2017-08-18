@@ -12,28 +12,32 @@ This page describes the required steps for checking out the code repository.
 
 #### Tips & tricks
 
-* Git clone directory can be moved around (between disks/machines) without any harm.
+* Git cloned directory can be moved around (between disks/machines) without any harm.
 * [MS Internal] FxKit is a git repo (it can be moved around).
+
+
 
 ## Fork the repository
 
 Once you have setup your environment it is time to check out the code.
-From the projects [home page](https://github.com/dotnet/corefx) create a fork.
+From the project [home page](https://github.com/dotnet/corefx) create a fork.
 
-Note: It is one-time operation per user, no need to repeat it per computer.
+Note: It is one-time operation per **GitHub user**, no need to repeat it per computer.
  
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/1-Fork.png)
 
 This will create a fork of the repository in your personal Github account.
 
+
+
 ## Clone the repository
 
-Navigate to the repository under your account, select Clone or download and copy the repository location.
+Navigate to the repository under your GitHub account, select Clone or download and copy the repository location.
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/2-Clone.png)
 
-Open the command prompt, navigate to the location that you wish to clone the directory to and type the following command :
- **`git clone "repository location copied above"`**
+Open the command prompt, navigate to the location that you wish to clone the directory to and type the following command:
+  * **`git clone <repository_url_copied_above>`**
 
 WARNING: Do not use directory with space nor `#` until [#19883](https://github.com/dotnet/corefx/issues/19883) and [#22775](https://github.com/dotnet/corefx/issues/22775) are fixed.
 
@@ -41,43 +45,35 @@ It will look something like this:
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/3-Clone.png)
 
-It will take a while to download but in the end you should see a success message like this:
+It will download ~150MB (10s-3min). In the end you should see a success message like this:
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/4-Clone.png)
 
-## Configure remote repository for synching
+
+
+## Configure remote repository for syncing
 
 In order to keep your fork up to date with the original repository you have to configure the remote repository.
-To list your current remote configured remote type the following command: **`git remote -v`** 
+To list your current remote configured remote type the following command:
+  * **`git remote -v`**
 
-You should see your personal repository configured for fetch and push, it will look something like this.
-
-origin	https://github.com/YourUsername/corefx.git/corefx.git (fetch) 
-
-origin	https://github.com/YourUsername/corefx.git/corefx.git (push)
+You should see your personal repository configured for fetch and push, it will look something like this:
+  * origin https://github.com/YourUsername/corefx.git/corefx.git (fetch) 
+  * origin https://github.com/YourUsername/corefx.git/corefx.git (push)
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/7-RemoteList.png)
 
 Now configure the remote by typing the following command: 
-
-
-**`git remote add upstream https://github.com/dotnet/corefx.git`**
-
-![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/8-RemoteAdd.png)
+  * **`git remote add upstream https://github.com/dotnet/corefx.git`**
 
 To verify that the remote has been setup correctly type again: 
+  * **`git remote -v`**
 
-**`git remote -v`** 
-
-You should now see your personal repository and the remote repository configured for fetch and push, it will look something like this.
-
-origin	https://github.com/YourUsername/corefx.git/corefx.git (fetch)
- 
-origin	https://github.com/YourUsername/corefx.git/corefx.git (push) 
-
-upstream https://github.com/dotnet/corefx.git (fetch) 
-
-upstream https://github.com/dotnet/corefx.git (push)
+You should now see your personal repository and the remote repository configured for fetch and push, it will look something like this:
+  * origin https://github.com/YourUsername/corefx.git/corefx.git (fetch)
+  * origin https://github.com/YourUsername/corefx.git/corefx.git (push)
+  * upstream https://github.com/dotnet/corefx.git (fetch)
+  * upstream https://github.com/dotnet/corefx.git (push)
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/9-RemoteList2.png)
 
