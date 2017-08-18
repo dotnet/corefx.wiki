@@ -16,7 +16,7 @@ If you run into issues building on one of the OSes, see the [developer guide](ht
 #### Tips & tricks
 * Use 'Developer Command Prompt for VS 2017' on Windows.
 * `clean` - Cleans up the binary output and optionally the working directory (-all). Useful if you get into messy state.
-* Move [NuGet cache](https://github.com/dotnet/corefx/wiki/Build-and-run-tests#nuget-cache-customization) location.
+* Move [NuGet cache](https://github.com/dotnet/corefx/wiki/Build-and-run-tests#nuget-cache-customization) location out of C drive.
 
 ## Build and Run tests
 
