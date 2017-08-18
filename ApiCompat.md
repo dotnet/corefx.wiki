@@ -368,6 +368,12 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 
 ### System.Security.Cryptography
 
+#### HMAC
+
+The HMAC base class in .NET Core does not provide the HMAC algorithm to derived types, as all HMAC operations in .NET Core are performed by system libraries.  Initialize, HashCore, and HashFinal all throw PlatformNotSupportedException.
+
+HMAC.HashName can only be set to the current value in .NET Core, otherwise a PlatformNotSupportedException is thrown.
+
 #### SignedXml is missing constants defining SHA2 related algorithms
 * Affected platforms: all except Desktop >= 4.6.2 and nuget packages released before mentioned change.
 * Workaround: Use hard-coded specification strings
