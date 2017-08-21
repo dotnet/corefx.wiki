@@ -79,10 +79,13 @@ Alternatively you can build from root directory as: `build src\System.Console\sr
 
 ### Run and Debug single test in Visual Studio
 
-To quickly run or debug a single test from within Visual Studio, you can use *trait filtering*.
-When applying the changes below, remove them before committing your changes, as they're only meant for local testing.
+To quickly run or debug a single test from within Visual Studio, you can use *trait filtering*:
 
-* On your test, add a `TraitAttribute`. Example:
+1. Add a `TraitAttribute` on your test, e.g. `[Trait("MyTrait", "MyTraitValue")]`.
+2. Go to test project `Properties` | `Debug` tab | `Command line arguments` - append `-trait "MyTrait=MyTraitValue"`.
+3. Don't forget to remove the trait from the test and from the command line once you're done.
+
+Example:
 ```c#
 [Fact]
 [Trait("MyTrait", "MyTraitValue")]
@@ -91,11 +94,3 @@ public void MyTest()
    // ...
 }
 ```
-* Open properties of the test csproj in Visual Studio, by right-clicking the project in Solution Explorer and select *Properties*
-* Navigate to the Debug tab
-* In the command line arguments textbox, append ` -trait "MyTrait=MyTraitValue"`, where *MyTrait* and *MyTraitValue* are the values you specified in the `TraitAttribute` on your test. 
-* Right-click the test project in Solution explorer and select *Set as Startup Project*. 
-
-If you now press F5 to debug, the testrunner will only run the tests matching the specified trait filter, and if you set a breakpoint in your test it will be hit immediately. Pressing Ctrl-F5 will now run only the tests matching the trait filter.
-
-**Note** if you're done debugging your test, you should remove the `TraitAttribute` again and the trait filter from the debug tab in the project properties.
