@@ -30,8 +30,8 @@ You can use both command line or Visual Studio for the iterations.
 1. *[Optional]* `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
     * Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
     * Expect 2 GB on disk + TODO size in NuGet cache.
-2. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx.
-3. `build-tests` script (.cmd/.sh) - Builds and **runs** the corefx tests.
+2. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx. Does not build tests.
+3. `build-tests` script (.cmd/.sh) - Builds and **runs** the corefx tests. Does not build shipping libraries.
 4. *[Optional]* `clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all).
     * Useful when you get your local clone into weird state.
 
