@@ -18,6 +18,14 @@ Tooling on the side has 2 pros:
 
 # Behavioral changes across platforms (compat breaks)
 
+### System
+
+- Secondary AppDomains are not supported on .NET Core. API such as AppDomain.CreateDomain will throw PNSE. Consider alternative isolation mechanisms such as separate processes. For controlling assembly load, consider AssemblyLoadContext.
+- Remoting is not supported on .NET Core. Consider alternative IPC mechanisms such as memory mapped files, or pipes.
+- Code Access Security and SecurityTransparency are not supported on .NET Core.
+
+There is some more information at https://docs.microsoft.com/en-us/dotnet/core/porting/libraries
+
 ### System.Diagnostics.Process
 
 - ```Process.Start``` with identity is not supported on Unix platforms.
