@@ -1,42 +1,44 @@
 This page describes the necessary steps for setting up your development environment on Windows in order to be able to make contributions to the repository.
 
-Before you proceed make sure that you review the prerequisites for .NET Core on [Windows](https://docs.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites).
+## Required Software
 
-## Installing the necessary workloads
+1. **Visual Studio** must be installed. Supported versions:
+    * [Visual Studio 2017](https://www.visualstudio.com/downloads/) (Community, Professional, Enterprise).  The Community version is completely free.
+    * [Visual Studio 2015](https://www.visualstudio.com/vs/older-downloads/) (Community, Professional, Enterprise).  The Community version is completely free.
+2. **[CMake](https://cmake.org/)** must be installed from [the CMake download page](https://cmake.org/download/#latest) and added to your path.
 
-If you have not installed Visual Studio yet, please do so by following the instructions provided in [Visual Studio Installer](https://docs.microsoft.com/en-us/visualstudio/install/install-visual-studio) 
+### Visual Studio 2017
 
-* When doing a 'Workloads' based install, the following are the minimum requirements:
-  * .NET Desktop Development
-    * All Required Components
+Note: If you have both VS 2017 and 2015 installed, you need to copy `DIA SDK` directory from VS 2015 installation into VS 2017 (VS installer bug). The build script will detect the situation and tell you what to do.
+
+#### Visual Studio 2017 - 'Workloads' based install
+
+The following are the minimum requirements:
+  * .NET desktop development
     * .NET Framework 4-4.6 Development Tools
-  * Desktop Development with C++
-    * All Required Components
+  * Desktop development with C++
     * VC++ 2017 v141 Toolset (x86, x64)
-    * Windows 8.1 SDK and UCRT SDK
-    * VC++ 2015.3 v140 Toolset (x86, x64)
   * .NET Core cross-platform development
-    * All Required Components
+    * All Required components
 
-* When doing an 'Individual Components' based install, the following are the minimum requirements:
+#### Visual Studio 2017 - 'Individual components' based install
+
+The following are the minimum requirements:
   * .NET
-    * .NET Framework 4.6 Targeting Pack
-    * .NET Portable Library Targeting Pack
+    * .NET Framework 4.6 targeting pack
+    * .NET Portable Library targeting pack
   * Code tools
-    * Static Analysis Tools
+    * Static analysis tools
   * Compilers, build tools, and runtimes
-    * C# and Visual Basic Roslyn Compilers
+    * C# and Visual Basic Roslyn compilers
     * MSBuild
-    * VC++ 2015.3 v140 Toolset (x86, x64)
     * VC++ 2017 v141 Toolset (x86, x64)
-    * Windows Universal CRT SDK
   * Development activities
-    * Visual Studio C++ Core Features
+    * Visual Studio C++ core features
   * SDKs, libraries, and frameworks
     * Windows 10 SDK or Windows 8.1 SDK
 
-If you have already installed Visual Studio, include any of the missing workflows or components above by following the steps provided in [modify Visual Studio](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio).
+### Visual Studio 2015
 
-[CMake](https://cmake.org/) is required to build the native libraries for Windows. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). During the installation select the option to add it to your path.
-
-Once you have completed setting up the environment, proceed by [checking out the code repository](https://github.com/dotnet/corefx/wiki/Checking-out-the-code-repository).
+* [Visual Studio 2015 Update 1](https://www.visualstudio.com/en-us/news/vs2015-update1-vs.aspx) is required.
+* You must select `Programming Languages | Visual C++ | Common Tools for Visual C++ 2015` while installing VS 2015 (or modify your install to include it).
