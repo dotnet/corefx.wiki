@@ -4,11 +4,12 @@ This page describes the process for compiling the repository and running tests.
 
 #### Typical workflow
 
-1. *[Optional]* `sync` - Pulls down all external dependencies (so you can do the rest offline) (2 GB on disk + TODO in NuGet cache).
+1. *[Optional]* `sync` - Pulls down all external dependencies (so you can do the rest offline).
     * Note: If you are online, you can skip this step as `build` will do it for you.
 2. `build` - Builds the product, not tests.
     * **Note:** You need to **build from root** after each major update of sources.
 3. `build-tests` - Builds and **runs** tests.
+4. `build .` - Builds incrementally current directory (or runs tests if it is 'tests' subdirectory).
 
 #### Tips & tricks
 
@@ -22,16 +23,18 @@ This page describes the process for compiling the repository and running tests.
 After each major update of sources, you need to **build from root**, otherwise you may encounter weird build errors.
 Build from root has to happen from command line (we do not have all-repo solution for Visual Studio).
 
-When you iterate on code changes, you can rebuild just sub-projects, using incremental build.
-You can use both command line or Visual Studio for the iterations.
+When you iterate on code changes, you can rebuild just sub-projects, using incremental build, in both command line and Visual Studio.
 
-## Basic commands
+
+## Build from root
+
+From a (non-admin) Command Prompt window, run:
 
 1. *[Optional]* `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
     * Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
-    * Expect 2 GB on disk + TODO size in NuGet cache.
-2. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx. Does not build tests.
-3. `build-tests` script (.cmd/.sh) - Builds and **runs** the corefx tests. Does not build shipping libraries.
+    * Expect 2GB+ in clone and 1GB in NuGet cache.
+2. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx (3+ min). Does not build tests.
+3. `build-tests` script (.cmd/.sh) - Builds and **runs** the corefx tests (4+ min). Does not build shipping libraries.
 4. *[Optional]* `clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all).
     * Useful when you get your local clone into weird state.
 
@@ -47,24 +50,40 @@ NuGet cache defaults to C drive and can grow quickly to GBs. You can move it to 
 
 To avoid downloading GBs again, just move the directory to its new place when you modify the config.
 
-## Advanced commands
+
+## Incremental Build or Run tests
+
+To rebuild a particular library, run `build .` from its 'src' subdirectory. To run tests, run `build .` from its 'tests' subdirectory. Example:
+
+```
+cd src\System.Console\src
+..\..\..\build .
+
+cd src\System.Console\tests
+..\..\..\build .
+```
+
+WARNING: The `.` (dot) is critical to invoke incremental build. Otherwise you will build much more.
+
+Alternatively you can build from root directory as: `build src\System.Console\src`
 
 
+## Build, Run and Debug tests using Visual Studio
+
+1. Open solution file (.sln) for a specific library (e.g. `src\System.Collections\System.Collections.sln`).
+2. Right-click test project and select `Set as StartUp Project`.
+3. Ctrl+F5 (Run) to run tests.
+4. F5 (Debug) to debug tests (breakpoints work in test and source code).
+    * Trick: Many negative tests throw exceptions caught by xunit test framework. VS treats them as unhandled and breaks on them. To disable this behavior, uncheck `Enable Just My Code` in `Tools | Options | Debugging | General`.
 
 
-## TODO
+### Run and Debug single test in Visual Studio
 
-**TODO:** Rethink where to put the VS info (it is in 2 places in this doc), should be IMO at the end or called out from beginning. Now it IMO breaks the reading flow. We should also link it from Quick Reference IMO.
-  * If you're planning to run / debug tests from within Visual Studio on windows, please visit [this page](https://github.com/dotnet/corefx/blob/master/Documentation/building/windows-instructions.md) for instructions and known issues regarding testrunners.
-  * TODO: NEEDS to be turned into docs here:
-    * If you run into issues building on one of the OSes, see the [developer guide](https://github.com/dotnet/corefx/blob/master/Documentation/project-docs/developer-guide.md) for some details (for instance the apt-get line for the packages needed on linux).
-
-
-### Running or Debugging a single test in Visual Studio
-To quickly run or debug a single test from within visual studio, you can use *trait filtering*. When applying the changes below, remove them before committing your changes, as they're only meant for local testing.
+To quickly run or debug a single test from within Visual Studio, you can use *trait filtering*.
+When applying the changes below, remove them before committing your changes, as they're only meant for local testing.
 
 * On your test, add a `TraitAttribute`. Example:
-```cs
+```c#
 [Fact]
 [Trait("MyTrait", "MyTraitValue")]
 public void MyTest()
