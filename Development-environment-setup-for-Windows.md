@@ -18,6 +18,7 @@ The following are the minimum requirements:
     * .NET Framework 4-4.6 Development Tools
   * Desktop development with C++
     * VC++ 2017 v141 Toolset (x86, x64)
+    * Windows 10 SDK or Windows 8.1 SDK
   * .NET Core cross-platform development
     * All Required components
 
