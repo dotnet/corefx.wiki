@@ -103,5 +103,5 @@ public void MyTest()
     * `netfx` - "full" .NET Framework (Windows-only)
     * `uap` - UWP (Universal Windows Platform) (Windows-only)
 - `-os=Windows_NT|Linux|OSX` - Targets specific OS (default is current OS).
-- `-debug`** or **`-release` - Debug vs. Release build. Debug is default.
+- `-debug` or `-release` - Debug vs. Release build. Debug is default.
 - `-buildArch=x64|x86|arm|arm64` - Targets specific architecture. Default is `x64`.
