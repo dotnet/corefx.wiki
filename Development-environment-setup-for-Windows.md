@@ -22,6 +22,8 @@ The following are the minimum requirements:
   * .NET Core cross-platform development
     * All Required components
 
+Estimated size: 10GB
+
 #### Visual Studio 2017 - 'Individual components' based install
 
 The following are the minimum requirements:
@@ -38,6 +40,8 @@ The following are the minimum requirements:
     * Visual Studio C++ core features
   * SDKs, libraries, and frameworks
     * Windows 10 SDK or Windows 8.1 SDK
+
+Estimated size: 6GB
 
 ### Visual Studio 2015
 
