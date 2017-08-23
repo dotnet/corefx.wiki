@@ -4,12 +4,11 @@ Before you proceed make sure that you review the prerequisites for .NET Core on 
 
 ## Supported macOS versions
 
-2.0 version
 * macOS 10.12 "Sierra"
 
-1.x version
-* macOS 10.11 "El Capitan"
-
+1.x version can also be build on 10.11 "El Capitan".
+It is not possible to build corefx 2.0 on 10.11 because it is lacking some mandatory crypto support.
+ 
 ## .NET Core dependencies
 
 ### XCode
