@@ -4,46 +4,45 @@ Before you proceed make sure that you review the prerequisites for .NET Core on 
 
 ## Supported macOS versions
 
+2.0 version
 * macOS 10.12 "Sierra"
+
+1.x version
 * macOS 10.11 "El Capitan"
 
 ## .NET Core dependencies
 
+### XCode
+There are probably other ways how to get llvm compiler but installing XCode is easiest way.
+There is no need for GUI but it also brings all needed headers and dependencies.
+Go to "App Store" and install XCode from there.  
+
 ### OpenSSL
 
-.NET Core requires OpenSSL when running on macOS. An easy way to obtain OpenSSL is by using the [Homebrew ("brew")](https://brew.sh/) package manager for macOS. After installing *brew*, install OpenSSL by executing the following commands at a Terminal (command) prompt:
+.NET Core requires OpenSSL when running on macOS. An easy way to obtain OpenSSL is by using the [Homebrew ("brew")](https://brew.sh/) package manager for macOS. After installing *brew*, install OpenSSL and brew install pkg-config by executing the following commands at a Terminal (command) prompt:
 
 ```Terminal
+brew install pkg-config
 brew install openssl
 
-# We need to make the runtime libraries discoverable, as well as make
-# pkg-config be able to find the headers and current ABI version.
-#
-# Ensure the paths we will need exist
 mkdir -p /usr/local/lib/pkgconfig
 
-# The rest of these instructions assume a default Homebrew path of
-# /usr/local/opt/<module>, with /usr/local being the answer to
-# `brew --prefix`.
-#
-# Runtime dependencies
 ln -s /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/lib/
 ln -s /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/lib/
 
-# Compile-time dependences (for pkg-config)
 ln -s /usr/local/opt/openssl/lib/pkgconfig/libcrypto.pc /usr/local/lib/pkgconfig/
 ln -s /usr/local/opt/openssl/lib/pkgconfig/libssl.pc /usr/local/lib/pkgconfig/
 ln -s /usr/local/opt/openssl/lib/pkgconfig/openssl.pc /usr/local/lib/pkgconfig/
 
-# Install pkg-config to prepare for the next step
-brew install pkg-config
-
-# Check pkg-config configuration
-pkg-config --libs openssl
-```
 ### CMake
+[CMake](https://cmake.org/) is required to build the native libraries for MacOS. 
+Easiest way to get cmake is also via Brew package manager
 
-[CMake](https://cmake.org/) is required to build the native libraries for MacOS. To build these libraries cmake must be installed from the [CMake download page](https://cmake.org/download/#latest). 
+```
+brew install openssl
+```
+
+Alternatively you can install it directly from the [CMake download page](https://cmake.org/download/#latest). 
 When the installation is complete you need to add CMake to your path by executing the following on a terminal: 
 ```Terminal
 sudo mkdir -p /usr/local/bin
