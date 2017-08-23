@@ -40,7 +40,7 @@ ln -s /usr/local/opt/openssl/lib/pkgconfig/openssl.pc /usr/local/lib/pkgconfig/
 Easiest way to get cmake is also via Brew package manager
 
 ```
-brew install openssl
+brew install cmake
 ```
 
 Alternatively you can install it directly from the [CMake download page](https://cmake.org/download/#latest). 
