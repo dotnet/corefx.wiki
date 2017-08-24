@@ -1,7 +1,5 @@
 This page describes the necessary steps for setting up your development environment on MacOS in order to be able to make contributions to the repository.
 
-Before you proceed make sure that you review the prerequisites for .NET Core on [MacOS](https://docs.microsoft.com/en-us/dotnet/articles/core/macos-prerequisites).
-
 ## Required Software
 
 1. **macOS 10.12** "Sierra", or higher
