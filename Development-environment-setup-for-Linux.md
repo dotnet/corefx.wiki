@@ -18,12 +18,22 @@ There are some packages typical distributions do not have by default. corefx nee
 
 ### Ubuntu 
 #### Ubuntu 17.04
+```
+apt-get install git clang-3.5 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu57 libunwind8 curl
+```
 
 #### Ubuntu 16.10
 
+```
+apt-get install git clang-3.5 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu57 libunwind8 curl
+```
 #### Ubuntu 16.04
 
+```
+apt-get install git clang-3.5 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu55 libunwind8 curl
+```
 #### Ubuntu 14.04
+
 ```
 apt-get install git clang-3.5 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libunwind8 libicu52 curl
 ```
