@@ -26,6 +26,8 @@ Tooling on the side has 2 pros:
 
 There is some more information at https://docs.microsoft.com/en-us/dotnet/core/porting/libraries
 
+---
+
 ### System.Diagnostics.Process
 
 - ```Process.Start``` with identity is not supported on Unix platforms.
@@ -71,6 +73,8 @@ Key:
 Channel support APIs (e.g. EvenData.Channel) are present (they will compile on .NET Core and .NET Native)
 however they do not do anything on a non-windows system.  Channel support on windows has not been tested
 on .NET Core or .NET Native platforms.  
+
+---
 
 ### System.Codedom
 
@@ -124,8 +128,8 @@ on .NET Core or .NET Native platforms.
 | ------ | --------- | --------- | ---- |
 | SortedSet<T>.GetViewBetween | AE("lowerValue") | AE(null) | lowerValue > upperValue |
 | SortedSet<T>.IntersectWith | No Exception | throws IOE | Collection was modified after the Enumerator was instantiated |
----
 
+---
 
 ### System.Console
 ##### Unsupported Members
@@ -188,7 +192,10 @@ The Remarks section in the page https://msdn.microsoft.com/en-us/library/system.
 
 Note, on Linux systems we always return UTF8 even if registered the encoding provider.
 
+---
+
 ### System.IO.Pipes
+
 #### Unsupported Members
 | Member | Unsupported on |
 | ------ | -------------------- |
@@ -197,10 +204,12 @@ Note, on Linux systems we always return UTF8 even if registered the encoding pro
 | System.IO.Pipes.PipeAuditRule | non-Windows |
 | System.IO.Pipes.PipesAclExtensions | non-Windows |
 | System.IO.Pipes.PipeSecurity | non-Windows |
+
 #### Platform Differences
 There are a large number of differences in behavior between Pipes on Windows and on Unix. Where possible we matched behavior but due to functional differences inherent in the platforms, some differences had to remain. Some of these manifest in the form of PNSEs while others result in functional differences. See https://github.com/dotnet/corefx/pull/1056 for details.
 
 ### System.IO
+
 #### System.IO.UnmanagedMemoryStream.set_Position
 - NetFX allows a negative Position following some PositionPointer overflowing inputs. See dotnet/coreclr#11376.On Netcoreapp we throw an AOoRE.
 #### System.IO.MemoryMappedFile.CreateView/CreateFromFile
@@ -246,6 +255,8 @@ There are a large number of differences in behavior between Pipes on Windows and
 | System.IO.IsolatedStorage.IsolatedStorageFile.GetPermission(System.Security.PermissionSet) | all |
 | System.IO.IsolatedStorage.IsolatedStorageFile.GetStore(System.IO.IsolatedStorage.IsolatedStorageScope, System.Security.Policy.Evidence, System.Type, System.Security.Policy.Evidence, System.Type) | all |
 
+---
+
 ### System.Net
 
 #### HttpWebRequest
@@ -255,6 +266,8 @@ There are a large number of differences in behavior between Pipes on Windows and
 * Description: HttpWebRequest has historically allowed any request header to be sent. However, in CoreFx and the UWP platform, it is built on top of System.Net.Http. And System.Net.Http has a stricter object model where it requires headers to be added only to specific collections, either regular request headers or entity-body (content) related headers (such as 'Content-Type', 'Content-Length'). Prior releases of the UWP platform prevented content-related request headers from being added to a request if the request (i.e. POST) had no actual request body. This was a different behavior than .NET Framework. The current release of the UWP platform fixes that matching the .NET Framework behavior. This means that any content-related request header can be sent even if there is no actual request body content.
 
 Details: [issue #5565](https://github.com/dotnet/corefx/issues/5565)
+
+---
 
 ### System.Net.Http
 
@@ -308,6 +321,8 @@ endpoint is specified in an intranet zone. This design is part of the base nativ
 
 Details: [PR #21672](https://github.com/dotnet/corefx/pull/21672)
 
+---
+
 ### System.Net.HttpListener
 
 #### HttpListner
@@ -317,6 +332,8 @@ Details: [PR #21672](https://github.com/dotnet/corefx/pull/21672)
 work be scheduled for a future release.
 
 Details: [issue #14691](https://github.com/dotnet/corefx/issues/14691)
+
+---
 
 ### System.Net.NetworkInformation
 
@@ -328,6 +345,8 @@ Details: [issue #14691](https://github.com/dotnet/corefx/issues/14691)
 
 Details: [issue #19583](https://github.com/dotnet/corefx/issues/19583)
 
+---
+
 ### System.Net.WebSockets.Client
 
 #### ClientWebSocket
@@ -337,6 +356,8 @@ Details: [issue #19583](https://github.com/dotnet/corefx/issues/19583)
 * Description: The UWP implementation of ClientWebSocket buffers the entire message before it can pass it to the underlying WinRT MessageWebSocket. This is due to missing support for sending partial messages in WinRT. This is a behavior difference from .NET Framework and .NET Core.
 
 Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
+
+---
 
 ### System.Numerics
 
@@ -357,6 +378,8 @@ Details: [PR #15338](https://github.com/dotnet/corefx/pull/15338)
 
 Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 
+---
+
 ### System.Security
 #### Unsupported Members
 | Member | Unsupported on |
@@ -373,6 +396,8 @@ Details: [PR #15835](https://github.com/dotnet/corefx/pull/15835)
 | System.Security.Principal.WindowsIdentity | non-Windows |
 | System.Security.Principal.WindowsPrincipal | non-Windows |
 | Microsoft.Win32.SafeHandles.SafeAccessTokenHandle | non-Windows |
+
+---
 
 ### System.Security.Cryptography
 
@@ -452,6 +477,8 @@ HMAC.HashName can only be set to the current value in .NET Core, otherwise a Pla
 * The .NET Framework version of these classes has a legacy fallback which may present pre-padded data to the `RSA.EncryptValue(byte[])` method, permitting interoperability to custom RSA types implemented before .NET 4.6 added the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 * .NET Core only uses the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 
+---
+
 ### System.Threading
 
 #### Unsupported members
@@ -515,12 +542,16 @@ HMAC.HashName can only be set to the current value in .NET Core, otherwise a Pla
 ###### `Interrupt` may interrupt a wait in a `finally` block
 * .NET Framework does not interrupt a thread while it is inside a `finally` block, .NET Core does.
 
+---
+
 ### System.Transactions
 
 #### Distributed transactions are not supported in .NET Core
 * Affected platforms: .NET Core
 * Description: Only local transaction is supported on .NET Core for now.
 Details: issue #16755
+
+---
 
 ### System.Xml
 
@@ -540,6 +571,8 @@ Details: issue #16755
 * Affected platforms: .Net Core
 * Description: Desktop does not check for null argument and throws `System.NullReferenceException`. Core returns null instead.
 
+---
+
 ### System.Xml.Schema
 
 #### XmlSchemaSet
@@ -548,6 +581,8 @@ Details: issue #16755
 * Affected platforms: .NET Core
 * Description: If the schema being added imports another schema through external URI, Core does not allow resolving that URI by default while Desktop does. To allow the resolution on Core, the following needs to be called before adding the schema:
 `AppContext.SetSwitch("Switch.System.Xml.AllowDefaultResolver", true);`
+
+---
 
 ### System.Xml.Xsl
 
@@ -579,11 +614,15 @@ Want to add something new? Please copy and paste this section, or follow steps i
 *Placeholder: What are the placements?*
 ```
 
+---
+
 ### System.Xml.Serialization
 
 #### Issue with Soap Encoded Message Serialization (https://github.com/dotnet/corefx/issues/18964)
 
 If an application is built on .Net Standard2.0 and uses Soap encoded serialization, the application needs to be built against .Net Framework before it can run on .Net Framework because of https://github.com/dotnet/corefx/issues/18964.
+
+---
 
 ### System.Runtime.Serialization
 
