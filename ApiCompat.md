@@ -614,15 +614,11 @@ Want to add something new? Please copy and paste this section, or follow steps i
 *Placeholder: What are the placements?*
 ```
 
----
-
 ### System.Xml.Serialization
 
 #### Issue with Soap Encoded Message Serialization (https://github.com/dotnet/corefx/issues/18964)
 
 If an application is built on .Net Standard2.0 and uses Soap encoded serialization, the application needs to be built against .Net Framework before it can run on .Net Framework because of https://github.com/dotnet/corefx/issues/18964.
-
----
 
 ### System.Runtime.Serialization
 
