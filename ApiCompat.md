@@ -452,7 +452,7 @@ HMAC.HashName can only be set to the current value in .NET Core, otherwise a Pla
 * The .NET Framework version of these classes has a legacy fallback which may present pre-padded data to the `RSA.EncryptValue(byte[])` method, permitting interoperability to custom RSA types implemented before .NET 4.6 added the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 * .NET Core only uses the `RSA.Encrypt(byte[], RSAEncryptionPadding)` method.
 
-### `System.Threading`
+### System.Threading
 
 #### Unsupported members
 
@@ -464,7 +464,7 @@ HMAC.HashName can only be set to the current value in .NET Core, otherwise a Pla
 | Thread.Resume | .NET Core | All |
 | Thread.Suspend | .NET Core | All |
 
-#### `ExecutionContext`
+#### ExecutionContext
 
 ##### .NET Framework -> .NET Core
 
