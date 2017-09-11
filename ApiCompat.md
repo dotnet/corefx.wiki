@@ -70,7 +70,7 @@ Key:
 
 ### System.Diagnostics.EventSource
 
-Channel support APIs (e.g. EvenData.Channel) are present (they will compile on .NET Core and .NET Native)
+Channel support APIs (e.g. EventData.Channel) are present (they will compile on .NET Core and .NET Native)
 however they do not do anything on a non-windows system.  Channel support on windows has not been tested
 on .NET Core or .NET Native platforms.  
 
