@@ -31,7 +31,7 @@ There is some more information at https://docs.microsoft.com/en-us/dotnet/core/p
 ### System.Diagnostics.Process
 
 - ```Process.Start``` with identity is not supported on Unix platforms.
-- ```Process.UseShellExecute``` may not work on all Windows versions.
+- ```Process.UseShellExecute``` may not work on all Windows versions. Unlike Desktop, it defaults to false.
 - Remote processes are not supported on Unix platforms.
 
 #### Unsupported members in .NET Core
