@@ -359,6 +359,15 @@ Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 
 #### ClientWebSocketOptions
 
+|Platform|.Net Core|Member|Supported|
+|---|---|---|---|
+|Windows|2.0|ClientCertificates|NO|
+|Windows|2.0|Proxy|NO|
+|UWP|2.0|ClientCertificates|YES|
+|UWP|2.0|Proxy|NO (Default proxy always used)|
+|Linux/OSX|1.1|ClientCertificates|YES|
+|Linux/OSX|2.0|Proxy|NO|
+
 Details: [issue #5120](https://github.com/dotnet/corefx/issues/5120)
 
 ---
