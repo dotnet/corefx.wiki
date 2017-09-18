@@ -99,3 +99,15 @@ To build managed parts on Linux:
 ```
 
 This will produce assemblies under bin/*
+
+## Troubleshooting and diag
+
+### Useful variables
+```
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=true # skips creating NuGet package cache when running dotnet cli 
+export DOTNET_CLI_TELEMETRY_OPTOUT=1          # disables telemetry - broken on FreeBSD
+export  COREHOST_TRACE=1                      # traces loading of assemblies and other useful info 
+export COMPlus_ZapDisable=1                   # ignores native code in assemblies 
+export BUILDTOOLS_SKIP_CROSSGEN=1             # attempt to NOT cross-gen - works only in some repos
+```
+
