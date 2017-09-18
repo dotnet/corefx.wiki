@@ -3,6 +3,7 @@ Support for FreeBSD is in early stages.
 Instructions bellow may or may not give you what you want. 
 Get ready for bumpy road.
 You have been warned!
+Tested only on basic FreeBSD 11.0 image.
 
 ## General notes
 In general, there are two products - Runtime and SDK.
@@ -12,3 +13,89 @@ End goal is to support both for right now the focus is on getting runtime workin
 .NET build has dependency loops. Some parts of it - including compilation needs c# runtime. Since that does not exist on FreeBSD instructions have details how to do missing steps on Linux. OSX or Windows should work as well. 
 
 There is no single git repro to represent runtime or SDK. It is very difficult at this point to get all parts glued together. This will be needed at some point for adding package to ports collection but it is not focus for now. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier and support OS vendors. 
+
+Some changes needed for FreeBSD are not in master branches yet. Use freebsd branch from [wfurt/coreclr](https://github.com/wfurt/coreclr), [wfurt/corefx](https://github.com/wfurt/corefx) and [wfurt/core-setup](https://github.com/wfurt/core-setup).
+
+## Building .NET repos
+In simplified way the build dependencies are cli->core-setup->corefx->coreclr.
+cli needs more than this - like msbuild & Roslyn compiler - but for now we will attempt to build repos in reverse order. 
+
+### Building coreclr 
+First of all, one needs usual .NET build dependencies. 
+
+`pkg install cmake git llvm39 icu libunwind `
+
+The build system expects all the clang/llvm tools to exist with version number. The default 3.8 should be sufficient but it was difficult to use with current build system. 
+To build FreeBSD native parts of coreclr run:
+
+`./build.sh -clang3.9`
+
+the wfurt/coreclr has few build fixes - most of them can be workarounded. 
+Use LLVM_HOME to use alternative clang and still get sos plugin.
+
+Second part of coreclr is corelib. That part is managed code and it expects functional SDK.
+This is normally solved by using older version for build (does not exist yet for FreeBSD).
+Long run this can be done by mono or via some other means. For now, we will use Linux to do managed parts of the build. Original documentation for [1.x](https://github.com/dotnet/coreclr/blob/master/Documentation/building/freebsd-instructions.md) used Windows. 
+It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
+
+There are two caveats (aside from inconvenience) we need to overcome with Linux build. 
+
+#### Linux (and other platform) assemblies can be "crossgen"ed. That is optimization which would put in native code for given platform. 
+```
+Unhandled Exception: System.BadImageFormatException: Could not load file or assembly 'System.Runtime, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. An attempt was made to load a program with an incorrect format.
+```
+
+You can use 'file' utility to get basic info about assembly:
+
+```file foo.dll
+System.Private.CoreLib.dll: PE32+ executable (DLL) (console) x86-64 Mono/.Net assembly, for MS Windows
+vs
+file foo.dll: PE32 executable (DLL) (console) Intel 80386 Mono/.Net assembly, for MS Windows
+```
+Current branches has `-skipcrossgen` option.
+
+Alternativaly one can use `export COMPlus_ZapDisable=1` environmental variable to tell runtime to ignore native code in assemblies. 
+
+
+#### When doing "normal" build on Linux, corelib would get some features available only on Linux.
+That may not matter for simple "Hello World" but it will cause troubles.
+Easiest way is to edit `clr.coreclr.props`
+
+```
+@@ -34,7 +34,7 @@
+   </PropertyGroup>
+
+   <PropertyGroup Condition="'$(TargetsLinux)' == 'true'">
+-    <FeatureManagedEtw>true</FeatureManagedEtw>
+-    <FeaturePerfTracing>true</FeaturePerfTracing>
++    <FeatureManagedEtw>false</FeatureManagedEtw>
++    <FeaturePerfTracing>false</FeaturePerfTracing>
+   </PropertyGroup>
+ </Project>
+```
+Long term goal would be to allow cross-platform build. There may be fragments in place but it will need more exploration and testing. Windows build.cmd has 'freebsdmscorlib' option and that can be ported to NIX branches. 
+
+
+With that we can run Linux build:
+```
+./build.sh -clang3.9 -skipcrossgen
+```
+That will produce `bin/Product/Linux.x64.Debug/System.Private.CoreLib.dll`
+
+
+### Building CoreFX
+CoreFX provides set of libraries providing compliance with .net standard - 2.0 in current state. 
+That is essentially needed to run any decent application. The challenges here are similar to challenges to building coreCLR. However build of corefx has some preliminary support for cross-targeting platforms. 
+Some managed code in CoreFX has OS specific implementations and we need to pick proper one to run properly on FreeBSD. 
+
+To Build native parts on FreeBSD
+```
+./build.sh [-release] -clang=clang3.9
+```
+
+To build managed parts on Linux: 
+```
+./build.sh [-release] -OSGroup=FreeBSD -skiptests -SkipManagedPackageBuild
+```
+
+This will produce assemblies under bin/*
