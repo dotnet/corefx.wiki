@@ -357,6 +357,10 @@ Details: [issue #19583](https://github.com/dotnet/corefx/issues/19583)
 
 Details: [issue #22053](https://github.com/dotnet/corefx/issues/22053)
 
+#### ClientWebSocketOptions
+
+Details: [issue #5120](https://github.com/dotnet/corefx/issues/5120)
+
 ---
 
 ### System.Numerics
