@@ -90,7 +90,7 @@ Some managed code in CoreFX has OS specific implementations and we need to pick 
 
 To Build native parts on FreeBSD
 ```
-./build.sh [-release] -clang=clang3.9
+./build.sh [-release] native -clang=clang3.9
 ```
 
 To build managed parts on Linux: 
@@ -110,4 +110,3 @@ export COREHOST_TRACE=1                       # traces loading of assemblies and
 export COMPlus_ZapDisable=1                   # ignores native code in assemblies 
 export BUILDTOOLS_SKIP_CROSSGEN=1             # attempt to NOT cross-gen - works only in some repos
 ```
-
