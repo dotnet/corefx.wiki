@@ -23,7 +23,7 @@ cli needs more than this - like msbuild & Roslyn compiler - but for now we will 
 ### Building coreclr 
 First of all, one needs usual .NET build dependencies. 
 
-`pkg install cmake git llvm39 icu libunwind `
+`pkg install cmake git llvm39 icu libunwind bash`
 
 The build system expects all the clang/llvm tools to exist with version number. The default 3.8 should be sufficient but it was difficult to use with current build system. 
 To build FreeBSD native parts of coreclr run:
