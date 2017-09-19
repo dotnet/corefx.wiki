@@ -23,15 +23,29 @@ cli needs more than this - like msbuild & Roslyn compiler - but for now we will 
 ### Building coreclr 
 First of all, one needs usual .NET build dependencies. 
 
-`pkg install cmake git llvm39 icu libunwind bash`
+`pkg install cmake git llvm39 icu libunwind bash python2`
 
 The build system expects all the clang/llvm tools to exist with version number. The default 3.8 should be sufficient but it was difficult to use with current build system. 
+
 To build FreeBSD native parts of coreclr run:
 
 `./build.sh -clang3.9`
 
 the wfurt/coreclr has few build fixes - most of them can be workarounded. 
 Use LLVM_HOME to use alternative clang and still get sos plugin.
+
+#### Python error
+Even with Python2 installed I received the following error:
+
+```
+ CMake Error at CMakeLists.txt:40 (message):  
+      PYTHON not found: Please install Python 2.7.9 or later from   
+      https://www.python.org/downloads/  
+```
+
+I had to add a symbolic link to the python2 that was expected by build.sh.
+
+`ln -s /usr/local/bin/python2.7 /usr/local/bin/python`
 
 Second part of coreclr is corelib. That part is managed code and it expects functional SDK.
 This is normally solved by using older version for build (does not exist yet for FreeBSD).
