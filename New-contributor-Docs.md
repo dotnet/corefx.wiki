@@ -58,7 +58,7 @@ Advanced:
     * Tutorials, samples - https://github.com/dotnet/docs
     * API reference - same (should light up in ~April)
     * MS Only: .NET Core website - https://github.com/dotnet/dotnet-core-website
-  * TryRoslyn: http://tryroslyn.azurewebsites.net/
+  * SharpLab: https://sharplab.io/
   * How to port .NET Framework app to .NET Core:
     * https://docs.microsoft.com/en-us/dotnet/articles/core/porting/
     * http://developerblog.redhat.com/2016/12/08/observations-porting-from-net-framework-to-net-core/
