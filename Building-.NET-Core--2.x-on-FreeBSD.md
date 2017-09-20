@@ -105,7 +105,7 @@ Some managed code in CoreFX has OS specific implementations and we need to pick 
 
 To Build native parts on FreeBSD
 ```
-./build.sh [-release] native -clang=clang3.9
+./src/Native/build-native.sh [release] -clang3.9
 ```
 
 To build managed parts on Linux: 
