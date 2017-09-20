@@ -47,6 +47,7 @@ I had to add a symbolic link to the python2 that was expected by build.sh.
 
 `ln -s /usr/local/bin/python2.7 /usr/local/bin/python`
 
+### Building Corelib
 Second part of coreclr is corelib. That part is managed code and it expects functional SDK.
 This is normally solved by using older version for build (does not exist yet for FreeBSD).
 Long run this can be done by mono or via some other means. For now, we will use Linux to do managed parts of the build. Original documentation for [1.x](https://github.com/dotnet/coreclr/blob/master/Documentation/building/freebsd-instructions.md) used Windows. 
