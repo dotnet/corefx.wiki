@@ -52,6 +52,7 @@ Second part of coreclr is corelib. That part is managed code and it expects func
 This is normally solved by using older version for build (does not exist yet for FreeBSD).
 Long run this can be done by mono or via some other means. For now, we will use Linux to do managed parts of the build. Original documentation for [1.x](https://github.com/dotnet/coreclr/blob/master/Documentation/building/freebsd-instructions.md) used Windows. 
 It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
+Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug.  
 
 There are two caveats (aside from inconvenience) we need to overcome with Linux build. 
 
