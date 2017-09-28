@@ -29,7 +29,7 @@ The build system expects all the clang/llvm tools to exist with version number. 
 
 To build FreeBSD native parts of coreclr run:
 
-`./build.sh -clang3.9` [-release]
+`./build.sh -clang3.9 [-release]`
 
 the wfurt/coreclr has few build fixes - most of them can be workarounded. 
 Use LLVM_HOME to use alternative clang and still get sos plugin.
