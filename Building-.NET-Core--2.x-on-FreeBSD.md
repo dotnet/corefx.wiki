@@ -143,6 +143,10 @@ To Build native parts on FreeBSD
 ./src/Native/build-native.sh [release] -clang3.9
 ```
 
+#### Testing
+For now, there are some unusual steps. Instructions how to avoid them will be posted later. 
+Get copy of FreeBSD sdk from: https://github.com/wfurt/blob
+
 
 ## Troubleshooting and diag
 
