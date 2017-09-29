@@ -98,6 +98,28 @@ With that we can run Linux build:
 ```
 That will produce `bin/Product/Linux.x64.Debug/System.Private.CoreLib.dll`
 
+Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.debug` directory.
+To make debug easier copy also `bin/Product/Linux.x64.Debug/PDB/System.Private.CoreLib.pdb` to same location.
+That will be handy for analyzing stack traces. 
+
+## Verification and testing
+If everything is OK, one should be able to run simple assembly on FreeSBD now.
+
+To run PAL tests do from coreclr root:
+```
+./src/pal/tests/palsuite/runpaltests.sh $PWD/bin/obj/FreeBSD.x64.Debug $PWD/bin/paltestout
+```
+It is important to use absolute path for the parameters e.g. ./bin/XX does not work
+
+To build managed tests we will again need OS capable of producing managed assemblies.
+On Linux one can run
+```
+./build-test.sh debug
+```
+and that will create test assemblies. This step will take LONG time and it will needed resources. 
+It was failing on 2 core systems with 2G of RAM. 4G seems ok. 
+
+
 
 ### Building CoreFX
 CoreFX provides set of libraries providing compliance with .net standard - 2.0 in current state. 
