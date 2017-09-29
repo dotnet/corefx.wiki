@@ -126,17 +126,22 @@ CoreFX provides set of libraries providing compliance with .net standard - 2.0 i
 That is essentially needed to run any decent application. The challenges here are similar to challenges to building coreCLR. However build of corefx has some preliminary support for cross-targeting platforms. 
 Some managed code in CoreFX has OS specific implementations and we need to pick proper one to run properly on FreeBSD. 
 
+To build managed parts on Linux: 
+```
+./build.sh [-release] -OSGroup=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild
+```
+This will produce assemblies under bin/*. -buildtests can be omitted if there is no intention to execute test on FreeBSD. Copy everything from bin/* to your FreeBSD system.
+
+Just to be sure, remove any possible Linux binaries. 
+```
+rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
+Cmake may get confused is it sees old artifacts. 
+
 To Build native parts on FreeBSD
 ```
 ./src/Native/build-native.sh [release] -clang3.9
 ```
 
-To build managed parts on Linux: 
-```
-./build.sh [-release] -OSGroup=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild
-```
-
-This will produce assemblies under bin/*
 
 ## Troubleshooting and diag
 
