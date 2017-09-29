@@ -134,7 +134,8 @@ This will produce assemblies under `bin/*`. `-buildtests` can be omitted if ther
 
 Just to be sure, remove any possible Linux binaries. 
 ```
-`rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native`
+rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
+```
 Cmake may get confused is it sees old artifacts. 
 
 To Build native parts on FreeBSD
