@@ -133,7 +133,7 @@ To Build native parts on FreeBSD
 
 To build managed parts on Linux: 
 ```
-./build.sh [-release] -OSGroup=FreeBSD -skiptests -SkipManagedPackageBuild
+./build.sh [-release] -OSGroup=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild
 ```
 
 This will produce assemblies under bin/*
