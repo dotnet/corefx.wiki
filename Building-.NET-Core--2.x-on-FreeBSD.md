@@ -130,11 +130,11 @@ To build managed parts on Linux:
 ```
 ./build.sh [-release] -OSGroup=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild
 ```
-This will produce assemblies under bin/*. -buildtests can be omitted if there is no intention to execute test on FreeBSD. Copy everything from bin/* to your FreeBSD system.
+This will produce assemblies under `bin/*`. `-buildtests` can be omitted if there is no intention to execute test on FreeBSD. Copy everything from `bin/*` to your FreeBSD system.
 
 Just to be sure, remove any possible Linux binaries. 
 ```
-rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
+`rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native`
 Cmake may get confused is it sees old artifacts. 
 
 To Build native parts on FreeBSD
