@@ -117,7 +117,18 @@ On Linux one can run
 ./build-test.sh debug
 ```
 and that will create test assemblies. This step will take LONG time and it will needed resources. 
-It was failing on 2 core systems with 2G of RAM. 4G seems ok. 
+It was failing on 2 core systems with 2G of RAM. 4G seems ok. It should finish with something like:
+```
+Command execution succeeded.
+Command successfully completed.
+Test build successful.
+Test binaries are available at /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Release
+To run all tests use 'tests/runtests.sh' where:
+    testRootDir      = /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Release
+    coreClrBinDir    = /home/furt/git/wfurt-coreclr/bin/Product/Linux.x64.Release
+    coreFxBinDir     = /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Release/Tests/Core_Root
+    testNativeBinDir = /home/furt/git/wfurt-coreclr/bin/obj/Linux.x64.Release/tests
+```
 
 
 
