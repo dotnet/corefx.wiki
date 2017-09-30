@@ -155,8 +155,18 @@ To Build native parts on FreeBSD
 ```
 
 #### Testing
+Steps bellow need changes from wfurt/corefx. Pull from there or get patches. 
 For now, there are some unusual steps. Instructions how to avoid them will be posted later. 
-Get copy of FreeBSD sdk from: https://github.com/wfurt/blob
+Get copy of FreeBSD dotnet sdk from: https://github.com/wfurt/blob, concat chunks and unpack dotnetcli.
+
+```
+cp blob/dotnetcli/dotnetcli bin/testhost/netcoreapp-FreeBSD-Debug-x64
+cp blob/dotnetcli/host/fxr/2.0.1/libhostfxr.so bin/testhost/netcoreapp-FreeBSD-Debug-x64/host/fxr/9.9.9/
+cp blob/dotnetcli/shared/Microsoft.NETCore.App/2.0.1/libhostpolicy.so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
+
+```
+
+
 
 
 ## Troubleshooting and diag
