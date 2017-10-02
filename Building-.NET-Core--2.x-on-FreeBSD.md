@@ -156,16 +156,36 @@ To Build native parts on FreeBSD
 
 #### Testing
 Steps bellow need changes from wfurt/corefx. Pull from there or get patches. 
-For now, there are some unusual steps. Instructions how to avoid them will be posted later. 
-Get copy of FreeBSD dotnet sdk from: https://github.com/wfurt/blob, concat chunks and unpack dotnetcli.
+For now, there are some unusual steps. The copy instructions assume core-setup, corefx and coreclr are in same diectory next to each other. 
+
+##### core-setup
+Checkout https://github.com/wfurt/core-setup (or pull fixes from there)
 
 ```
-cp blob/dotnetcli/dotnetcli bin/testhost/netcoreapp-FreeBSD-Debug-x64
-cp blob/dotnetcli/host/fxr/2.0.1/libhostfxr.so bin/testhost/netcoreapp-FreeBSD-Debug-x64/host/fxr/9.9.9/
-cp blob/dotnetcli/shared/Microsoft.NETCore.App/2.0.1/libhostpolicy.so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
+cd core-setup
+mkdir -p  bin/obj
+echo 'static char sccsid[] __attribute__((used)) = "stub";' > bin/obj/version.cpp
+sed -I old  's@../../../version.cpp@bin/obj/version.cpp@' src/corehost/CMakeLists.txt
+src/corehost/build.sh --arch x64 --hostver "2.0.0" --apphostver "2.0.0" --fxrver "2.0.0" --policyver "2.0.0" --commithash `git rev-parse HEAD`
 
+This will produce native FreeBSD dotnet binary, libhostfxr.so and libhostpolicy
 ```
 
+With that, go back to corefx tree:
+```
+cp ../core-setup/cli/exe/dotnet/dotnet bin/testhost/netcoreapp-FreeBSD-Debug-x64/dotnet
+cp ../core-setup/cli/fxr/libhostfxr.so bin/testhost/netcoreapp-FreeBSD-Debug-x64/host/fxr/9.9.9/libhostfxr.so
+cp ../core-setup/cli/dll/libhostpolicy.so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9/libhostpolicy.so
+
+cp bin/FreeBSD.x64.Debug/native/*so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9/
+cp ../coreclr/bin/Product/FreeBSD.x64.Release/*so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
+cp ../coreclr/bin/Product/FreeBSD.x64.Release/System.Private.CoreLib.dll  bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
+```
+
+Get `https://github.com/wfurt/blob/blob/master/Microsoft.NETCore.App.deps.json` and replace original version in `bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9`
+
+Now, you should be able to run `run-test.sh` or 'RunTests.sh' under `bin/AnyOS.AnyCPU.Debug` directory.
+Second needs argument pointing at `bin/testhost/netcoreapp-FreeBSD-Debug-x64`.
 
 
 
