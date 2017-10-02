@@ -167,9 +167,8 @@ mkdir -p  bin/obj
 echo 'static char sccsid[] __attribute__((used)) = "stub";' > bin/obj/version.cpp
 sed -I old  's@../../../version.cpp@bin/obj/version.cpp@' src/corehost/CMakeLists.txt
 src/corehost/build.sh --arch x64 --hostver "2.0.0" --apphostver "2.0.0" --fxrver "2.0.0" --policyver "2.0.0" --commithash `git rev-parse HEAD`
-
-This will produce native FreeBSD dotnet binary, libhostfxr.so and libhostpolicy
 ```
+This will produce native FreeBSD dotnet binary, libhostfxr.so and libhostpolicy
 
 With that, go back to corefx tree:
 ```
