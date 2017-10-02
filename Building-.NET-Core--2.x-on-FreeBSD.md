@@ -183,6 +183,11 @@ cp ../coreclr/bin/Product/FreeBSD.x64.Release/System.Private.CoreLib.dll  bin/te
 
 Get `https://github.com/wfurt/blob/blob/master/Microsoft.NETCore.App.deps.json` and replace original version in `bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9`
 
+Correct TestPlatform
+```
+find bin/ -name RunTests.sh | xargs -I@@ sed -I .old 's/nonlinuxtests/nonfreebsdtests/' @@
+```
+
 Now, you should be able to run `run-test.sh` or 'RunTests.sh' under `bin/AnyOS.AnyCPU.Debug` directory.
 Second needs argument pointing at `bin/testhost/netcoreapp-FreeBSD-Debug-x64`.
 
