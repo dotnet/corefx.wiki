@@ -16,9 +16,12 @@ There is no single git repro to represent runtime or SDK. It is very difficult a
 
 Some changes needed for FreeBSD are not in master branches yet. Use freebsd branch from [wfurt/coreclr](https://github.com/wfurt/coreclr), [wfurt/corefx](https://github.com/wfurt/corefx) and [wfurt/core-setup](https://github.com/wfurt/core-setup).
 
+## Updates
+* 10/04/17 - merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
+
 ## Building .NET repos
 In simplified way the build dependencies are cli->core-setup->corefx->coreclr.
-cli needs more than this - like msbuild & Roslyn compiler - but for now we will attempt to build repos in reverse order. 
+cli needs more than this - like msbuild & Roslyn compiler - but for now we will attempt to build repos in reverse order. Most repos build debug version by default and one can pass in -release or release keyword.
 
 ### Building coreclr 
 First of all, one needs usual .NET build dependencies. 
@@ -29,23 +32,8 @@ The build system expects all the clang/llvm tools to exist with version number. 
 
 To build FreeBSD native parts of coreclr run:
 
-`./build.sh -clang3.9 [-release]`
+`./build.sh -clang3.9 -release`
 
-the wfurt/coreclr has few build fixes - most of them can be workarounded. 
-Use LLVM_HOME to use alternative clang and still get sos plugin.
-
-#### Python error
-Even with Python2 installed I received the following error:
-
-```
- CMake Error at CMakeLists.txt:40 (message):  
-      PYTHON not found: Please install Python 2.7.9 or later from   
-      https://www.python.org/downloads/  
-```
-
-I had to add a symbolic link to the python2 that was expected by build.sh.
-
-`ln -s /usr/local/bin/python2.7 /usr/local/bin/python`
 
 ### Building Corelib
 Second part of coreclr is corelib. That part is managed code and it expects functional SDK.
