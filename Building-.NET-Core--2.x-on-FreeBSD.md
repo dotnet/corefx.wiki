@@ -147,7 +147,6 @@ Steps bellow need changes from wfurt/corefx. Pull from there or get patches.
 For now, there are some unusual steps. The copy instructions assume core-setup, corefx and coreclr are in same diectory next to each other. 
 
 ##### core-setup
-Checkout https://github.com/wfurt/core-setup (or pull fixes from there)
 
 ```
 cd core-setup
