@@ -82,7 +82,7 @@ Long term goal would be to allow cross-platform build. There may be fragments in
 
 With that we can run Linux build:
 ```
-./build.sh -clang3.9 -skipcrossgen [-release]
+./build.sh -clang3.9 -skipcrossgen -release
 ```
 That will produce `bin/Product/Linux.x64.Debug/System.Private.CoreLib.dll`
 
