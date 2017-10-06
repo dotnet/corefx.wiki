@@ -139,7 +139,7 @@ Cmake may get confused is it sees old artifacts.
 
 To Build native parts on FreeBSD
 ```
-./src/Native/build-native.sh [release] -clang3.9
+./src/Native/build-native.sh -clang3.9 -release
 ```
 
 #### Testing
