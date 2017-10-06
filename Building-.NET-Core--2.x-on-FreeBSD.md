@@ -23,7 +23,7 @@ Some changes needed for FreeBSD are not in master branches yet. Use freebsd bran
 In simplified way the build dependencies are cli->core-setup->corefx->coreclr.
 cli needs more than this - like msbuild & Roslyn compiler - but for now we will attempt to build repos in reverse order. Most repos build debug version by default and one can pass in -release or release keyword.
 
-### Building coreclr 
+## Building coreclr 
 First of all, one needs usual .NET build dependencies. 
 
 `pkg install cmake git llvm39 icu libunwind bash python2 krb5`
@@ -120,7 +120,7 @@ To run all tests use 'tests/runtests.sh' where:
 
 
 
-### Building CoreFX
+## Building CoreFX
 CoreFX provides set of libraries providing compliance with .net standard - 2.0 in current state. 
 That is essentially needed to run any decent application. The challenges here are similar to challenges to building coreCLR. However build of corefx has some preliminary support for cross-targeting platforms. 
 Some managed code in CoreFX has OS specific implementations and we need to pick proper one to run properly on FreeBSD. 
