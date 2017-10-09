@@ -84,10 +84,10 @@ With that we can run Linux build:
 ```
 ./build.sh -clang3.9 -skipcrossgen -release
 ```
-That will produce `bin/Product/Linux.x64.Debug/System.Private.CoreLib.dll`
+That will produce `bin/Product/Linux.x64.Release/System.Private.CoreLib.dll`
 
-Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.debug` directory.
-To make debug easier copy also `bin/Product/Linux.x64.Debug/PDB/System.Private.CoreLib.pdb` to same location.
+Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Release` directory.
+To make debug easier copy also `bin/Product/Linux.x64.Release/PDB/System.Private.CoreLib.pdb` to same location.
 That will be handy for analyzing stack traces. 
 
 ## Verification and testing
