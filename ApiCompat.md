@@ -1,6 +1,6 @@
 ### List of behavioral changes/compat breaks and deprecated/legacy APIs
 
-**Consider adding entries directly into https://github.com/terrajobst/platform-compat/pull/24**
+**Consider adding deprecations entries directly into https://github.com/dotnet/platform-compat/pull/24**
 
 When editing this file, please do not delete pre-existing content. If you don't like it, make a comment, but do NOT DELETE it.
 It is honor system. There are no PRs, anyone on GitHub can edit our wiki docs.
