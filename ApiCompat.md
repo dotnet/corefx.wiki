@@ -613,7 +613,7 @@ Details: issue #16755
 
 # Obsolete/Deprecated APIs
 
-Want to add something new? Please copy and paste this section, or follow steps in https://github.com/terrajobst/platform-compat/pull/24:
+Want to add something new? Please copy and paste this section, or follow steps in https://github.com/dotnet/platform-compat/pull/24:
 
 ```Markdown
 ### <Description of the API>
@@ -1256,9 +1256,9 @@ After the framework design changed to read all culture data from the underlying 
 
 
 ### Incorporated
-* System.Collections.\* (non-generic) - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0006.md
-* System.Security.SecureString - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0001.md
-* System.Security.Permissions - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0002.md
-* System.Net.\*WebRequest - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0003.md
-* System.Net.WebClient - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0004.md
-* System.Net.Mail.SmtpClient - https://github.com/terrajobst/platform-compat/blob/master/docs/DE0005.md
+* System.Collections.\* (non-generic) - https://github.com/dotnet/platform-compat/blob/master/docs/DE0006.md
+* System.Security.SecureString - https://github.com/dotnet/platform-compat/blob/master/docs/DE0001.md
+* System.Security.Permissions - https://github.com/dotnet/platform-compat/blob/master/docs/DE0002.md
+* System.Net.\*WebRequest - https://github.com/dotnet/platform-compat/blob/master/docs/DE0003.md
+* System.Net.WebClient - https://github.com/dotnet/platform-compat/blob/master/docs/DE0004.md
+* System.Net.Mail.SmtpClient - https://github.com/dotnet/platform-compat/blob/master/docs/DE0005.md
