@@ -460,6 +460,7 @@ Note: This data was collected from comments on UWP specific disabled tests
 
 - binding to moniker is not supported: `System.Runtime.InteropServices.Marshal::BindToMoniker(string)` (not in WACK)
 - Interop feature UnmanagedType.AsAny not supported
+- Interop feature UnmanagedType.CustomMarshaler not supported
 
 ```
 [System.Private.Interop] System.Runtime.InteropServices.Marshal::ReadByte(object, int)
