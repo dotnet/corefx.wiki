@@ -127,7 +127,7 @@ Some managed code in CoreFX has OS specific implementations and we need to pick 
 
 To build managed parts on Linux: 
 ```
-./build.sh -OSGroup=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild [-release]
+./build.sh -OS=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild [-release]
 ```
 This will produce assemblies under `bin/*`. `-buildtests` can be omitted if there is no intention to execute test on FreeBSD. Copy everything from `bin/*` to your FreeBSD system.
 
