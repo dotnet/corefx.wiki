@@ -1261,4 +1261,4 @@ After the framework design changed to read all culture data from the underlying 
 * System.Security.Permissions - https://github.com/dotnet/platform-compat/blob/master/docs/DE0002.md
 * System.Net.\*WebRequest - https://github.com/dotnet/platform-compat/blob/master/docs/DE0003.md
 * System.Net.WebClient - https://github.com/dotnet/platform-compat/blob/master/docs/DE0004.md
-* System.Net.Mail.SmtpClient - https://github.com/dotnet/platform-compat/blob/master/docs/DE0005.md
+* System.Net.Mail.SmtpClient - https://github.com/dotnet/platform-compat/blob/master/docs/DE0005.md [**Note** the destination topic says "SmtpClient shouldn't be used". SmtpClient is in fact not obsolete in the .NET Framework, although it has a limited implementation in .NET Core.]
