@@ -14,10 +14,9 @@ End goal is to support both for right now the focus is on getting runtime workin
 
 There is no single git repro to represent runtime or SDK. It is very difficult at this point to get all parts glued together. This will be needed at some point for adding package to ports collection but it is not focus for now. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier and support OS vendors. 
 
-Some changes needed for FreeBSD are not in master branches yet. Use freebsd branch from [wfurt/coreclr](https://github.com/wfurt/coreclr), [wfurt/corefx](https://github.com/wfurt/corefx) and [wfurt/core-setup](https://github.com/wfurt/core-setup).
 
 ## Updates
-* 10/04/17 - merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
+* 10/04/17 - merges done for coreclr and core-setup. Simplified instructions for coreclr, syntax change for osgroup
 
 ## Building .NET repos
 In simplified way the build dependencies are cli->core-setup->corefx->coreclr.
