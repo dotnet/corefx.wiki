@@ -1,56 +1,76 @@
 ## Disclaimer
+
 Support for FreeBSD is in early stages.
 Instructions bellow may or may not give you what you want. 
 Get ready for bumpy road.
 You have been warned!
 Tested only on basic FreeBSD 11.0 image.
 
-## General notes
-In general, there are two products - Runtime and SDK.
-Runtime allows to run C# assemblies on FreeBSD. SDK allows to develop and build assemblies on FreeBSD.
-End goal is to support both for right now the focus is on getting runtime working properly.
+## Overview
 
-.NET build has dependency loops. Some parts of it - including compilation needs c# runtime. Since that does not exist on FreeBSD instructions have details how to do missing steps on Linux. OSX or Windows should work as well. 
+### Runtime vs. Software Development Kit (SDK)
 
-There is no single git repro to represent runtime or SDK. It is very difficult at this point to get all parts glued together. This will be needed at some point for adding package to ports collection but it is not focus for now. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier and support OS vendors. 
+In general, there are two products - Runtime and SDK. The Runtime (among other functions), converts the Intermediary Language code (IL) to runnable binaries that are executed on the target system. The SDK consists of the base components that are used by developers to write software. 
 
+There are two parts to each product: Platform specific code, and "managed" dotnet components. The platform specific code is built using autogen, cmake (and some python) and compiled against standard C libraries with standard C/C++ compilers (GCC, Clang, musl). The managed dotnet components, however, are built using managed tools written in C# against DotNet. On Windows, this is supported by the .Net Framework and Visual Studio. On Linux, this is supported by DotNetCore 1.0. As FreeBSD does not (fully) support either, we have the following choices:
+- Import the managed components in binary format from another platform
+- Build the components with Mono
 
-## Updates
-* 10/04/17 - merges done for coreclr and core-setup. Simplified instructions for coreclr, syntax change for osgroup
+This instruction set focuses on the former. 
 
-## Building .NET repos
-In simplified way the build dependencies are cli->core-setup->corefx->coreclr.
-cli needs more than this - like msbuild & Roslyn compiler - but for now we will attempt to build repos in reverse order. Most repos build debug version by default and one can pass in -release or release keyword.
+### Repositories
 
-## Building coreclr 
-First of all, one needs usual .NET build dependencies. 
+There is no single git Repository that represents the entire dotnet core build. It is very difficult at this point to get all the parts glued together. This cohesion will be needed at some point for adding package to ports collection, but is not currently in scope for these instructions. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier and support OS vendors. 
+
+If you are looking for bleeding edge code, please use the freebsd branch from [wfurt/coreclr](https://github.com/wfurt/coreclr), [wfurt/corefx](https://github.com/wfurt/corefx) and [wfurt/core-setup](https://github.com/wfurt/core-setup).
+
+### Building the .NET Repositories
+
+In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We will attempt to build all the repos in reverse order, starting with the coreclr and the corefx. Most repos build debug version by default. To change build configuration, append  -release or the release keyword to various build instructions.
+
+## Building coreclr
+
+First of all, one needs the usual build dependencies:
 
 `pkg install cmake git llvm39 icu libunwind bash python2 krb5`
 
-The build system expects all the clang/llvm tools to exist with version number. The default 3.8 should be sufficient but it was difficult to use with current build system. 
+The build system expects all the clang/llvm tools to exist with version number. The clang 3.8 should be sufficient but it was difficult to use with current build system. This instruction was built using clang 3.9.
 
-To build FreeBSD native parts of coreclr run:
+To build the FreeBSD native parts of coreclr run:
 
 `./build.sh -clang3.9 -release`
 
 
-### Building Corelib
-Second part of coreclr is corelib. That part is managed code and it expects functional SDK.
+### Building corelib
+
+The second part of coreclr is corelib. This component is the managed code and it expects a functional SDK.
 This is normally solved by using older version for build (does not exist yet for FreeBSD).
-Long run this can be done by mono or via some other means. For now, we will use Linux to do managed parts of the build. Original documentation for [1.x](https://github.com/dotnet/coreclr/blob/master/Documentation/building/freebsd-instructions.md) used Windows. 
-It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
-Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug.  
+
+* Note: It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
+Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug. *
+
+#### Building corelib on Windows 
+
+The entire coreclr can be built on Windows by following these instructions:
+
+https://github.com/dotnet/coreclr/blob/master/Documentation/building/windows-instructions.md
+
+Runtime allows to run C# assemblies on FreeBSD. SDK allows to develop and build assemblies on FreeBSD.
+End goal is to support both for right now the focus is on getting runtime working properly.
+
+#### Building corelib on Linux
 
 There are two caveats (aside from inconvenience) we need to overcome with Linux build. 
 
-#### Linux (and other platform) assemblies can be "crossgen"ed. That is optimization which would put in native code for given platform. 
+Linux (and other platform) assemblies can be "crossgen"ed. That is optimization which would put in native code for given platform. 
+
 ```
-Unhandled Exception: System.BadImageFormatException: Could not load file or assembly 'System.Runtime, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. An attempt was made to load a program with an incorrect format.
-```
+Unhandled Exception: System.BadImageFormatException: Could not load file or assembly 'System.Runtime, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. An attempt was made to load a program with an incorrect format.```
 
 You can use 'file' utility to get basic info about assembly:
 
 ```file foo.dll
+
 System.Private.CoreLib.dll: PE32+ executable (DLL) (console) x86-64 Mono/.Net assembly, for MS Windows
 vs
 file foo.dll: PE32 executable (DLL) (console) Intel 80386 Mono/.Net assembly, for MS Windows
@@ -89,7 +109,7 @@ Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Release` directory.
 To make debug easier copy also `bin/Product/Linux.x64.Release/PDB/System.Private.CoreLib.pdb` to same location.
 That will be handy for analyzing stack traces. 
 
-## Verification and testing
+## Verification and Testing
 If everything is OK, one should be able to run simple assembly on FreeSBD now.
 
 To run PAL tests do from coreclr root:
@@ -117,14 +137,30 @@ To run all tests use 'tests/runtests.sh' where:
     testNativeBinDir = /home/furt/git/wfurt-coreclr/bin/obj/Linux.x64.Release/tests
 ```
 
-
-
 ## Building CoreFX
+
 CoreFX provides set of libraries providing compliance with .net standard - 2.0 in current state. 
 That is essentially needed to run any decent application. The challenges here are similar to challenges to building coreCLR. However build of corefx has some preliminary support for cross-targeting platforms. 
 Some managed code in CoreFX has OS specific implementations and we need to pick proper one to run properly on FreeBSD. 
 
-To build managed parts on Linux: 
+### Building native components
+
+To Build native parts on FreeBSD
+
+```
+./src/Native/build-native.sh -clang3.9 -release
+```
+
+### Building managed components on Windows
+
+To build the manage components in Windows please follow the instructions here:
+Framework (corefx):
+https://github.com/dotnet/corefx/blob/master/Documentation/building/windows-instructions.md
+
+### Building managed components on GNU/Linux
+
+To build managed parts on GNU/Linux
+: 
 ```
 ./build.sh -OS=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild [-release]
 ```
@@ -136,12 +172,8 @@ rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
 ```
 Cmake may get confused is it sees old artifacts. 
 
-To Build native parts on FreeBSD
-```
-./src/Native/build-native.sh -clang3.9 -release
-```
+## Testing
 
-#### Testing
 Steps bellow need changes from wfurt/corefx. Pull from there or get patches. 
 For now, there are some unusual steps. The copy instructions assume core-setup, corefx and coreclr are in same diectory next to each other. 
 
@@ -189,3 +221,8 @@ export COREHOST_TRACE=1                       # traces loading of assemblies and
 export COMPlus_ZapDisable=1                   # ignores native code in assemblies 
 export BUILDTOOLS_SKIP_CROSSGEN=1             # attempt to NOT cross-gen - works only in some repos
 ```
+
+## Updates
+
+* 10/04/17: tw- merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
+* 11/08/17: rh - re-org. Added Windows build links
