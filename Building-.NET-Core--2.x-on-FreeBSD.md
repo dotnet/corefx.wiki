@@ -109,7 +109,7 @@ Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Release` directory.
 To make debug easier copy also `bin/Product/Linux.x64.Release/PDB/System.Private.CoreLib.pdb` to same location.
 That will be handy for analyzing stack traces. 
 
-## Verification and Testing
+### Verification and Testing
 If everything is OK, one should be able to run simple assembly on FreeSBD now.
 
 To run PAL tests do from coreclr root:
@@ -172,7 +172,7 @@ rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
 ```
 Cmake may get confused is it sees old artifacts. 
 
-## Testing
+### Testing the SDK
 
 Steps bellow need changes from wfurt/corefx. Pull from there or get patches. 
 For now, there are some unusual steps. The copy instructions assume core-setup, corefx and coreclr are in same diectory next to each other. 
