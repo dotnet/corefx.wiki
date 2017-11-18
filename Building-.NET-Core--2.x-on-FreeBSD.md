@@ -114,7 +114,7 @@ If everything is OK, one should be able to run simple assembly on FreeSBD now.
 
 To run PAL tests do from coreclr root:
 ```
-./src/pal/tests/palsuite/runpaltests.sh $PWD/bin/obj/FreeBSD.x64.Debug $PWD/bin/paltestout
+./src/pal/tests/palsuite/runpaltests.sh $PWD/bin/obj/FreeBSD.x64.Release $PWD/bin/paltestout
 ```
 It is important to use absolute path for the parameters e.g. ./bin/XX does not work
 
