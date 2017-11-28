@@ -95,6 +95,11 @@ public void MyTest()
 }
 ```
 
+## Outerloop
+When tests are unavoidably resource intensive (they take significant time to complete due to the nature of what is being tested) and are not expected to be broken easily, consider using the `[Outerloop]` attribute for the test. With this attribute, tests are executed in a dedicated CI loop that runs outside of the default CI loops which get created when you submit a PR.
+
+To run outerloop tests locally you need to use the `-OuterLoop` with build (if using msbuild directly: `/p:Outerloop=true`).
+To run outerloop tests in CI you need to mention dotnet-bot and tell him which tests you want to run. See `@dotnet-bot help` for the exact loop names.
 
 ## Advanced Build options
 
