@@ -30,7 +30,7 @@ Basics:
 * [Build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests)
 * [git commands and workflow](https://github.com/dotnet/corefx/wiki/git-reference) - for newbies
 * [Pick issue](https://github.com/dotnet/corefx/wiki/Pick-issue)
-* Coding guidelines - What to do and what not to do - TODO
+* [Coding guidelines](https://github.com/dotnet/corefx/tree/master/Documentation#coding-guidelines)
 * Testing change - TODO
 * [Creating a Pull Request](https://github.com/dotnet/corefx/wiki/Creating-a-Pull-Request)
 
