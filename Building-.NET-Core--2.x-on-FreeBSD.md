@@ -28,6 +28,21 @@ If you are looking for bleeding edge code, please use the freebsd branch from [w
 
 In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We will attempt to build all the repos in reverse order, starting with the coreclr and the corefx. Most repos build debug version by default. To change build configuration, append  -release or the release keyword to various build instructions.
 
+### Notes About Cross Platform Builds
+
+It is important to ensure that the repositories and build configurations are the same on FreeBSD and on the cross build platform (Windows or GNU/Linux) for the managed code. Put another way: 
+
+- Both outputs must be of debug or release. You cannot mix them
+- Both outputs must be from the same git commit (roughly?).
+
+If the platforms do not match, the coreclr tests will fail to run with an error of
+
+```
+coreclr_initialize failed - status: 0x80004005
+```
+
+See https://github.com/dotnet/coreclr/issues/1419 for more details
+
 ## Building coreclr
 
 First of all, one needs the usual build dependencies:
