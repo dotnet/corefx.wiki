@@ -43,6 +43,8 @@ coreclr_initialize failed - status: 0x80004005
 
 See https://github.com/dotnet/coreclr/issues/1419 for more details
 
+For Windows builds, note that the instructions use *debug*, and the instructions here use *release*.
+
 ## Building coreclr
 
 First of all, one needs the usual build dependencies:
