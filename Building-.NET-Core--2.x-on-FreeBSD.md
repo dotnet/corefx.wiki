@@ -136,7 +136,7 @@ It is important to use absolute path for the parameters e.g. ./bin/XX does not w
 To build managed tests we will again need OS capable of producing managed assemblies.
 On Linux one can run
 ```
-./build-test.sh debug
+./build-test.sh release
 ```
 and that will create test assemblies. This step will take LONG time and it will needed resources. 
 It was failing on 2 core systems with 2G of RAM. 4G seems ok. It should finish with something like:
@@ -183,7 +183,7 @@ This will produce assemblies under `bin/*`. `-buildtests` can be omitted if ther
 
 Just to be sure, remove any possible Linux binaries. 
 ```
-rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
+rm -rf bin/obj/FreeBSD.x64.Release bin/FreeBSD.x64.Release/native
 ```
 Cmake may get confused is it sees old artifacts. 
 
@@ -221,8 +221,8 @@ Correct TestPlatform
 find bin/ -name RunTests.sh | xargs -I@@ sed -I .old 's/nonlinuxtests/nonfreebsdtests/' @@
 ```
 
-Now, you should be able to run `run-test.sh` or 'RunTests.sh' under `bin/AnyOS.AnyCPU.Debug` directory.
-Second needs argument pointing at `bin/testhost/netcoreapp-FreeBSD-Debug-x64`.
+Now, you should be able to run `run-test.sh` or 'RunTests.sh' under `bin/AnyOS.AnyCPU.Release` directory.
+Second needs argument pointing at `bin/testhost/netcoreapp-FreeBSD-Release-x64`.
 
 
 
