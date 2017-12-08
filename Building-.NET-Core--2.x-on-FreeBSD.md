@@ -1,5 +1,3 @@
-##### Table of Contents
-[RT vs.](#runtime-vs-software-development-kit-sdk)
 
 ## Disclaimer
 
