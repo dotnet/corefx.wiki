@@ -1,4 +1,4 @@
-[Disclaimer](#disclaimer) | [Overview](#overview) | [Building CoreCLR](#building-coreclr) | [Building CoreFX](#building-corefx) | [Troubleshooting](#troubleshooting-and-diag) | [Updates](#updates)
+[Disclaimer](#disclaimer) | [Overview](#overview) | [Building CoreCLR](#building-coreclr) | [Building CoreFX](#building-corefx) | [Troubleshooting](#troubleshooting-and-diag) |[Tips and Tricks](#tips-and-tricks) | [Updates](#updates)
 
 ## Disclaimer
 
