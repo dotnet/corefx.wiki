@@ -245,7 +245,12 @@ export BUILDTOOLS_SKIP_CROSSGEN=1             # attempt to NOT cross-gen - works
 
 ### Running FreeBSD on Windows 10
 
-A minimal FreeBSD image can be downloaded and installed and runs well under virtual box, but does not provide support for shared folders. However, from within FreeBSD, one can mount the Windows users' home directory via [mount_smbfs(8)](https://www.freebsd.org/cgi/man.cgi?mount_smbfs). 
+A minimal FreeBSD image can be downloaded and installed and runs well under virtual box, but does not provide support for shared folders. To share data between the Windows 10 host and FreeBSD VM, mount any shared folder (or the Windows users' home directory) via [mount_smbfs(8)](https://www.freebsd.org/cgi/man.cgi?mount_smbfs). This requires setting up a [host only adapter](https://www.virtualbox.org/manual/ch06.html#network_hostonly) for the FreeBSD VM, but no other configuration is required. An example mount command to a users home directory:
+
+```
+sudo mount_smbfs -I 192.168.56.1 //russh@layne/Users/russh/ mnt/
+```
+
 
 ## Updates
 
