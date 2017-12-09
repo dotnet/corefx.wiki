@@ -1,3 +1,4 @@
+[Disclaimer](#disclaimer) | [Overview](#overview) | [Building CoreCLR](#building-coreclr) | [Building CoreFX](#building-corefx) | [Troubleshooting](#troubleshooting-and-diag) | [Updates](#updates)
 
 ## Disclaimer
 
@@ -239,6 +240,12 @@ export COREHOST_TRACE=1                       # traces loading of assemblies and
 export COMPlus_ZapDisable=1                   # ignores native code in assemblies 
 export BUILDTOOLS_SKIP_CROSSGEN=1             # attempt to NOT cross-gen - works only in some repos
 ```
+
+## Tips and Tricks
+
+### Running FreeBSD on Windows 10
+
+A minimal FreeBSD image can be downloaded and installed and runs well under virtual box, but does not provide support for shared folders. However, from within FreeBSD, one can mount the Windows users' home directory via [mount_smbfs(8)](https://www.freebsd.org/cgi/man.cgi?mount_smbfs). 
 
 ## Updates
 
