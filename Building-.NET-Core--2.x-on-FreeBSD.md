@@ -1,4 +1,5 @@
 <a name="home"/>
+
 [Disclaimer](#disclaimer) | [Overview](#overview) | [Building CoreCLR](#building-coreclr) | [Building CoreFX](#building-corefx) | [Troubleshooting](#troubleshooting-and-diag) | [Tips and Tricks](#tips-and-tricks) | [Updates](#updates)
 
 ## Disclaimer
@@ -48,7 +49,7 @@ See https://github.com/dotnet/coreclr/issues/1419 for more details
 
 For Windows builds, note that the instructions use *debug*, and the instructions here use *release*.
 
-(Top)[#home}
+[Top](#home)
 
 ## Building coreclr
 
@@ -159,6 +160,8 @@ To run all tests use 'tests/runtests.sh' where:
     testNativeBinDir = /home/furt/git/wfurt-coreclr/bin/obj/Linux.x64.Release/tests
 ```
 
+[Top](#home)
+
 ## Building CoreFX
 
 CoreFX provides set of libraries providing compliance with .net standard - 2.0 in current state. 
@@ -199,6 +202,8 @@ Cmake may get confused is it sees old artifacts.
 Steps bellow need changes from wfurt/corefx. Pull from there or get patches. 
 For now, there are some unusual steps. The copy instructions assume core-setup, corefx and coreclr are in same diectory next to each other. 
 
+[Top](#home)
+
 ##### core-setup
 
 ```
@@ -231,7 +236,7 @@ find bin/ -name RunTests.sh | xargs -I@@ sed -I .old 's/nonlinuxtests/nonfreebsd
 Now, you should be able to run `run-test.sh` or 'RunTests.sh' under `bin/AnyOS.AnyCPU.Release` directory.
 Second needs argument pointing at `bin/testhost/netcoreapp-FreeBSD-Release-x64`.
 
-
+[Top](#home)
 
 ## Troubleshooting and diag
 
@@ -243,6 +248,8 @@ export COREHOST_TRACE=1                       # traces loading of assemblies and
 export COMPlus_ZapDisable=1                   # ignores native code in assemblies 
 export BUILDTOOLS_SKIP_CROSSGEN=1             # attempt to NOT cross-gen - works only in some repos
 ```
+
+[Top](#home)
 
 ## Tips and Tricks
 
@@ -257,7 +264,11 @@ sudo mount_smbfs -I 192.168.56.1 //russh@layne/Users/russh/ mnt/
 ```
 This example will prompt for the *Windows users'* password. mount_smbfs(8) indicates that an RC file can be added to the FreeBSD users home directory for use with fstab, but has not yet been tested. 
 
+[Top](#home)
+
 ## Updates
 
 * 10/04/17: tw- merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
 * 11/08/17: rh - re-org. Added Windows build links
+
+[Top](#home)
