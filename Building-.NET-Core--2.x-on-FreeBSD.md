@@ -1,4 +1,5 @@
-[Disclaimer](#disclaimer) | [Overview](#overview) | [Building CoreCLR](#building-coreclr) | [Building CoreFX](#building-corefx) | [Troubleshooting](#troubleshooting-and-diag) |[Tips and Tricks](#tips-and-tricks) | [Updates](#updates)
+<a name="home"/>
+[Disclaimer](#disclaimer) | [Overview](#overview) | [Building CoreCLR](#building-coreclr) | [Building CoreFX](#building-corefx) | [Troubleshooting](#troubleshooting-and-diag) | [Tips and Tricks](#tips-and-tricks) | [Updates](#updates)
 
 ## Disclaimer
 
@@ -46,6 +47,8 @@ coreclr_initialize failed - status: 0x80004005
 See https://github.com/dotnet/coreclr/issues/1419 for more details
 
 For Windows builds, note that the instructions use *debug*, and the instructions here use *release*.
+
+(Top)[#home}
 
 ## Building coreclr
 
