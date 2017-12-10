@@ -47,8 +47,6 @@ coreclr_initialize failed - status: 0x80004005
 
 See https://github.com/dotnet/coreclr/issues/1419 for more details
 
-For Windows builds, note that the instructions use *debug*, and the instructions here use *release*.
-
 [Top](#home)
 
 ## Building coreclr
@@ -61,7 +59,7 @@ The build system expects all the clang/llvm tools to exist with version number. 
 
 To build the FreeBSD native parts of coreclr run:
 
-`./build.sh -clang3.9 -release`
+`./build.sh -clang3.9`
 
 
 ### Building corelib
@@ -124,12 +122,11 @@ Long term goal would be to allow cross-platform build. There may be fragments in
 
 With that we can run Linux build:
 ```
-./build.sh -clang3.9 -skipcrossgen -release
-```
-That will produce `bin/Product/Linux.x64.Release/System.Private.CoreLib.dll`
+./build.sh -clang3.9 -skipcrossgen```
+That will produce `bin/Product/Linux.x64.Debug/System.Private.CoreLib.dll`
 
-Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Release` directory.
-To make debug easier copy also `bin/Product/Linux.x64.Release/PDB/System.Private.CoreLib.pdb` to same location.
+Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Debug` directory.
+To make debug easier copy also `bin/Product/Linux.x64.Debug/PDB/System.Private.CoreLib.pdb` to same location.
 That will be handy for analyzing stack traces. 
 
 ### Verification and Testing
@@ -137,14 +134,14 @@ If everything is OK, one should be able to run simple assembly on FreeSBD now.
 
 To run PAL tests do from coreclr root:
 ```
-./src/pal/tests/palsuite/runpaltests.sh $PWD/bin/obj/FreeBSD.x64.Release $PWD/bin/paltestout
+./src/pal/tests/palsuite/runpaltests.sh $PWD/bin/obj/FreeBSD.x64.Debug $PWD/bin/paltestout
 ```
 It is important to use absolute path for the parameters e.g. ./bin/XX does not work
 
 To build managed tests we will again need OS capable of producing managed assemblies.
 On Linux one can run
 ```
-./build-test.sh release
+./build-test.sh
 ```
 and that will create test assemblies. This step will take LONG time and it will needed resources. 
 It was failing on 2 core systems with 2G of RAM. 4G seems ok. It should finish with something like:
@@ -152,12 +149,13 @@ It was failing on 2 core systems with 2G of RAM. 4G seems ok. It should finish w
 Command execution succeeded.
 Command successfully completed.
 Test build successful.
-Test binaries are available at /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Release
+Test binaries are available at /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Debug
+
 To run all tests use 'tests/runtests.sh' where:
-    testRootDir      = /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Release
-    coreClrBinDir    = /home/furt/git/wfurt-coreclr/bin/Product/Linux.x64.Release
-    coreFxBinDir     = /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Release/Tests/Core_Root
-    testNativeBinDir = /home/furt/git/wfurt-coreclr/bin/obj/Linux.x64.Release/tests
+    testRootDir      = /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Debug
+    coreClrBinDir    = /home/furt/git/wfurt-coreclr/bin/Product/Linux.x64.Debug
+    coreFxBinDir     = /home/furt/git/wfurt-coreclr/bin/tests/Linux.x64.Debug/Tests/Core_Root
+    testNativeBinDir = /home/furt/git/wfurt-coreclr/bin/obj/Linux.x64.Debug/tests
 ```
 
 [Top](#home)
@@ -173,7 +171,7 @@ Some managed code in CoreFX has OS specific implementations and we need to pick 
 To Build native parts on FreeBSD
 
 ```
-./src/Native/build-native.sh -clang3.9 -release
+./src/Native/build-native.sh -clang3.9
 ```
 
 ### Building managed components on Windows
@@ -193,7 +191,7 @@ This will produce assemblies under `bin/*`. `-buildtests` can be omitted if ther
 
 Just to be sure, remove any possible Linux binaries. 
 ```
-rm -rf bin/obj/FreeBSD.x64.Release bin/FreeBSD.x64.Release/native
+rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
 ```
 Cmake may get confused is it sees old artifacts. 
 
@@ -222,8 +220,8 @@ cp ../core-setup/cli/fxr/libhostfxr.so bin/testhost/netcoreapp-FreeBSD-Debug-x64
 cp ../core-setup/cli/dll/libhostpolicy.so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9/libhostpolicy.so
 
 cp bin/FreeBSD.x64.Debug/native/*so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9/
-cp ../coreclr/bin/Product/FreeBSD.x64.Release/*so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
-cp ../coreclr/bin/Product/FreeBSD.x64.Release/System.Private.CoreLib.dll  bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
+cp ../coreclr/bin/Product/FreeBSD.x64.Debug/*so bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
+cp ../coreclr/bin/Product/FreeBSD.x64.Debug/System.Private.CoreLib.dll  bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9
 ```
 
 Get `https://github.com/wfurt/blob/blob/master/Microsoft.NETCore.App.deps.json` and replace original version in `bin/testhost/netcoreapp-FreeBSD-Debug-x64/shared/Microsoft.NETCore.App/9.9.9`
@@ -233,8 +231,8 @@ Correct TestPlatform
 find bin/ -name RunTests.sh | xargs -I@@ sed -I .old 's/nonlinuxtests/nonfreebsdtests/' @@
 ```
 
-Now, you should be able to run `run-test.sh` or 'RunTests.sh' under `bin/AnyOS.AnyCPU.Release` directory.
-Second needs argument pointing at `bin/testhost/netcoreapp-FreeBSD-Release-x64`.
+Now, you should be able to run `run-test.sh` or 'RunTests.sh' under `bin/AnyOS.AnyCPU.Debug` directory.
+Second needs argument pointing at `bin/testhost/netcoreapp-FreeBSD-Debug-x64`.
 
 [Top](#home)
 
