@@ -121,8 +121,11 @@ Long term goal would be to allow cross-platform build. There may be fragments in
 
 
 With that we can run Linux build:
+
 ```
-./build.sh -clang3.9 -skipcrossgen```
+./build.sh -clang3.9 -skipcrossgen
+```
+
 That will produce `bin/Product/Linux.x64.Debug/System.Private.CoreLib.dll`
 
 Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Debug` directory.
@@ -133,18 +136,23 @@ That will be handy for analyzing stack traces.
 If everything is OK, one should be able to run simple assembly on FreeSBD now.
 
 To run PAL tests do from coreclr root:
+
 ```
 ./src/pal/tests/palsuite/runpaltests.sh $PWD/bin/obj/FreeBSD.x64.Debug $PWD/bin/paltestout
 ```
+
 It is important to use absolute path for the parameters e.g. ./bin/XX does not work
 
 To build managed tests we will again need OS capable of producing managed assemblies.
 On Linux one can run
+
 ```
 ./build-test.sh
 ```
+
 and that will create test assemblies. This step will take LONG time and it will needed resources. 
 It was failing on 2 core systems with 2G of RAM. 4G seems ok. It should finish with something like:
+
 ```
 Command execution succeeded.
 Command successfully completed.
