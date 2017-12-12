@@ -26,8 +26,6 @@ This instruction set focuses on the former.
 
 There is no single git Repository that represents the entire dotnet core build. It is very difficult at this point to get all the parts glued together. This cohesion will be needed at some point for adding package to ports collection, but is not currently in scope for these instructions. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier and support OS vendors. 
 
-If you are looking for bleeding edge code, please use the freebsd branch from [wfurt/coreclr](https://github.com/wfurt/coreclr), [wfurt/corefx](https://github.com/wfurt/corefx) and [wfurt/core-setup](https://github.com/wfurt/core-setup).
-
 ### Building the .NET Repositories
 
 In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We will attempt to build all the repos in reverse order, starting with the coreclr and the corefx. Most repos build debug version by default. To change build configuration, append  -release or the release keyword to various build instructions.
@@ -83,7 +81,7 @@ End goal is to support both for right now the focus is on getting runtime workin
 
 There are two caveats (aside from inconvenience) we need to overcome with Linux build. 
 
-Linux (and other platform) assemblies can be "crossgen"ed. That is optimization which would put in native code for given platform. 
+Linux (and other platform) assemblies are "crossgen"ed by default . That is optimization which would put in native code for given platform. 
 
 ```
 Unhandled Exception: System.BadImageFormatException: Could not load file or assembly 'System.Runtime, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. An attempt was made to load a program with an incorrect format.```
@@ -96,34 +94,21 @@ System.Private.CoreLib.dll: PE32+ executable (DLL) (console) x86-64 Mono/.Net as
 vs
 file foo.dll: PE32 executable (DLL) (console) Intel 80386 Mono/.Net assembly, for MS Windows
 ```
-Current branches has `-skipcrossgen` option.
+Current branches (2.1) has `-skipcrossgen` option.
 
-Alternativaly one can use `export COMPlus_ZapDisable=1` environmental variable to tell runtime to ignore native code in assemblies. 
+Alternativaly one can use `export COMPlus_ZapDisable=1` and COMPlus_ReadyToRun=0 environmental variables to tell runtime to ignore native code in assemblies. (currently does not work for corelib)
 
 
 #### When doing "normal" build on Linux, corelib would get some features available only on Linux.
-That may not matter for simple "Hello World" but it will cause troubles.
-Easiest way is to edit `clr.coreclr.props`
-
-```
-@@ -34,7 +34,7 @@
-   </PropertyGroup>
-
-   <PropertyGroup Condition="'$(TargetsLinux)' == 'true'">
--    <FeatureManagedEtw>true</FeatureManagedEtw>
--    <FeaturePerfTracing>true</FeaturePerfTracing>
-+    <FeatureManagedEtw>false</FeatureManagedEtw>
-+    <FeaturePerfTracing>false</FeaturePerfTracing>
-   </PropertyGroup>
- </Project>
-```
+That may not matter for simple "Hello World" but it will cause troubles. You can see various options in `clr.coreclr.props`.
+We need 
 Long term goal would be to allow cross-platform build. There may be fragments in place but it will need more exploration and testing. Windows build.cmd has 'freebsdmscorlib' option and that can be ported to NIX branches. 
 
 
 With that we can run Linux build:
 
 ```
-./build.sh -clang3.9 -skipcrossgen
+./build.sh -clang3.9 -skipcrossgen -osgroup FreeBSD 
 ```
 
 That will produce `bin/Product/Linux.x64.Debug/System.Private.CoreLib.dll`
