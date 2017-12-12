@@ -85,4 +85,11 @@ You should now see your personal repository and the remote repository configured
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/9-RemoteList2.png)
 
+#### Syncing with the remote repository
+To sync with the remote repository simply run:
+```
+get checkout master #we will be syncing the master branch
+git pull upstream master #pull any changes from the master branch from the corefx repo
+```
+
 Once you have successfully cloned the repository, verify that you can [build and run tests](https://github.com/dotnet/corefx/wiki/Build-and-run-tests).
