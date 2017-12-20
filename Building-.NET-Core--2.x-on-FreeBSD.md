@@ -255,6 +255,16 @@ sudo mount_smbfs -I 192.168.56.1 //russh@layne/Users/russh/ mnt/
 ```
 This example will prompt for the *Windows users'* password. mount_smbfs(8) indicates that an RC file can be added to the FreeBSD users home directory for use with fstab, but has not yet been tested. 
 
+### Building FreeBSD SDK
+This is highly experimental set of hacks and it may or may not work at any given time. It assumes recent versions versions of the SDK as old code base does not have all the fixes to build and run the SDK.
+It is based on boot-strap tool described here https://github.com/dotnet/source-build/blob/dev/release/2.0/Documentation/boostrap-new-os.md (https://github.com/dotnet/source-build/blob/dev/release/2.0/scripts/bootstrap/buildbootstrapcli.sh) 
+
+This script allows to to take published .NET SDK and replace native parts of it so it can possibly run on other OS. This was primarily used to get .NET on new Linux distributions without compatible environment. It does not produce functional SDK but it creates very good start. This is transient and it will eventually be replaced by build-from-source project. 
+
+The example bllow used FreeBSD 11 system, Ubuntu server 16.04 and 2.2.0-preview1-007816 cli as base line.  
+(not that 16.10 Ubuntu must not be used because it will fail) 
+1. get baseline Linux SDK - daily builds are published here: https://github.com/dotnet/cli
+
 [Top](#home)
 
 ## Updates
