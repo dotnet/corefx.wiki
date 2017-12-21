@@ -268,6 +268,15 @@ The example bllow used FreeBSD 11 system, Ubuntu server 16.04 and 2.2.0-preview1
 `./buildbootstrapcli.sh -release -os FreeBSD -rid freebsd.11-x64 -seedcli ~/dotnet-2.2.0-preview1-007816`
 That should checkout code and rebuild native FreeBSD parts
 
+now sdk should run (needs COMPlus_ZapDisable=1 COMPlus_ReadyToRun=0) and but it will not function correctly.
+This is because managed parts assume Linux 
+```
+dotnet --info
+```
+should show information about runtime and sdk 
+If you get arror about parsing JSON file, remove extra 'n' characters. 
+The sed from script does not correctly  process '\n'
+
 3. rebuild mscorelib
 * checkout coreclt to same submit hash
 * ./build.sh -clang3.9 -skipcrossgen -osgroup FreeBSD -release
@@ -299,7 +308,7 @@ scp bin/testhost/netcoreapp-FreeBSD-Release-x64/shared/Microsoft.NETCore.App/9.9
 mkdir foo
 cd foo
 export COMPlus_ZapDisable=1
-export  COMPlus_ReadyToRun=0
+export COMPlus_ReadyToRun=0
 export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 dotnet new console 
@@ -318,7 +327,8 @@ Note that first two environmental variables are currently mandatory (see cross-g
 
 ## Updates
 
-* 10/04/17: tw- merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
+* 10/04/17: tw - merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
 * 11/08/17: rh - re-org. Added Windows build links
+* 12/21/17: tw - add notes how to create Frankenstein SDK
 
 [Top](#home)
