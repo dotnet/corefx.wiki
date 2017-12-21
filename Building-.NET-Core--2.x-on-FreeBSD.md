@@ -264,6 +264,55 @@ This script allows to to take published .NET SDK and replace native parts of it 
 The example bllow used FreeBSD 11 system, Ubuntu server 16.04 and 2.2.0-preview1-007816 cli as base line.  
 (not that 16.10 Ubuntu must not be used because it will fail) 
 1. get baseline Linux SDK - daily builds are published here: https://github.com/dotnet/cli
+2. rebuild native FreeBSD parts (run command bellow on FreeBSD)
+`./buildbootstrapcli.sh -release -os FreeBSD -rid freebsd.11-x64 -seedcli ~/dotnet-2.2.0-preview1-007816`
+That should checkout code and rebuild native FreeBSD parts
+
+3. rebuild mscorelib
+* checkout coreclt to same submit hash
+* ./build.sh -clang3.9 -skipcrossgen -osgroup FreeBSD -release
+* copy corelib to FreeBSD:
+
+`scp linux:coreclr/bin/obj/FreeBSD.x64.Debug/System.Private.CoreLib/System.Private.CoreLib.dll freebsd.11-x64/dotnetcli/shared/Microsoft.NETCore.App/2.1.0-preview1-26013-05/System.Private.CoreLib.dll `
+
+4. checkout dotnet/cli on Linux
+* sync to same hash as cli cli
+* pull changes form wfurt/cli/freebsd
+* copy Microsoft.DotNet.Cli.Utils.dll assembly to FreeBSD
+
+```
+cp cli/bin/2/linux-x64/dotnet/sdk/2.2.0-preview1-007816/Microsoft.DotNet.Cli.Utils.dll dotnetcli/sdk/2.2.0-preview1-007816
+```
+
+5. rebuild corefx managed parts on Linux (same instructions as above) 
+
+```
+./build.sh -OS=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild -release
+rm -f bin/testhost/netcoreapp-FreeBSD-Release-x64/shared/Microsoft.NETCore.App/9.9.9/System.Private.CoreLib.*
+scp bin/testhost/netcoreapp-FreeBSD-Release-x64/shared/Microsoft.NETCore.App/9.9.9/*.dll dll dotnetcli/shared/Microsoft.NETCore.App/2.1.0-preview1-26013-05
+```
+
+
+
+6. set directory on path
+```
+mkdir foo
+cd foo
+export COMPlus_ZapDisable=1
+export  COMPlus_ReadyToRun=0
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+dotnet new console 
+dotnet restore
+dotnet build
+dotnet publish
+dotnet --fx-version 2.1.0-preview1-26013-05  bin/Debug/netcoreapp2.0/foo.dll
+Hello World!
+```
+
+Note that first two environmental variables are currently mandatory (see cross-gen notes above) 
+
+
 
 [Top](#home)
 
