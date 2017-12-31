@@ -60,22 +60,24 @@ To build the FreeBSD native parts of coreclr run:
 `./build.sh -clang3.9`
 
 
-### Building corelib
+### Building CoreLib
 
-The second part of coreclr is corelib. This component is the managed code and it expects a functional SDK.
-This is normally solved by using older version for build (does not exist yet for FreeBSD).
+The second part of coreclr is corelib. The System.Private.CoreLib.dll executable is managed code and expects a functional SDK. This is normally solved by using older version for build, which does not expressly exist yet for FreeBSD.
 
 * Note: It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
 Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug. *
 
-#### Building corelib on Windows 
+#### Building CoreLib on Windows 
 
-The entire coreclr can be built on Windows by following these instructions:
+System.Private.CoreLib.dll be built for FreeBSD on Windows 10 if the development environment is correctly configured for build dotnet. The set is outlined in the windows build instructions here:
 
 https://github.com/dotnet/coreclr/blob/master/Documentation/building/windows-instructions.md
 
-Runtime allows to run C# assemblies on FreeBSD. SDK allows to develop and build assemblies on FreeBSD.
-End goal is to support both for right now the focus is on getting runtime working properly.
+To build mscorlib run:
+
+``` build.cmd -freebsdmscorlib```
+
+Building the CLR managed tests on Windows is still a work in progress.
 
 #### Building corelib on Linux
 
