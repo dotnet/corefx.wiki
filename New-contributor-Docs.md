@@ -5,7 +5,7 @@ To iterate really fast, CoreFX Wiki is now **writable for everyone**. It allows 
 
 When the docs are finalized, we will move them back to CoreFX repo under PR model.
 
-Feel free to create sub-pages as necessary, please try to link them/make them reachable from this 'main' page, so that we can eventually just "copy-paste" the content into CoreFX [README.md](https://github.com/dotnet/corefx/blob/master/README.md), without larger restructuring/redesign of the navigation layout. It is fine to leave TODOs and intermittent notes/ideas in all pages for now - just follow the structure you see.
+Feel free to create sub-pages as necessary, please try to link/make them reachable from this 'main' page, so that we can eventually just "copy-paste" the content into CoreFX [README.md](https://github.com/dotnet/corefx/blob/master/README.md), without larger restructuring/redesign of the navigation layout. It is fine to leave TODOs and intermittent notes/ideas in all pages for now - just follow the structure you see.
 
 Below is a skeleton to start filling out content.
 
