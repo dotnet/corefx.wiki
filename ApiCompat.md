@@ -325,7 +325,7 @@ Details: [PR #21672](https://github.com/dotnet/corefx/pull/21672)
 
 ### System.Net.HttpListener
 
-#### HttpListner
+#### HttpListener
 
 * Affected platforms: UWP, Linux
 * Description: HTTPS connection support for HttpListener on the UWP or Linux platforms is not currently supported. Implementing this will require new APIs/behavior to configure TLS/SSL certificates in a cross-platform manner. This
@@ -344,6 +344,18 @@ Details: [issue #14691](https://github.com/dotnet/corefx/issues/14691)
 * Description: The UWP implementation of Ping.Send* APIs throws `PlatformNotSupportedException` due to missing Windows OS support for ICMP from AppContainer processes.
 
 Details: [issue #19583](https://github.com/dotnet/corefx/issues/19583)
+
+---
+
+### System.Net.Sockets
+
+#### Socket
+
+##### IOControlCode.OobDataRead
+* Affected platforms: All
+* OobDataRead wraps the operating system implementation of the IO control code SIOCATMARK, which varies significantly between Windows, Linux, and OSX. The specifics of each system are beyond the scope of this document, but are investigated in the issue linked below.
+
+Details: [issue #25639](https://github.com/dotnet/corefx/issues/25639)
 
 ---
 
