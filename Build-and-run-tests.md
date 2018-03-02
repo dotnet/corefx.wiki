@@ -82,7 +82,7 @@ Alternatively you can build from root directory as: `build src\System.Console\sr
 To quickly run or debug a single test from within Visual Studio, you can use *trait filtering*:
 
 1. Add a `TraitAttribute` on your test, e.g. `[Trait("MyTrait", "MyTraitValue")]`.
-2. Go to test project `Properties` | `Debug` tab | `Command line arguments` - append `-trait "MyTrait=MyTraitValue"`.
+2. Go to test project `Properties` | `Debug` tab | `Command line arguments` - append `-trait MyTrait=MyTraitValue`.
 3. Don't forget to remove the trait from the test and from the command line once you're done.
 
 Example:
