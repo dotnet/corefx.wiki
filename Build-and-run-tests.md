@@ -98,7 +98,9 @@ public void MyTest()
 ### Run and Debug single test in Command Line
 To quickly run or debug a single test from the command line, pass the XunitMethodName option to msbuild, specifying the full method name (including namespace).
 For example:
-`msbuild /t:rebuildandtest /p:XunitMethodName=System.MemoryTests.ReadOnlyMemoryTests.ToStringChar_Empty`
+```text
+msbuild /t:rebuildandtest /p:XunitMethodName=System.MemoryTests.ReadOnlyMemoryTests.ToStringChar_Empty
+```
 
 ## Outerloop
 When tests are unavoidably resource intensive (they take significant time to complete due to the nature of what is being tested) and are not expected to be broken easily, consider using the `[Outerloop]` attribute for the test. With this attribute, tests are executed in a dedicated CI loop that runs outside of the default CI loops which get created when you submit a PR.
