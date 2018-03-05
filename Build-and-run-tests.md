@@ -101,6 +101,16 @@ For example:
 ```text
 msbuild /t:rebuildandtest /p:XunitMethodName=System.MemoryTests.ReadOnlyMemoryTests.ToStringChar_Empty
 ```
+It is not necessary to use `/t:rebuildandtest` to force tests to re-run. If you want to skip the build and simply run tests again, use `/t:test /p:ForceRunTests=true`.
+
+Or, you can eliminate the MSBuild wrapper and run the XUnit command directly. The console output shows you how, for example,
+```
+---- start 21:30:12.43 ===============  To repro directly: =====================================================
+pushd C:\git\corefx\bin\tests\System.Text.RegularExpressions.Tests\netcoreapp-Windows_NT-Debug-x64\
+call C:\git\corefx\bin\testhost\netcoreapp-Windows_NT-Debug-x64\\dotnet.exe xunit.console.netcore.exe System.Text.RegularExpressions.Tests.dll  -xml testResults.xml -notrait Benchmark=true -notrait category=nonnetcoreapptests -notrait category=nonwindowstests  -notrait category=OuterLoop -notrait category=failing
+popd
+===========================================================================================================
+```
 
 ## Outerloop
 When tests are unavoidably resource intensive (they take significant time to complete due to the nature of what is being tested) and are not expected to be broken easily, consider using the `[Outerloop]` attribute for the test. With this attribute, tests are executed in a dedicated CI loop that runs outside of the default CI loops which get created when you submit a PR.
