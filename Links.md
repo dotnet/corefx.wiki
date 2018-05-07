@@ -1,4 +1,4 @@
-## Build 2017 conference links
+## Build 2018 conference links
 
 ### .NET
 
@@ -7,6 +7,10 @@
 * [Search: .NET Core](https://www.bing.com/search?q=.NET+Core) - 1st link
 * [Value of .NET Core](https://www.microsoft.com/net/core/platform)
     * [TechEmpower benchmark](https://www.techempower.com/benchmarks/#section=data-r15&hw=ph&test=plaintext) (.NET Core 2.0)
+
+### .NET plans
+
+TODO
 
 ### .NET Core 2.1
 
