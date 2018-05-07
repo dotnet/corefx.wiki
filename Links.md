@@ -2,11 +2,12 @@
 
 ### .NET plans
 
-TODO
+* [.NET Core 3 and Support for Windows Desktop Apps](https://blogs.msdn.microsoft.com/dotnet/2018/05/07/net-core-3-and-support-for-windows-desktop-applications/) - WPF, WinForms, etc.
 
 ### .NET Core 2.1
 
-* 2.1 Ship Dates: TODO
+* 2.1 Ship Dates:
+    * [.NET Core 2.1 RC](https://blogs.msdn.microsoft.com/dotnet/2018/05/07/announcing-net-core-2-1-rc-1/) - "Go Live" support
 * APIs:
     * [2.1 Windows Compatibility Pack](https://blogs.msdn.microsoft.com/dotnet/2017/11/16/announcing-the-windows-compatibility-pack-for-net-core/)
     * [2.0 APIs](https://github.com/dotnet/standard/blob/master/docs/faq.md#if-there-is-no-breaking-change-why-call-it-net-standard-20)
