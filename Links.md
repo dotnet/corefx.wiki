@@ -11,7 +11,7 @@ TODO
     * [2.1 Windows Compatibility Pack](https://blogs.msdn.microsoft.com/dotnet/2017/11/16/announcing-the-windows-compatibility-pack-for-net-core/)
     * [2.0 APIs](https://github.com/dotnet/standard/blob/master/docs/faq.md#if-there-is-no-breaking-change-why-call-it-net-standard-20)
     * [API portability](https://github.com/Microsoft/dotnet-apiport/blob/master/README.md) and [API lookup](https://apisof.net)
-    * [API compat](https://github.com/dotnet/corefx/wiki/ApiCompat)
+    * [Platform compat](https://github.com/dotnet/platform-compat)
 * [.NET Standard versions](https://github.com/dotnet/standard/blob/master/docs/versions.md) (no .NET Standard 2.1 yet)
 * [CoreFX contributors](https://github.com/dotnet/corefx/graphs/contributors)
     * [Pending PRs from community](https://github.com/dotnet/corefx/pulls) - see those with multiple assignees
