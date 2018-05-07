@@ -12,6 +12,9 @@ TODO
     * [2.0 APIs](https://github.com/dotnet/standard/blob/master/docs/faq.md#if-there-is-no-breaking-change-why-call-it-net-standard-20)
     * [API portability](https://github.com/Microsoft/dotnet-apiport/blob/master/README.md) and [API lookup](https://apisof.net)
     * [Platform compat](https://github.com/dotnet/platform-compat)
+* Value:
+    * [.NET Core 2.1 perf improvements](https://blogs.msdn.microsoft.com/dotnet/2018/04/18/performance-improvements-in-net-core-2-1/)
+    * [.NET Core 2.0 perf improvements](https://blogs.msdn.microsoft.com/dotnet/2017/06/07/performance-improvements-in-net-core/)
 * [.NET Standard versions](https://github.com/dotnet/standard/blob/master/docs/versions.md) (no .NET Standard 2.1 yet)
 * [CoreFX contributors](https://github.com/dotnet/corefx/graphs/contributors)
     * [Pending PRs from community](https://github.com/dotnet/corefx/pulls) - see those with multiple assignees
