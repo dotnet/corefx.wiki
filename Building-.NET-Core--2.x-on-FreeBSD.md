@@ -10,6 +10,8 @@ Get ready for bumpy road.
 You have been warned!
 Tested only on basic FreeBSD 11.0 image.
 
+Current master branches are **broken** by 2.1 development. Neither coreclr nor corefx builds any more. 
+
 ## Overview
 
 ### Runtime vs. Software Development Kit (SDK)
