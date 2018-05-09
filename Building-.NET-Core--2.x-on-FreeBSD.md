@@ -334,5 +334,6 @@ Note that first two environmental variables are currently mandatory (see cross-g
 * 10/04/17: tw - merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
 * 11/08/17: rh - re-org. Added Windows build links
 * 12/21/17: tw - add notes how to create Frankenstein SDK
+* 05/09/18: tw - FreeBSD build broken note.
 
 [Top](#home)
