@@ -86,7 +86,7 @@ You should now see your personal repository and the remote repository configured
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/9-RemoteList2.png)
 
 #### Syncing with the remote repository
-To sync with the your master branch with the remote repository simply run:
+To sync your local master branch with the remote upstream repository simply run:
 ```
 get checkout master
 git pull upstream master
