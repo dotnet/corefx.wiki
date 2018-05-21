@@ -53,7 +53,7 @@ See https://github.com/dotnet/coreclr/issues/1419 for more details
 
 First of all, one needs the usual build dependencies:
 
-`pkg install cmake git llvm39 icu libunwind bash python2 krb5`
+`pkg install cmake git llvm39 icu libunwind bash python2 krb5 lttng-ust`
 
 The build system expects all the clang/llvm tools to exist with version number. The clang 3.8 should be sufficient but it was difficult to use with current build system. This instruction was built using clang 3.9.
 
