@@ -88,7 +88,7 @@ You should now see your personal repository and the remote repository configured
 #### Syncing with the remote repository
 To sync your local master branch with the remote upstream repository simply run:
 ```
-get checkout master
+git checkout master
 git pull upstream master
 ```
 
