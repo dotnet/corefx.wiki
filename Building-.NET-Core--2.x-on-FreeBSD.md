@@ -121,6 +121,72 @@ Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Debug` directory.
 To make debug easier copy also `bin/Product/Linux.x64.Debug/PDB/System.Private.CoreLib.pdb` to same location.
 That will be handy for analyzing stack traces. 
 
+#### Building CoreLib on FreeBSD (experimental)
+As of 2.1 it is possible to run Linux SDK under Linux emulation. 
+
+Getting ready:
+
+```
+$ sudo kldload linux64
+$ sudo pkg install linux_base-c7 linux-c7-curl linux-c7-icu linux-c7-openssl-libs
+```
+
+add following entries to /etc/fstab
+
+```
+linprocfs   /compat/linux/proc  linprocfs   rw  0   0`
+linsysfs    /compat/linux/sys   linsysfs    rw  0   0`
+tmpfs    /compat/linux/dev/shm  tmpfs   rw,mode=1777    0   0`
+```
+
+and  run  `$sudo mount -a` (or reboot)
+
+now it should just work. but build calls 'python' regardless or PYTHON variable.
+By default, FreeBSD has python2.7. One can create ~/bin/python as 
+
+```
+#!/bin/sh
+python2.7 "$@"
+```
+
+Now it should be possible to run:
+
+```
+export  SSL_CERT_FILE=/usr/local/share/certs/ca-root-nss.crt
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_SYSTEM_NET_HTTP_USESOCKETSHTTPHANDLER=0
+
+
+./init-tools.sh
+```
+If everything is OK, Linux tools and SDK should just work...
+```
+ Unsupported OS 'FreeBSD' detected. Downloading linux-x64 tools.`
+ Installing dotnet cli...`
+ Restoring BuildTools version 2.2.0-preview1-02810-02...`
+ Using RID linux-x64 for BuildTools native tools`
+ Initializing BuildTools...`
+ Making all .sh files executable under Tools.`
+ Unsupported OS FreeBSD detected. Skipping crossgen of the toolset.
+ Done initializing tools.`
+```
+
+now, we need to fix run.sh and Tools/msbuild.sh to use #!/usr/local/bin/bash 
+There are two problems on FreeBSD: 
+- /bin/bash does not exit.
+- Process running under Linux emulation is failing to execute FreeBSD code:
+ (run /compat/linux/bin/bash and try ./run.sh)
+
+(there may be some other solution (BSD gurus please chime in)) 
+
+`./build.sh -skiptests -msbuildonunsupportedplatform  `
+
+This should produce /mnt/coreclr-master/bin/Product/FreeBSD.x64.Debug/System.Private.CoreLib.dll
+Note that build 'fails' even if the library is created. That will need some investigation. 
+(note that console will show error about 'syscall sendfile not implemented'. There is fallback if the system call fails (for compatibility with Linux 2.2))
+ 
+
 ### Verification and Testing
 If everything is OK, one should be able to run simple assembly on FreeSBD now.
 
@@ -335,5 +401,6 @@ Note that first two environmental variables are currently mandatory (see cross-g
 * 11/08/17: rh - re-org. Added Windows build links
 * 12/21/17: tw - add notes how to create Frankenstein SDK
 * 05/09/18: tw - FreeBSD build broken note.
+* 05/22/18: tw - notes how to build managed code on FreeBSD
 
 [Top](#home)
