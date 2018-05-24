@@ -2,7 +2,9 @@
 
 We will hold a hackathon for some .NET Core repos. It will happen on Saturday 6/2 (June 2nd), 2018.
 
-Everyone is welcome to join - new contributors, existing contributors. We will try to have a couple of .NET Core engineers available during that time to help provide PR feedback and troubleshoot problems (mostly in Pacific timezone). We hope a few our experienced contributors will join us as well to help everyone get started.
+Everyone is welcome to join - new contributors (even new to GitHub), active or season contributors.
+
+We will try to have a couple of .NET Core engineers available during that time to help provide PR feedback and troubleshoot problems (mostly in Pacific timezone). We hope a few our experienced contributors will join us as well to help get everyone started.
 
 
 ## When
@@ -19,6 +21,7 @@ Everyone is welcome to join - new contributors, existing contributors. We will t
     * More issues will be marked as Hackathon throughout 6/2. We recommend to wait until a day or two before the event.
     * Comment on the issue that you plan to grab it.
 4. Submit PR.
+    * Work on PR feedback. Expect that code review may need to wait for area expert to approve it (may happen in next couple of days).
 5. Have fun along the way! :)
 
 ### Participating repos
