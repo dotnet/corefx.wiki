@@ -26,15 +26,15 @@ We will try to have a couple of .NET Core engineers available during that time t
 
 ### Participating repos
 
-* [**CoreFX**](https://github.com/dotnet/corefx/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/corefx-hackathon.svg)](https://gitter.im/dotnet/corefx-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+* [**CoreFX**](https://github.com/dotnet/corefx/blob/master/README.md) - Hackathon room: [![Gitter](https://badges.gitter.im/dotnet/corefx-hackathon.svg)](https://gitter.im/dotnet/corefx-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Base Class Libraries (BCL) of .NET Core, written mostly in C#. Great for new contributors familiar with C#.
     * Pick an issue from [Hackathon query](https://github.com/dotnet/corefx/labels/Hackathon) couple of days before the event.
     * Read [contribution guide](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#contributing-guide) to get started.
-* [**CoreCLR**](https://github.com/dotnet/coreclr/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/coreclr-hackathon.svg)](https://gitter.im/dotnet/coreclr-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+* [**CoreCLR**](https://github.com/dotnet/coreclr/blob/master/README.md) - Hackathon room: [![Gitter](https://badges.gitter.im/dotnet/coreclr-hackathon.svg)](https://gitter.im/dotnet/coreclr-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Runtime of .NET Core (VM, JIT, GC, etc.). Great for contributors familiar with C++ or work on VMs.
     * Pick an issue from [Hackathon query](https://github.com/dotnet/coreclr/labels/Hackathon) couple of days before the event.
     * Read [repo contributions docs](https://github.com/dotnet/coreclr#setting-up-your-git-clone-of-the-coreclr-repository) to get started.
-* [**CoreFxLab**](https://github.com/dotnet/corefxlab/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/corefxlab-hackathon.svg)](https://gitter.im/dotnet/corefxlab-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+* [**CoreFxLab**](https://github.com/dotnet/corefxlab/blob/master/README.md) - Hackathon room: [![Gitter](https://badges.gitter.im/dotnet/corefxlab-hackathon.svg)](https://gitter.im/dotnet/corefxlab-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Experimental place for latest technologies which may or may not end up in production CoreFX repo one day. Great for new contributors familiar with C# who don't mind their PR might not ship.
     * Pick an issue from [Hackathon query](https://github.com/dotnet/corefxlab/labels/Hackathon) couple of days before the event.
     * Read [repo contributions docs](https://github.com/dotnet/corefxlab#building-and-testing) to get started.
