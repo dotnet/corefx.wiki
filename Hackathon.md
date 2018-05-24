@@ -16,7 +16,7 @@ Everyone is welcome to join - new contributors, existing contributors. We will t
 2. Join repo-specific hackathon gitter chat room.
     * Useful to get help when getting started. Ask questions about repo, code or issues. Chat with others and have some fun :).
 3. Pick an issue in the repo you want to work on.
-    * More issues will be marked as Hackathon throughout 6/2. Feel free to wait until a day before the event.
+    * More issues will be marked as Hackathon throughout 6/2. We recommend to wait until a day or two before the event.
     * Comment on the issue that you plan to grab it.
 4. Submit PR.
 5. Have fun along the way! :)
@@ -29,12 +29,13 @@ Everyone is welcome to join - new contributors, existing contributors. We will t
     * Read [contribution guide](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#contributing-guide) to get started.
 * [**CoreCLR**](https://github.com/dotnet/coreclr/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/coreclr-hackathon.svg)](https://gitter.im/dotnet/coreclr-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Runtime of .NET Core (VM, JIT, GC, etc.). Great for contributors familiar with C++ or work on VMs.
-    * Pick an issue from [Hackathon query](https://github.com/dotnet/coreclr/labels/Hackathon).
+    * Pick an issue from [Hackathon query](https://github.com/dotnet/coreclr/labels/Hackathon) couple of days before the event.
     * Read [repo contributions docs](https://github.com/dotnet/coreclr#setting-up-your-git-clone-of-the-coreclr-repository) to get started.
 * [**CoreFxLab**](https://github.com/dotnet/corefxlab/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/corefxlab-hackathon.svg)](https://gitter.im/dotnet/corefxlab-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Experimental place for latest technologies which may or may not end up in production CoreFX repo one day. Great for new contributors familiar with C# who don't mind their PR might not ship.
-    * Pick an issue from [Hackathon query](https://github.com/dotnet/corefxlab/labels/Hackathon).
+    * Pick an issue from [Hackathon query](https://github.com/dotnet/corefxlab/labels/Hackathon) couple of days before the event.
     * Read [repo contributions docs](https://github.com/dotnet/corefxlab#building-and-testing) to get started.
+
 
 ## Do you have questions or suggestions?
 
