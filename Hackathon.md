@@ -2,9 +2,9 @@
 
 We will hold a hackathon for some .NET Core repos. It will happen on Saturday 6/2 (June 2nd), 2018.
 
-Everyone is welcome to join - new contributors (even new to GitHub), active or season contributors.
+Everyone is welcome to join - new contributors (even new to GitHub), active or seasoned contributors.
 
-We will try to have a couple of .NET Core engineers available during that time to help provide PR feedback and troubleshoot problems (mostly in Pacific timezone). We hope a few our experienced contributors will join us as well to help get everyone started.
+We will try to have a couple of .NET Core engineers available during that time to help provide PR feedback and troubleshoot problems (mostly in Pacific timezone). We hope a few of our experienced contributors will join us as well to help get everyone started.
 
 
 ## When
@@ -16,7 +16,7 @@ We will try to have a couple of .NET Core engineers available during that time t
 1. Pick a repo where you want to contribute.
     * Read repo contribution guidelines, clone it, build it, run tests. Get ready to contribute.
 2. Join repo-specific hackathon gitter chat room.
-    * Useful to get help when getting started. Ask questions about repo, code or issues. Chat with others and have some fun :).
+    * Useful to get help when getting started. Ask questions about the repo, code or issues. Chat with others and have some fun :).
 3. Pick an issue in the repo you want to work on.
     * More issues will be marked as Hackathon throughout 6/2. We recommend to wait until a day or two before the event.
     * Comment on the issue that you plan to grab it.
@@ -48,6 +48,6 @@ Ask on appropriate gitter channel (see per-repo Hackathon channel above).
 
 # .NET Core Hackathon in Amsterdam, NL
 
-If you happen to be in Amsterdam on that day, you can join local event to get even more hands on help from experienced .NET Core contributors and interact with others in real-life.
+If you happen to be in Amsterdam on that day, you can join the local event to get even more hands on help from experienced .NET Core contributors and interact with others in real-life.
 
 Register here: https://www.infosupport.com/net-core-hackathon-2018/
