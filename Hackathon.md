@@ -1,0 +1,49 @@
+# .NET Core Community online Hackathon - 6/2
+
+We will hold a hackathon for some .NET Core repos. It will happen on Saturday 6/2 (June 2nd), 2018.
+
+Everyone is welcome to join - new contributors, existing contributors. We will try to have a few .NET Core engineers available during that time to help provide PR feedback and troubleshoot problems. We hope a few our experienced contributors will join us as well.
+
+
+## When
+
+**6/2** (Saturday, June 2nd, 2018)
+
+## How to participate?
+
+1. Pick a repo where you want to contribute.
+    * Read repo contribution guidelines, clone it, build it, run tests. Get ready to contribute.
+2. Join repo-specific hackathon gitter chat room.
+    * Useful to get help when getting started. Ask questions about repo, code or issues. Chat with others and have some fun :).
+3. Pick an issue in the repo you want to work on.
+    * More issues will be marked as Hackathon throughout 6/2. Feel free to wait until a day before the event.
+    * Comment on the issue that you plan to grab it.
+4. Submit PR.
+5. Have fun along the way! :)
+
+### Participating repos
+
+* [**CoreFX**](https://github.com/dotnet/corefx/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/corefx-hackathon.svg)](https://gitter.im/dotnet/corefx-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+    * Base Class Libraries (BCL) of .NET Core, written mostly in C#. Great for new contributors familiar with C#.
+    * Pick an issue from [Hackathon query](https://github.com/dotnet/corefx/labels/Hackathon) couple of days before the event.
+    * Read [contribution guide](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#contributing-guide) to get started.
+* [**CoreCLR**](https://github.com/dotnet/coreclr/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/coreclr-hackathon.svg)](https://gitter.im/dotnet/coreclr-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge
+    * Runtime of .NET Core (VM, JIT, GC, etc.). Great for contributors familiar with C++ or work on VMs.
+    * Pick an issue from [Hackathon query](https://github.com/dotnet/coreclr/labels/Hackathon).
+    * Read [repo contributions docs](https://github.com/dotnet/coreclr#setting-up-your-git-clone-of-the-coreclr-repository) to get started.
+* [**CoreFxLab**](https://github.com/dotnet/corefxlab/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/corefxlab-hackathon.svg)](https://gitter.im/dotnet/corefxlab-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+    * Experimental place for latest technologies which may or may not end up in production CoreFX repo one day. Great for new contributors familiar with C# who don't mind their PR might not ship.
+    * Pick an issue from [Hackathon query](https://github.com/dotnet/corefxlab/labels/Hackathon).
+    * Read [repo contributions docs](https://github.com/dotnet/corefxlab#building-and-testing) to get started.
+
+## Do you have questions or suggestions?
+
+Ask on appropriate gitter channel (see per-repo Hackathon channel above).
+
+
+
+# .NET Core Hackathon in Amsterdam, NL
+
+If you happen to be in Amsterdam on that day, you can join local event to get even more hands on help from experienced .NET Core contributors and interact with others in real-life.
+
+Register here: https://www.infosupport.com/net-core-hackathon-2018/
