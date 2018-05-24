@@ -27,7 +27,7 @@ Everyone is welcome to join - new contributors, existing contributors. We will t
     * Base Class Libraries (BCL) of .NET Core, written mostly in C#. Great for new contributors familiar with C#.
     * Pick an issue from [Hackathon query](https://github.com/dotnet/corefx/labels/Hackathon) couple of days before the event.
     * Read [contribution guide](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#contributing-guide) to get started.
-* [**CoreCLR**](https://github.com/dotnet/coreclr/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/coreclr-hackathon.svg)](https://gitter.im/dotnet/coreclr-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge
+* [**CoreCLR**](https://github.com/dotnet/coreclr/blob/master/README.md) - [![Gitter](https://badges.gitter.im/dotnet/coreclr-hackathon.svg)](https://gitter.im/dotnet/coreclr-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Runtime of .NET Core (VM, JIT, GC, etc.). Great for contributors familiar with C++ or work on VMs.
     * Pick an issue from [Hackathon query](https://github.com/dotnet/coreclr/labels/Hackathon).
     * Read [repo contributions docs](https://github.com/dotnet/coreclr#setting-up-your-git-clone-of-the-coreclr-repository) to get started.
