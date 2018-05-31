@@ -47,6 +47,13 @@ We will try to have a couple of .NET Core engineers available during that time t
 Ask on appropriate gitter channel (see per-repo Hackathon channel above).
 
 
+# FAQ
+
+## How can I grab an issue?
+
+Just comment on it that you want to work on it (check that you are the first one).
+
+For easier tracking what is taken vs. not, we would like to assign the issue to you (although it is not mandatory). To do that, we need to add you to repo Collaborators list first (GitHub limitation) - please ping [@karelz](https://github.com/karelz) to send you Collaborator invite (we will assign the issue temporarily to ourselves). Once you accept the invite, please ping [@karelz](https://github.com/karelz) on the issue again stating you accepted the invite, so that we can assign the issue to you. Pro-tip: Being collaborator will automatically subscribe you to all repo notifications (easily 500+ per day), we recommend to switch it to "Not Watching" which will send you notifications only where you are mentioned, assigned or manually subscribed.
 
 # .NET Core Hackathon in Amsterdam, NL
 
