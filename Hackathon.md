@@ -18,7 +18,7 @@ We will try to have a couple of .NET Core engineers available during that time t
 2. Join repo-specific hackathon gitter chat room.
     * Useful to get help when getting started. Ask questions about the repo, code or issues. Chat with others and have some fun :).
 3. Pick an issue in the repo you want to work on.
-    * More issues will be marked as Hackathon throughout 6/2. We recommend to wait until a day or two before the event.
+    * More issues will be marked as Hackathon throughout 6/2.
     * Comment on the issue that you plan to grab it.
 4. Submit PR.
     * Work on PR feedback. Expect that code review may need to wait for area expert to approve it (may happen in next couple of days).
@@ -28,15 +28,17 @@ We will try to have a couple of .NET Core engineers available during that time t
 
 * [**CoreFX**](https://github.com/dotnet/corefx/blob/master/README.md) - Hackathon room: [![Gitter](https://badges.gitter.im/dotnet/corefx-hackathon.svg)](https://gitter.im/dotnet/corefx-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Base Class Libraries (BCL) of .NET Core, written mostly in C#. Great for new contributors familiar with C#.
-    * Pick an issue from [Hackathon query](https://github.com/dotnet/corefx/labels/Hackathon) couple of days before the event.
+    * Pick an issue from [**Hackathon query**](https://github.com/dotnet/corefx/labels/Hackathon).
+        * Alternatively you can choose from issues marked as [easy](https://github.com/dotnet/corefx/labels/easy), or [up-for-grabs](https://github.com/dotnet/corefx/issues?utf8=%E2%9C%93&q=is%3Aopen+label%3Aup-for-grabs+-label%3Aapi-suggestion+-label%3Aapi-needs-work+-label%3Aapi-ready-for-review),
+        * or any other issue you like (just stay away from issues marked as api-suggestion, api-needs-work and api-ready-for-review - they track API additions which need to go through API review first and that takes time)
     * Read [contribution guide](https://github.com/dotnet/corefx/wiki/New-contributor-Docs#contributing-guide) to get started.
 * [**CoreCLR**](https://github.com/dotnet/coreclr/blob/master/README.md) - Hackathon room: [![Gitter](https://badges.gitter.im/dotnet/coreclr-hackathon.svg)](https://gitter.im/dotnet/coreclr-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Runtime of .NET Core (VM, JIT, GC, etc.). Great for contributors familiar with C++ or work on VMs.
-    * Pick an issue from [Hackathon query](https://github.com/dotnet/coreclr/labels/Hackathon) couple of days before the event.
+    * Pick an issue from [**Hackathon query**](https://github.com/dotnet/coreclr/labels/Hackathon).
     * Read [repo contributions docs](https://github.com/dotnet/coreclr#setting-up-your-git-clone-of-the-coreclr-repository) to get started.
 * [**CoreFxLab**](https://github.com/dotnet/corefxlab/blob/master/README.md) - Hackathon room: [![Gitter](https://badges.gitter.im/dotnet/corefxlab-hackathon.svg)](https://gitter.im/dotnet/corefxlab-hackathon?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
     * Experimental place for latest technologies which may or may not end up in production CoreFX repo one day. Great for new contributors familiar with C# who don't mind their PR might not ship.
-    * Pick an issue from [Hackathon query](https://github.com/dotnet/corefxlab/labels/Hackathon) couple of days before the event.
+    * Pick an issue from [**Hackathon query**](https://github.com/dotnet/corefxlab/labels/Hackathon).
     * Read [repo contributions docs](https://github.com/dotnet/corefxlab#building-and-testing) to get started.
 
 
