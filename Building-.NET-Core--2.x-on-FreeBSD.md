@@ -329,39 +329,29 @@ It is based on boot-strap tool described here https://github.com/dotnet/source-b
 
 This script allows to to take published .NET SDK and replace native parts of it so it can possibly run on other OS. This was primarily used to get .NET on new Linux distributions without compatible environment. It does not produce functional SDK but it creates very good start. This is transient and it will eventually be replaced by build-from-source project. 
 
-The example bllow used FreeBSD 11 system, Ubuntu server 16.04 and 2.2.0-preview1-007816 cli as base line.  
+The example below used FreeBSD 11 system, Ubuntu Server 16.04 and 2.2.0-preview1-007816 CLI as base line.  
 (not that 16.10 Ubuntu must not be used because it will fail) 
 1. get baseline Linux SDK - daily builds are published here: https://github.com/dotnet/cli
 2. rebuild native FreeBSD parts (run command bellow on FreeBSD)
 `./buildbootstrapcli.sh -release -os FreeBSD -rid freebsd.11-x64 -seedcli ~/dotnet-2.2.0-preview1-007816`
 That should checkout code and rebuild native FreeBSD parts
 
-now sdk should run (needs COMPlus_ZapDisable=1 COMPlus_ReadyToRun=0) and but it will not function correctly.
-This is because managed parts assume Linux 
-```
-dotnet --info
-```
-should show information about runtime and sdk 
-If you get arror about parsing JSON file, remove extra 'n' characters. 
-The sed from script does not correctly  process '\n'
+now sdk should run (needs COMPlus_ZapDisable=1 COMPlus_ReadyToRun=0) but it will not function correctly.
+This is because managed parts assume Linux.
+
+`dotnet --info` should show information about runtime and sdk.
+
+If you get arror about parsing JSON file, remove extra 'n' characters from `shared/Microsoft.NETCore.App/<version>/Microsoft.NETCore.App.deps.json` file.
+The sed from script does not correctly process '\n'
 
 3. rebuild mscorelib
-* checkout coreclt to same submit hash
+* checkout coreclr to same submit hash as presented by bootstrap script
 * ./build.sh -clang3.9 -skipcrossgen -osgroup FreeBSD -release
 * copy corelib to FreeBSD:
 
 `scp linux:coreclr/bin/obj/FreeBSD.x64.Debug/System.Private.CoreLib/System.Private.CoreLib.dll freebsd.11-x64/dotnetcli/shared/Microsoft.NETCore.App/2.1.0-preview1-26013-05/System.Private.CoreLib.dll `
 
-4. checkout dotnet/cli on Linux
-* sync to same hash as cli cli
-* pull changes form wfurt/cli/freebsd
-* copy Microsoft.DotNet.Cli.Utils.dll assembly to FreeBSD
-
-```
-cp cli/bin/2/linux-x64/dotnet/sdk/2.2.0-preview1-007816/Microsoft.DotNet.Cli.Utils.dll dotnetcli/sdk/2.2.0-preview1-007816
-```
-
-5. rebuild corefx managed parts on Linux (same instructions as above) 
+4. rebuild corefx managed parts on Linux (same instructions as above) 
 
 ```
 ./build.sh -OS=FreeBSD -buildtests -skiptests -SkipManagedPackageBuild -release
@@ -369,9 +359,7 @@ rm -f bin/testhost/netcoreapp-FreeBSD-Release-x64/shared/Microsoft.NETCore.App/9
 scp bin/testhost/netcoreapp-FreeBSD-Release-x64/shared/Microsoft.NETCore.App/9.9.9/*.dll dll dotnetcli/shared/Microsoft.NETCore.App/2.1.0-preview1-26013-05
 ```
 
-
-
-6. set directory on path
+5. set directory on path
 ```
 mkdir foo
 cd foo
@@ -400,5 +388,6 @@ Note that first two environmental variables are currently mandatory (see cross-g
 * 12/21/17: tw - add notes how to create Frankenstein SDK
 * 05/09/18: tw - FreeBSD build broken note.
 * 05/22/18: tw - notes how to build managed code on FreeBSD
+* 06/15/18: mrm - updates to the Building FreeBSD SDK section steps
 
 [Top](#home)
