@@ -28,7 +28,7 @@ When you iterate on code changes, you can rebuild just sub-projects, using incre
 
 ## Build from root
 
-From a (non-admin) Command Prompt window, run:
+From a (non-admin) **Command Prompt window** (You SHOULD find this in your Start Menu under Visual Studio 2015/2017 after they are installed, instead of a Command window from `Run` or `Windows appendage`), and then run:
 
 1. *[Optional]* `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
     * Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
