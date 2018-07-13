@@ -16,25 +16,25 @@ Tested only on basic FreeBSD 11.0 image.
 
 In general, there are two products - Runtime and SDK. The Runtime (among other functions), converts the Intermediary Language code (IL) to runnable binaries that are executed on the target system. The SDK consists of the base components that are used by developers to write software. 
 
-There are two parts to each product: Platform specific code, and "managed" dotnet components. The platform specific code is built using autogen, cmake (and some python) and compiled against standard C libraries with standard C/C++ compilers (GCC, Clang, musl). The managed dotnet components, however, are built using managed tools written in C# against DotNet. On Windows, this is supported by the .Net Framework and Visual Studio. On Linux, this is supported by DotNetCore 1.0. As FreeBSD does not (fully) support either, we have the following choices:
+There are two parts to each product: Platform specific code, and "managed" dotnet components. The platform specific code is built using Autogen, CMake (and some Python) and compiled against standard C libraries with standard C/C++ compilers (GCC, Clang, musl). The managed dotnet components, however, are built using managed tools written in C# against DotNet. On Windows, this is supported by the .Net Framework and Visual Studio. On Linux, this is supported by DotNetCore 1.0. As FreeBSD does not (fully) support either, we have the following choices:
 - Import the managed components in binary format from another platform
-- Build the components with Mono
+- Build the components with Mono or Linux DotNet
 
 This instruction set focuses on the former. 
 
 ### Repositories
 
-There is no single git Repository that represents the entire dotnet core build. It is very difficult at this point to get all the parts glued together. This cohesion will be needed at some point for adding package to ports collection, but is not currently in scope for these instructions. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier and support OS vendors. 
+There is no single GitHub repository that represents the entire dotnet core build. It is very difficult at this point to get all the parts glued together. This cohesion will be needed at some point for adding package to ports collection, but is not currently in scope for these instructions. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier for OS vendors. 
 
 ### Building the .NET Repositories
 
-In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We will attempt to build all the repos in reverse order, starting with the coreclr and the corefx. Most repos build debug version by default. To change build configuration, append  -release or the release keyword to various build instructions.
+In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like MSBuild and the Roslyn compiler. We will attempt to build all the repos in reverse order, starting with the coreclr and the corefx. Most repositories build debug version by default. To change build configuration, append  -release or the release keyword to various build instructions.
 
 ### Notes About Cross Platform Builds
 
 It is important to ensure that the repositories and build configurations are the same on FreeBSD and on the cross build platform (Windows or GNU/Linux) for the managed code. Put another way: 
 
-- Both outputs must be of debug or release. You cannot mix them
+- Both outputs must be of debug or release configuration. You cannot mix the configurations.
 - Both outputs must be from the same git commit (roughly?).
 
 If the platforms do not match, the coreclr tests will fail to run with an error of
@@ -51,7 +51,7 @@ See https://github.com/dotnet/coreclr/issues/1419 for more details
 
 First of all, one needs the usual build dependencies:
 
-`pkg install cmake git llvm39 icu libunwind bash python2 krb5 lttng-ust`
+`pkg install cmake git icu libunwind bash python2 krb5 lttng-ust`
 
 The build system expects all the clang/llvm tools to exist with version number. The clang 3.8 should be sufficient but it was difficult to use with current build system. This instruction was built using clang 3.9.
 
@@ -62,14 +62,14 @@ To build the FreeBSD native parts of coreclr run:
 
 ### Building CoreLib
 
-The second part of coreclr is corelib. The System.Private.CoreLib.dll executable is managed code and expects a functional SDK. This is normally solved by using older version for build, which does not expressly exist yet for FreeBSD.
+The second part of coreclr is corelib. The System.Private.CoreLib.dll executable is managed code and expects a functional SDK. This is normally solved by using an older version for bootstrapping, which does not expressly exist yet for FreeBSD.
 
-* Note: It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
+* Note: It is **mandatory** that the managed part needs to be built from the same branch and/or commit hash.
 Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug. *
 
 #### Building CoreLib on Windows 
 
-System.Private.CoreLib.dll be built for FreeBSD on Windows 10 if the development environment is correctly configured for build dotnet. The set is outlined in the windows build instructions here:
+System.Private.CoreLib.dll is to be built for FreeBSD on Windows 10 if the development environment is correctly configured for build dotnet. The instructions are outlined in the Windows build instructions here:
 
 https://github.com/dotnet/coreclr/blob/master/Documentation/building/windows-instructions.md
 
@@ -79,11 +79,11 @@ To build mscorlib run:
 
 Building the CLR managed tests on Windows is still a work in progress.
 
-#### Building corelib on Linux
+#### Building Corelib on Linux
 
 There are two caveats (aside from inconvenience) we need to overcome with Linux build. 
 
-Linux (and other platform) assemblies are "crossgen"ed by default . That is optimization which would put in native code for given platform. 
+Linux (and other platform) assemblies are "crossgen"ed by default . That is optimization that generates native code for given platform. 
 
 ```
 Unhandled Exception: System.BadImageFormatException: Could not load file or assembly 'System.Runtime, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. An attempt was made to load a program with an incorrect format.```
@@ -93,12 +93,14 @@ You can use 'file' utility to get basic info about assembly:
 ```file foo.dll
 
 System.Private.CoreLib.dll: PE32+ executable (DLL) (console) x86-64 Mono/.Net assembly, for MS Windows
+```
 vs
+```
 file foo.dll: PE32 executable (DLL) (console) Intel 80386 Mono/.Net assembly, for MS Windows
 ```
 Current branches (2.1) has `-skipcrossgen` option.
 
-Alternativaly one can use `export COMPlus_ZapDisable=1` and COMPlus_ReadyToRun=0 environmental variables to tell runtime to ignore native code in assemblies. (currently does not work for corelib)
+Alternativaly one can use `export COMPlus_ZapDisable=1` and COMPlus_ReadyToRun=0 environmental variables to tell runtime to ignore native code in assemblies (currently does not work for corelib).
 
 
 #### When doing "normal" build on Linux, corelib would get some features available only on Linux.
