@@ -15,43 +15,29 @@ Once you have successfully done those things feel free to proceed here!
 
 ## Getting Started
 
-1. Make sure you have the latest code. Starting from the root corefx folder on your machine, run the following in cmd:
-
-```
-git fetch upstream
-git checkout master
-git rebase upstream/master
-```
-
+1. Make sure you have the latest code
+   ```
+   git fetch upstream
+   git checkout master
+   git rebase upstream/master
+   ```
 2. [Pick your ticket](https://github.com/dotnet/corefx/wiki/Pick-issue)
-
 3. Create a branch
-
-```
-git checkout -b MyNewFeature
-```
-
+   ```
+   git checkout -b MyNewFeature
+   ```
 4. Make your changes
-
 5. Add the files
-```
-git add --all .
-```
-
+   ```
+   git add --all .
+   ```
 6. Commit to your local repository
-
 7. Push the changes remotely
 
-This is a little different than other development you may have done.
-
-We are going to do a pull request across repositories. From the branch on my fork, to master on corefx.
-
+   This is a little different than other development you may have done. We are going to do a pull request across repositories. From the branch on my fork, to master on corefx.
 8. Open github
-
 9. See button to PR from your branch on your remote fork to master branch on corefx repository
-
 10. Click button to create Pull Request
-
 11. Write up the details of your pull request and submit!
 
 ## Pull Request Writing Guidelines
