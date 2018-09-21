@@ -35,11 +35,11 @@ The following are the minimum requirements:
   * Compilers, build tools, and runtimes
     * C# and Visual Basic Roslyn compilers
     * MSBuild
-    * VC++ 2017 v141 Toolset (x86, x64)
+    * VC++ 2017 version 15.8 v14.15 latest v141 tools
   * Development activities
     * Visual Studio C++ core features
   * SDKs, libraries, and frameworks
-    * Windows 10 SDK or Windows 8.1 SDK
+    * Windows 10 SDK (latest version) or Windows 8.1 SDK
 
 Estimated size: 6GB
 
