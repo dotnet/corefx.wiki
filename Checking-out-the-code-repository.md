@@ -62,8 +62,8 @@ git remote -v
 ```
 
 You should see your personal repository configured for fetch and push, it will look something like this:
-  * origin https://github.com/YourUsername/corefx.git/corefx.git (fetch) 
-  * origin https://github.com/YourUsername/corefx.git/corefx.git (push)
+  * origin https://github.com/YourUsername/corefx.git (fetch) 
+  * origin https://github.com/YourUsername/corefx.git (push)
 
 ![](https://raw.githubusercontent.com/haralabidis/FirstTimeContributors/master/Assets/7-RemoteList.png)
 
@@ -78,8 +78,8 @@ git remote -v
 ```
 
 You should now see your personal repository and the remote repository configured for fetch and push, it will look something like this:
-  * origin https://github.com/YourUsername/corefx.git/corefx.git (fetch)
-  * origin https://github.com/YourUsername/corefx.git/corefx.git (push)
+  * origin https://github.com/YourUsername/corefx.git (fetch)
+  * origin https://github.com/YourUsername/corefx.git (push)
   * upstream https://github.com/dotnet/corefx.git (fetch)
   * upstream https://github.com/dotnet/corefx.git (push)
 
