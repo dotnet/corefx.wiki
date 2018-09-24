@@ -32,7 +32,6 @@
 * [Search: .NET Core](https://www.bing.com/search?q=.NET+Core)
 * [Value of .NET Core](https://www.microsoft.com/net/core/platform)
     * [TechEmpower benchmark](https://www.techempower.com/benchmarks/#section=data-r16&hw=ph&test=plaintext) (.NET Core 2.0 results, not 2.1)
-* [.NET Foundation benefits - blog post](http://www.dnnsoftware.com/community-blog/cid/155629/5-reasons-why-were-glad-to-be-part-of-the-net-foundation)
 
 ### .NET Framework
 
