@@ -9,7 +9,7 @@ This page describes the necessary steps for setting up your development environm
 
 ### Visual Studio 2017
 
-Note: If you have both VS 2017 and 2015 installed, you need to copy `DIA SDK` directory from VS 2015 installation into VS 2017 (VS installer bug). The build script will detect the situation and tell you what to do.
+Note: If you have both VS 2017 and 2015 installed, you need to copy the `DIA SDK` directory from VS 2015 installation into VS 2017 (VS installer bug). The build script will detect the situation and tell you what to do.
 
 #### Visual Studio 2017 - 'Workloads' based install
 
