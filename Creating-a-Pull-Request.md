@@ -58,3 +58,12 @@ negative reflection on you or your skills. It takes everyone time to learn new c
 **Q: The steps in this document aren't working, how can I update them?**
 
 A: All of these documents are in GitHub. Simply follow the steps above and do a Pull Request to make changes to this document.
+
+**Q: How can I let a check run, again!?**
+
+A: To be able to run a check again without having to do coding changes, the simplest and easiest way is to add a comment to your pull request.
+
+The boilerplate for such a message is: `@dotnet-bot test CHECK-NAME`
+So, for example, if you want to run the Windows x86 Release Build-check again, simply comment: `@dotnet-bot test Windows x86 Release Build`.
+
+The check will now run again.
