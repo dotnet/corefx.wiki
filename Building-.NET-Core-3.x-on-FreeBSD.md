@@ -9,11 +9,14 @@ Instructions were tested on plain FreeBSD 11.2 Azure image
 ## Prerequisites
 This needs to be done once on fresh system.
 
-```sudo install cmake git icu libunwind bash python2 krb5 lttng-ust llvm60```
+```sudo pkg install cmake git icu libunwind bash python2 krb5 lttng-ust llvm60```
 
 some scripts still assume /bin/bash exists. To workaround it for now do:
 ```
 sudo ln -s /usr/local/bin/bash /bin/bash
+
+# get bootstrap cli
+curl  https://jfree.blob.core.windows.net/freebsd/dotnet.tar -O /tmp/dotnet.tar
 ```
 
 
@@ -22,13 +25,21 @@ master of source-build pulls in source code of specific snapshot instead of tip 
 That is generally OK but in case of FreeBSD it may miss some changes crucial for build. 
 (or pending un-submitted change) 
 
+```
+git clone https://github.com/dotnet/source-build
+```
+
 for now, get master for everything (to get https://github.com/dotnet/coreclr/pull/20459 and build coreclr without clang3.9)
 ```
 git submodule init
 git submodule update
 (cd src/coreclr ; git checkout master)
-(cd src/corefx ; git checkout master)
 ```
+
+port change from 
+```https://github.com/dotnet/corefx/commit/037859ac403ef17879655bb2f2e821d52e6eb4f3```
+In ideal case we could sync up to **master** but that brings Arcade changes and **breaks** the build. 
+
 
 and apply following patch (to get https://github.com/dotnet/source-build/pull/631)
 ```
@@ -71,8 +82,7 @@ export COMPlus_ReadyToRun=0
 # FreeBSD has all CA certificates in single file. Without this, restore fails. 
 export  SSL_CERT_FILE=/usr/local/share/certs/ca-root-nss.crt
 
-# get bootstrap cli
-curl  https://jfree.blob.core.windows.net/freebsd/dotnet.tar -O /tmp/dotnet.tar
+# point to bootstrap cli
 export DotNetBootstrapCliTarPath=/tmp/dotnet.tar
 echo "3.0.100-preview1-009019" > DotnetCLIVersion.txt # version needs to match SDK version from DotNetBootstrapCliTarPath
 # get new Roslyn
@@ -82,8 +92,10 @@ export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 # To find lldb.h and build sos plugin.
-export  LLVM_HOME=/usr/local/llvm50
-./build.sh /p:TargetRid=FreeBSD.11-x64
+export LLDB_LIB=lldb
+export LLDB_INCLUDE_DIR=/usr/local/llvm60/include
+export LLVM_HOME=/usr/local/llvm60
+./build.sh
 ```
 
 In ideal situation this will build whole sdk. Right now it fails somewhere in cli.
@@ -97,4 +109,3 @@ To build single repo again one can do:
 ## Running CoreFX tests
 
 Follow steps above to build at least corefx and it's dependencies. 
-
