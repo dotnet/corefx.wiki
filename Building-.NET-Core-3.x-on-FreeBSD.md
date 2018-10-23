@@ -81,7 +81,7 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 # To find lldb.h and build sos plugin.
 export  LLVM_HOME=/usr/local/llvm50
-./build.sh
+./build.sh /p:TargetRid=FreeBSD.11-x64
 ```
 
 In ideal situation this will build whole sdk. Right now it fails somewhere in cli.
@@ -95,6 +95,5 @@ To build single repo again one can do:
 ## Running CoreFX tests
 
 Follow steps above to build at least corefx and it's dependencies. 
-
 
 
