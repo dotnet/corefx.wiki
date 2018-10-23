@@ -9,7 +9,7 @@ Instructions were tested on plain FreeBSD 11.2 Azure image
 ## Prerequisites
 This needs to be done once on fresh system.
 
-```sudo install cmake git icu libunwind bash python2 krb5 lttng-ust llvm50```
+```sudo install cmake git icu libunwind bash python2 krb5 lttng-ust llvm60```
 
 some scripts still assume /bin/bash exists. To workaround it for now do:
 ```
@@ -26,7 +26,8 @@ for now, get master for everything (to get https://github.com/dotnet/coreclr/pul
 ```
 git submodule init
 git submodule update
-git submodule foreach git checkout master
+(cd src/coreclr ; git checkout master)
+(cd src/corefx ; git checkout master)
 ```
 
 and apply following patch (to get https://github.com/dotnet/source-build/pull/631)
@@ -52,7 +53,7 @@ index 81b8c7b..bb26868 100644
      <BuildArguments>$(Platform) $(Configuration) skiptests</BuildArguments>
      <BuildArguments Condition="'$(SkipDisablePgo)' != 'true'">$(BuildArguments) -nopgooptimize</BuildArguments>
      <BuildArguments Condition="'$(OS)' != 'Windows_NT'">$(BuildArguments) msbuildonunsupportedplatform</BuildArguments>
-+    <BuildArguments Condition="'$(TargetOS)' == 'FreeBSD'">$(BuildArguments) -clang5.0</BuildArguments>
++    <BuildArguments Condition="'$(TargetOS)' == 'FreeBSD'">$(BuildArguments) -clang6.0</BuildArguments>
      <BuildArguments Condition="'$(UseSystemLibraries)' == 'true'">$(BuildArguments) cmakeargs -DCLR_CMAKE_USE_SYSTEM_LIBUNWIND=TRUE</BuildArguments>
      <BuildArguments Condition="$(Platform.Contains('arm'))">$(BuildArguments) skipnuget cross -skiprestore cmakeargs -DFEATURE_GDBJIT=TRUE</BuildArguments>
      <BuildArguments>$(BuildArguments) -PortableBuild=$(PortableBuild)</BuildArguments>
@@ -96,5 +97,4 @@ To build single repo again one can do:
 ## Running CoreFX tests
 
 Follow steps above to build at least corefx and it's dependencies. 
-
 
