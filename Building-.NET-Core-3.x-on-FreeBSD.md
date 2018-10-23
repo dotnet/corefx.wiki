@@ -26,6 +26,7 @@ for now, get master for everything (to get https://github.com/dotnet/coreclr/pul
 ```
 git submodule init
 git submodule update
+git submodule foreach git checkout master
 ```
 
 and apply following patch (to get https://github.com/dotnet/source-build/pull/631)
