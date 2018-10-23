@@ -40,6 +40,14 @@ port change from
 ```https://github.com/dotnet/corefx/commit/037859ac403ef17879655bb2f2e821d52e6eb4f3```
 In ideal case we could sync up to **master** but that brings Arcade changes and **breaks** the build. 
 
+Bootstrap Arcade
+```
+mkdir -p src/corefx/.dotnet
+(cd src/corefx/.dotnet; tar xf /tmp/dotnet.tar)
+```
+now edit src/corefx/global.json and set tool:dotnet to"3.0.100-preview1-009019"
+That should make Arcade happy and it should skip attempt to download and install SDK from Internel.
+
 
 and apply following patch (to get https://github.com/dotnet/source-build/pull/631)
 ```
