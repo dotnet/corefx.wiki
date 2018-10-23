@@ -114,6 +114,15 @@ There is problem with rebuild and build will attempt to patch files again and/or
 To build single repo again one can do:
 ```./build.sh /p:RootRepo=corefx /p:SkipRepoReferences=true ```
 
+## Resolving issues
+Rebuild or source-build has issues. 
+Often running ```clean.sh``` from top helps. Be careful, that may undo any local pending changes. 
+
+Sometimes it would try to apply patches and it would fail.
+You can pass 
+```/p:SkipPatches=true``` to top level build.sh script. 
+
+
 ## Running CoreFX tests
 
 Follow steps above to build at least corefx and it's dependencies. 
