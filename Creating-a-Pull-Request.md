@@ -21,7 +21,7 @@ Once you have successfully done those things feel free to proceed here!
    git checkout master
    git rebase upstream/master
    ```
-2. [Pick your ticket](https://github.com/dotnet/corefx/wiki/Pick-issue)
+2. [Pick your issue](https://github.com/dotnet/corefx/wiki/Pick-issue)
 3. Create a branch
    ```
    git checkout -b MyNewFeature
