@@ -8,7 +8,7 @@ This page describes the process for compiling the repository and running tests.
     * Note: If you are online, you can skip this step as `build` will do it for you.
 2. `build` - Builds the product, not tests.
     * **Note:** You need to **build from root** after each major update of sources.
-3. `build-tests` - Builds and **runs** tests.
+3. `build -test` - Builds everything and **runs** tests.
 4. `build .` - Builds incrementally current directory (or runs tests if it is 'tests' subdirectory).
 
 #### Tips & tricks
@@ -34,7 +34,7 @@ From a (non-admin) **Command Prompt window** (You SHOULD find this in your Start
     * Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
     * Expect 2GB+ in clone and 1GB in NuGet cache.
 2. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx (3+ min). Does not build tests.
-3. `build-tests` script (.cmd/.sh) - Builds and **runs** the corefx tests (4+ min). Does not build shipping libraries.
+3. `build(.cmd/.sh) -test` - Builds everything and **runs** the corefx tests (4+ min).
 4. *[Optional]* `clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all).
     * Useful when you get your local clone into weird state.
 
@@ -96,9 +96,10 @@ public void MyTest()
 ```
 
 ### Run and Debug single test in Command Line
+
 To quickly run or debug a single test from the command line, pass the XunitMethodName option to msbuild, specifying the full method name (including namespace).
 For example:
-```text
+```
 msbuild /t:rebuildandtest /p:XunitMethodName=System.MemoryTests.ReadOnlyMemoryTests.ToStringChar_Empty
 ```
 It is not necessary to use `/t:rebuildandtest` to force tests to re-run. If you want to skip the build and simply run tests again, use `/t:test /p:ForceRunTests=true`.
@@ -112,11 +113,14 @@ popd
 ===========================================================================================================
 ```
 
-## Outerloop
+
+## Outerloop tests
+
 When tests are unavoidably resource intensive (they take significant time to complete due to the nature of what is being tested) and are not expected to be broken easily, consider using the `[Outerloop]` attribute for the test. With this attribute, tests are executed in a dedicated CI loop that runs outside of the default CI loops which get created when you submit a PR.
 
 To run outerloop tests locally you need to use the `-OuterLoop` with build (if using msbuild directly: `/p:Outerloop=true`).
 To run outerloop tests in CI you need to mention dotnet-bot and tell him which tests you want to run. See `@dotnet-bot help` for the exact loop names.
+
 
 ## Advanced Build options
 
