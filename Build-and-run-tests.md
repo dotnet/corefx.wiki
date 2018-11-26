@@ -4,18 +4,16 @@ This page describes the process for compiling the repository and running tests.
 
 #### Typical workflow
 
-1. *[Optional]* `sync` - Pulls down all external dependencies (so you can do the rest offline).
-    * Note: If you are online, you can skip this step as `build` will do it for you.
-2. `build` - Builds the product, not tests.
+1. `build` - Builds the product, not tests.
     * **Note:** You need to **build from root** after each major update of sources.
-3. `build -test` - Builds everything and **runs** tests.
-4. `build .` - Builds incrementally current directory (or runs tests if it is 'tests' subdirectory).
+2. `build -test` - Builds everything and **runs** tests.
+3. `build .` - Builds incrementally current directory (or runs tests if it is 'tests' subdirectory).
 
 #### Tips & tricks
 
 * `clean` - Cleans up the binary output and optionally the working directory (-all). Useful if you get into messy state.
 * Move [NuGet cache](https://github.com/dotnet/corefx/wiki/Build-and-run-tests#nuget-cache-customization) location out of C drive.
-
+* `build -restore` - Pulls down all external dependencies (so you can do the rest offline).
 
 
 # Build and Run tests
