@@ -28,13 +28,13 @@ When you iterate on code changes, you can rebuild just sub-projects, using incre
 
 From a (non-admin) **Command Prompt window** (You SHOULD find this in your Start Menu under Visual Studio 2015/2017 after they are installed, instead of a Command window from `Run` or `Windows appendage`), and then run:
 
-1. *[Optional]* `sync` script (.cmd/.sh) - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
+1. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx (3+ min). Does not build tests.
+2. `build -test` - Builds everything and **runs** the corefx tests (4+ min).
+3. *[Optional]* `clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all).
+    * Useful when you get your local clone into weird state.
+4. *[Optional]* `build -restore` - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
     * Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
     * Expect 2GB+ in clone and 1GB in NuGet cache.
-2. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx (3+ min). Does not build tests.
-3. `build(.cmd/.sh) -test` - Builds everything and **runs** the corefx tests (4+ min).
-4. *[Optional]* `clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all).
-    * Useful when you get your local clone into weird state.
 
 ### NuGet Cache Customization
 
