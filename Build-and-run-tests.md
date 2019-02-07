@@ -18,7 +18,7 @@ This page describes the process for compiling the repository and running tests.
 
 # Build and Run tests
 
-After each major update of sources, you need to **build from root**, otherwise you may encounter weird build errors.
+After each major update of sources, you need to **build from root**, otherwise you may encounter weird build errors. On rare occasion, clean is needed.
 Build from root has to happen from command line (we do not have all-repo solution for Visual Studio).
 
 When you iterate on code changes, you can rebuild just sub-projects, using incremental build, in both command line and Visual Studio.
@@ -51,19 +51,17 @@ To avoid downloading GBs again, just move the directory to its new place when yo
 
 ## Incremental Build or Run tests
 
-To rebuild a particular library, run `build .` from its 'src' subdirectory. To run tests, run `build .` from its 'tests' subdirectory. Example:
+To rebuild a particular library, run `msbuild` from its 'src' subdirectory. To run tests once, run `msbuild` from its 'tests' subdirectory. On Windows msbuild should be in PATH when running from Developer command prompt. On Unix, there is wrapper script in {build_root}/eng/common/msbuild.sh 
+
+Example:
 
 ```
 cd src\System.Console\src
-..\..\..\build .
+msbuild
 
 cd src\System.Console\tests
-..\..\..\build .
+msbuild /t:rebuildandtest  
 ```
-
-WARNING: The `.` (dot) is critical to invoke incremental build. Otherwise you will build much more.
-
-Alternatively you can build from root directory as: `build src\System.Console\src`
 
 
 ## Build, Run and Debug tests using Visual Studio
