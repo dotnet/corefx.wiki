@@ -6,7 +6,7 @@ This page describes the process for compiling the repository and running tests.
 
 1. `build` - Builds the product, not tests.
     * **Note:** You need to **build from root** after each major update of sources.
-2. `build -buildtests` -- Unix: `build --buildtests` builds test projects. 
+2. `build -buildtests` builds test projects. 
 3. `build -test` - **runs** tests, test projects need to be built beforehand.
 4. `build & build -buildtests -test` - **builds** all source and test projects, then **runs** tests.
 
