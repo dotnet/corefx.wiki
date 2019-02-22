@@ -6,12 +6,14 @@ This page describes the process for compiling the repository and running tests.
 
 1. `build` - Builds the product, not tests.
     * **Note:** You need to **build from root** after each major update of sources.
-2. `build -test` - Builds everything and **runs** tests.
-3. `build .` - Builds incrementally current directory (or runs tests if it is 'tests' subdirectory).
+2. `build -buildtests` -- Unix: `build --buildtests` builds test projects. 
+3. `build -test` - **runs** tests, test projects need to be built beforehand.
+4. `build & build -buildtests -test` - **builds** all source and test projects, then **runs** tests.
+
 
 #### Tips & tricks
 
-* `clean` - Cleans up the binary output and optionally the working directory (-all). Useful if you get into messy state.
+* `build -clean` - Cleans up the binary output and optionally the working directory (-all). Useful if you get into messy state.
 * Move [NuGet cache](https://github.com/dotnet/corefx/wiki/Build-and-run-tests#nuget-cache-customization) location out of C drive.
 * `build -restore` - Pulls down all external dependencies (so you can do the rest offline).
 
@@ -29,8 +31,8 @@ When you iterate on code changes, you can rebuild just sub-projects, using incre
 From a (non-admin) **Command Prompt window** (You SHOULD find this in your Start Menu under Visual Studio 2015/2017 after they are installed, instead of a Command window from `Run` or `Windows appendage`), and then run:
 
 1. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx (3+ min). Does not build tests.
-2. `build -test` - Builds everything and **runs** the corefx tests (4+ min).
-3. *[Optional]* `clean` script (.cmd/.sh) - Cleans up the binary output and optionally the working directory (-all).
+2. `build & build -buildtests -test` - Builds everything and **runs** the corefx tests (4+ min).
+3. *[Optional]* `build -clean` - Cleans up the binary output and optionally the working directory (-all).
     * Useful when you get your local clone into weird state.
 4. *[Optional]* `build -restore` - Pulls down external dependencies needed to build (i.e. build tools, xunit, coreclr, etc).
     * Useful to prep for offline work. It will run automatically also during `build`, if you don't run it explicitly.
@@ -57,10 +59,10 @@ Example:
 
 ```
 cd src\System.Console\src
-msbuild
+dotnet msbuild
 
 cd src\System.Console\tests
-msbuild /t:rebuildandtest  
+dotnet msbuild /t:rebuildandtest  
 ```
 
 
@@ -96,7 +98,7 @@ public void MyTest()
 To quickly run or debug a single test from the command line, pass the XunitMethodName option to msbuild, specifying the full method name (including namespace).
 For example:
 ```
-msbuild /t:rebuildandtest /p:XunitMethodName=System.MemoryTests.ReadOnlyMemoryTests.ToStringChar_Empty
+dotnet msbuild /t:rebuildandtest /p:XunitMethodName=System.MemoryTests.ReadOnlyMemoryTests.ToStringChar_Empty
 ```
 It is not necessary to use `/t:rebuildandtest` to force tests to re-run. If you want to skip the build and simply run tests again, use `/t:test /p:ForceRunTests=true`.
 
@@ -120,10 +122,10 @@ To run outerloop tests in CI you need to mention dotnet-bot and tell him which t
 
 ## Advanced Build options
 
-- `-framework=netcoreapp|netfx|uap` - Target specific Framework. Default is `netcoreapp`.
+- `-framework netcoreapp|netfx|uap` - Target specific Framework. Default is `netcoreapp`.
     * `netcoreapp` - .NET Core
     * `netfx` - "full" .NET Framework (Windows-only)
     * `uap` - UWP (Universal Windows Platform) (Windows-only)
-- `-os=Windows_NT|Linux|OSX` - Target specific OS (`Windows_NT`=any Windows OS, `OSX`=macOS). Default is current OS.
-- `-debug` or `-release` - Debug vs. Release build. Default is `-debug`.
-- `-buildArch=x64|x86|arm|arm64` - Target specific processor architecture. Default is `x64`.
+- `-os Windows_NT|Linux|OSX` - Target specific OS (`Windows_NT`=any Windows OS, `OSX`=macOS). Default is current OS.
+- `-c debug` or `-c release` - Debug vs. Release build. Default is `-c debug`.
+- `-arch x64|x86|arm|arm64` - Target specific processor architecture. Default is `x64`.
