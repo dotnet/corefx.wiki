@@ -127,5 +127,5 @@ To run outerloop tests in CI you need to mention dotnet-bot and tell him which t
     * `netfx` - "full" .NET Framework (Windows-only)
     * `uap` - UWP (Universal Windows Platform) (Windows-only)
 - `-os Windows_NT|Linux|OSX` - Target specific OS (`Windows_NT`=any Windows OS, `OSX`=macOS). Default is current OS.
-- `-c debug` or `-c release` - Debug vs. Release build. Default is `-c debug`.
+- `-c Debug` or `-c Release` - Debug vs. Release build. Default is `-c debug`.
 - `-arch x64|x86|arm|arm64` - Target specific processor architecture. Default is `x64`.
