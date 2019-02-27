@@ -35,5 +35,5 @@
 
 ### .NET Framework
 
-* [.NET Framework 4.8 Early Access build](https://blogs.msdn.microsoft.com/dotnet/2018/09/17/announcing-net-framework-4-8-early-access-build-3646/) (older Early Access builds from [June](https://blogs.msdn.microsoft.com/dotnet/2018/06/06/announcing-net-framework-4-8-early-access-build-3621/) and [July](https://blogs.msdn.microsoft.com/dotnet/2018/07/18/announcing-net-framework-4-8-early-access-build-3632/))
+* [.NET Framework 4.8 Early Access Build 3745](https://devblogs.microsoft.com/dotnet/announcing-net-framework-4-8-early-access-build-3745/) ([GitHub repo](https://github.com/Microsoft/dotnet-framework-early-access))
 * [.NET Framework 4.7.2](https://blogs.msdn.microsoft.com/dotnet/2018/04/30/announcing-the-net-framework-4-7-2/)
