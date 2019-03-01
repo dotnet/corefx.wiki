@@ -28,7 +28,7 @@ When you iterate on code changes, you can rebuild just sub-projects, using incre
 
 ## Build from root
 
-From a (non-admin) **Command Prompt window** (You SHOULD find this in your Start Menu under Visual Studio 2015/2017 after they are installed, instead of a Command window from `Run` or `Windows appendage`), and then run:
+From a (non-admin) **Command Prompt window** (You SHOULD find this in your Start Menu under Visual Studio 2015/2017 after they are installed, instead of a Command window from `Run` or `Windows appendage`, also make sure you have PowerShell v3 or later installed), and then run:
 
 1. `build` script (.cmd/.sh) - Builds the shipping libraries in corefx (3+ min). Does not build tests.
 2. `build & build -buildtests -test` - Builds everything and **runs** the corefx tests (4+ min).
