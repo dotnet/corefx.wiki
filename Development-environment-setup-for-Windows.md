@@ -3,6 +3,7 @@ This page describes the necessary steps for setting up your development environm
 ## Required Software
 
 1. **Visual Studio** must be installed. Supported versions:
+    * [Visual Studio 2019 RC](https://www.visualstudio.com/downloads/) (Community, Professional, Enterprise).  The Community version is completely free.
     * [Visual Studio 2017](https://www.visualstudio.com/downloads/) (Community, Professional, Enterprise).  The Community version is completely free.
     * [Visual Studio 2015](https://www.visualstudio.com/vs/older-downloads/) (Community, Professional, Enterprise).  The Community version is completely free.
 2. **[CMake](https://cmake.org/)** must be installed from [the CMake download page](https://cmake.org/download/#latest) and added to your path.
@@ -10,6 +11,10 @@ This page describes the necessary steps for setting up your development environm
      > CMake error : Could not create named generator Visual Studio 15 2017 Win64
  
    In that case uninstall cmake and then install the latest version.
+
+### Visual Studio 2019 RC
+
+Note: You must be using at least [CMake 3.14.0-rc3](https://cmake.org/download/) in order to use VS 2019.
 
 ### Visual Studio 2017
 
