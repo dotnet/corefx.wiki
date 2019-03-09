@@ -22,7 +22,7 @@ This page describes the necessary steps for setting up your development environm
 
 #### Ubuntu
 
-* **Ubuntu 18.04**: `apt-get install git clang-3.9 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu57 libunwind8 curl`
+* **Ubuntu 18.04**: `apt-get install git clang-3.9 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu60 libunwind8 curl`
 * **Ubuntu 17.04**: `apt-get install git clang-3.5 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu57 libunwind8 curl`
 * **Ubuntu 16.10**: `apt-get install git clang-3.5 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu57 libunwind8 curl`
 * **Ubuntu 16.04**: `apt-get install git clang-3.5 cmake make libc6-dev libssl-dev libkrb5-dev libcurl4-openssl-dev zlib1g-dev libicu55 libunwind8 curl`
