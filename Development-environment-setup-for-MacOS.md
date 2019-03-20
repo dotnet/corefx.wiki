@@ -18,8 +18,6 @@ After installing *brew*, install *OpenSSL* and *pkg-config* by executing the fol
 brew install pkg-config
 brew install openssl
 
-mkdir -p /usr/local/lib/pkgconfig
-
 ln -s /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/lib/
 ln -s /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/lib/
 
