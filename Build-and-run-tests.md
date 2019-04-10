@@ -77,11 +77,16 @@ dotnet msbuild /t:rebuildandtest
 
 ### Run and Debug single test in Visual Studio
 
-To quickly run or debug a single test from within Visual Studio, you can use *trait filtering*:
+While you can see and navigate to tests, you cannot currently run them from the Visual Studio Test Explorer. To run or debug a single test from within Visual Studio, you need to temporarily add command line filter options and run/debug the project as described above. These options should be added at the end of the `Application arguments:` in the test project properties `Debug` tab.
 
-1. Add a `TraitAttribute` on your test, e.g. `[Trait("MyTrait", "MyTraitValue")]`.
-2. Go to test project `Properties` | `Debug` tab | `Command line arguments` - append `-trait MyTrait=MyTraitValue`.
-3. Don't forget to remove the trait from the test and from the command line once you're done.
+The existing arguments will look something like this: `$(RunArguments) -wait -parallel none`. Here are two methods to run specific tests:
+
+1. Specify the test method name.
+2. Add traits to the test and specify the trait name.
+
+The test method filter is specified using `-method FullNameToMethod`. For example: `-method *.ObjectTests.ReadSimpleClass` or `-method System.Text.Json.Tests.ObjectTests.ReadSimpleClass`.
+
+Trait attributes are specified using `-trait MyTrait=MyTraitValue`. Tests need the trait attribute applied, e.g. `[Trait("MyTrait", "MyTraitValue")]`.
 
 Example:
 ```c#
@@ -92,6 +97,8 @@ public void MyTest()
    // ...
 }
 ```
+
+These changes need to be undone before making commits and PRs.
 
 ### Run and Debug single test in Command Line
 
