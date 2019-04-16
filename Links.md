@@ -37,3 +37,7 @@
 
 * [.NET Framework 4.8 Early Access Build 3745](https://devblogs.microsoft.com/dotnet/announcing-net-framework-4-8-early-access-build-3745/) ([GitHub repo](https://github.com/Microsoft/dotnet-framework-early-access))
 * [.NET Framework 4.7.2](https://blogs.msdn.microsoft.com/dotnet/2018/04/30/announcing-the-net-framework-4-7-2/)
+
+### Build 2019
+
+* [C# intro - Try .NET](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/intro-to-csharp/)
