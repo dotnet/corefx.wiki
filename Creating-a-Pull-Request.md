@@ -63,7 +63,7 @@ A: All of these documents are in GitHub. Simply follow the steps above and do a 
 
 A: To be able to run a check again without having to do coding changes, the simplest and easiest way is to add a comment to your pull request.
 
-The boilerplate for such a message is: `@dotnet-bot test CHECK-NAME`
-So, for example, if you want to run the Windows x86 Release Build-check again, simply comment: `@dotnet-bot test Windows x86 Release Build`.
+The boilerplate for such a message is: `/azp run CHECK-PIPELINE`
+So, for example, if you want to run the corefx-ci pipeline again, simply comment: `/azp run corefx-ci`.
 
-The check will now run again.
+The entire pipeline will now run again.
