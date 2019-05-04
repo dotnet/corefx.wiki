@@ -1,15 +1,16 @@
-## MSIgnite 2018 conference links
+## MSBuild 2019 conference links
 
 ### .NET plans
 
 * [.NET Core 3 and Support for Windows Desktop Apps](https://blogs.msdn.microsoft.com/dotnet/2018/05/07/net-core-3-and-support-for-windows-desktop-applications/) - WPF, WinForms, etc.
-* [.NET Core 2.2 previews](https://github.com/dotnet/core/tree/master/release-notes/2.2) - [ASP.NET Core 2.2](https://blogs.msdn.microsoft.com/webdev/2018/09/12/asp-net-core-2-2-0-preview2-now-available/)
+* [.NET Core 3.0 previews](https://github.com/dotnet/core/tree/master/release-notes/3.0)
+    * GA (General Availability) will be at TBD (announced at //Build on 5/6)
 
-### .NET Core 2.1
+### .NET Core 2.1/2.2
 
 * 2.1 releases: https://github.com/dotnet/core/tree/master/release-notes/2.1
-    * [2.1.3+](https://github.com/dotnet/core/blob/master/release-notes/2.1/2.1.3/2.1.3.md#213-declared-lts) is [LTS](https://github.com/dotnet/core/blob/e2f22a7106860c0e5dc98bb36dc648a779944ad5/microsoft-support.md#long-term-support-lts-releases)
-    * .NET Core 2.0 is [end of life on 2018/10/1](https://blogs.msdn.microsoft.com/dotnet/2018/06/20/net-core-2-0-will-reach-end-of-life-on-september-1-2018/)
+    * [2.1.3+](https://github.com/dotnet/core/blob/master/release-notes/2.1/2.1.3/2.1.3.md#213-declared-lts) is [LTS](https://github.com/dotnet/core/blob/e2f22a7106860c0e5dc98bb36dc648a779944ad5/microsoft-support.md#long-term-support-lts-releases) (since 2018/8)
+     * 2.2 releases: https://github.com/dotnet/core/tree/master/release-notes/2.2
 * APIs:
     * [2.1 Windows Compatibility Pack](https://blogs.msdn.microsoft.com/dotnet/2017/11/16/announcing-the-windows-compatibility-pack-for-net-core/)
     * [2.0 APIs](https://github.com/dotnet/standard/blob/master/docs/faq.md#if-there-is-no-breaking-change-why-call-it-net-standard-20)
@@ -27,6 +28,7 @@
 
 ### .NET
 
+* Learn: [C# intro - Try .NET](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/intro-to-csharp/)
 * [.NET Standard Overview](https://weblog.west-wind.com/images/2016/ASP.NET%20Core%20Overview/NetPlatformOverviewTomorrow.png)
     * [.NET platforms today](https://weblog.west-wind.com/images/2016/ASP.NET%20Core%20Overview/AspNetCoreToday.png)
 * [Search: .NET Core](https://www.bing.com/search?q=.NET+Core)
@@ -35,9 +37,4 @@
 
 ### .NET Framework
 
-* [.NET Framework 4.8 Early Access Build 3745](https://devblogs.microsoft.com/dotnet/announcing-net-framework-4-8-early-access-build-3745/) ([GitHub repo](https://github.com/Microsoft/dotnet-framework-early-access))
-* [.NET Framework 4.7.2](https://blogs.msdn.microsoft.com/dotnet/2018/04/30/announcing-the-net-framework-4-7-2/)
-
-### Build 2019
-
-* [C# intro - Try .NET](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/intro-to-csharp/)
+* [.NET Framework 4.8](https://devblogs.microsoft.com/dotnet/announcing-the-net-framework-4-8/) on 2019/4/18 - [GitHub repo](https://github.com/microsoft/dotnet)
