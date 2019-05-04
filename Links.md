@@ -33,7 +33,7 @@
     * [.NET platforms today](https://weblog.west-wind.com/images/2016/ASP.NET%20Core%20Overview/AspNetCoreToday.png)
 * [Search: .NET Core](https://www.bing.com/search?q=.NET+Core)
 * [Value of .NET Core](https://www.microsoft.com/net/core/platform)
-    * [TechEmpower benchmark](https://www.techempower.com/benchmarks/#section=data-r16&hw=ph&test=plaintext) (.NET Core 2.0 results, not 2.1)
+    * [TechEmpower benchmark](https://www.techempower.com/benchmarks/#section=data-r17&hw=ph&test=plaintext) (.NET Core 2.1 results, not 3.0)
 
 ### .NET Framework
 
