@@ -1,6 +1,6 @@
 ## MSBuild 2019 conference links
 
-### .NET COre 3.0
+### .NET Core 3.0
 
 * [.NET Core 3.0 previews](https://github.com/dotnet/core/tree/master/release-notes/3.0)
     * [.NET Core 3.0 Preview 5](https://devblogs.microsoft.com/dotnet/announcing-net-core-3-0-preview-5/) (on Mon 5/5)
