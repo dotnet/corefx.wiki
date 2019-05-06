@@ -1,12 +1,17 @@
 ## MSBuild 2019 conference links
 
-### .NET plans
+### .NET COre 3.0
 
-* [.NET 5](https://devblogs.microsoft.com/dotnet/introducing-net-5/)
-* [.NET Core 3 and Support for Windows Desktop Apps](https://blogs.msdn.microsoft.com/dotnet/2018/05/07/net-core-3-and-support-for-windows-desktop-applications/) - WPF, WinForms, etc.
 * [.NET Core 3.0 previews](https://github.com/dotnet/core/tree/master/release-notes/3.0)
     * [.NET Core 3.0 Preview 5](https://devblogs.microsoft.com/dotnet/announcing-net-core-3-0-preview-5/) (on Mon 5/5)
-    * GA (General Availability) will be at TBD (announced at //Build on 5/6)
+    * RC (Release Candidate) - July 2019 (see [.NET 5 announcement blog](https://devblogs.microsoft.com/dotnet/introducing-net-5/))
+    * GA (General Availability) - September 2019 (see [.NET 5 announcement blog](https://devblogs.microsoft.com/dotnet/introducing-net-5/))
+* [.NET Core 3 and Support for Windows Desktop Apps](https://blogs.msdn.microsoft.com/dotnet/2018/05/07/net-core-3-and-support-for-windows-desktop-applications/) - WPF, WinForms, etc.
+
+### .NET plans
+
+* .NET Core 3.1 - LTS - November 2019 (see [.NET 5 announcement blog](https://devblogs.microsoft.com/dotnet/introducing-net-5/))
+* [.NET 5](https://devblogs.microsoft.com/dotnet/introducing-net-5/) - November 2020 GA
 
 ### .NET Core 2.1/2.2
 
