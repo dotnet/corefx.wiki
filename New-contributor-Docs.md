@@ -56,11 +56,11 @@ Advanced:
   * How/when to run with GCStress (set environment variable [COMPlus_GCStress](https://github.com/dotnet/coreclr/blob/master/src/vm/eeconfig.h#L654)=3 on **retail build**)
   * How to change .NET Core docs
     * Tutorials, samples - https://github.com/dotnet/docs
-    * API reference - same (should light up in ~April)
+    * API reference - https://github.com/dotnet/dotnet-api-docs
     * MS Only: .NET Core website - https://github.com/dotnet/dotnet-core-website
   * SharpLab: https://sharplab.io/
   * How to port .NET Framework app to .NET Core:
-    * https://docs.microsoft.com/en-us/dotnet/articles/core/porting/
+    * https://docs.microsoft.com/dotnet/core/porting/
     * http://developerblog.redhat.com/2016/12/08/observations-porting-from-net-framework-to-net-core/
   * Developing .NET Core apps: https://blogs.msdn.microsoft.com/mvpawardprogram/2016/07/19/key-steps-in-developing-net-core-applications/
   * Using reference source from here is OK: https://github.com/Microsoft/referencesource (same license)
