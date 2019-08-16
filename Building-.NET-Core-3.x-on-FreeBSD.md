@@ -3,21 +3,31 @@ This sort of depends on instructions posted here: https://github.com/dotnet/core
 
 Previous instructions used bootstrap script to create SDK runnable on FreeBSD. 
 Instructions posted bellow assume that runnable SDK for FreeBSD is available and the steps use https://github.com/dotnet/source-build/ to produce SDK from current sources. 
+Also at time of writing 3.0 release is closing and master is going to change. 
+To limit friction, this will focus on building release/3.0 branch and new instruction for master/5.0 will be posted when necessary. (master may keep working with existing instructions) 
 
-Instructions were tested on plain FreeBSD 11.2 Azure image
+Instructions were tested on plain FreeBSD 11.3 Azure image
 
 ## Prerequisites
 This needs to be done once on fresh system.
 
-```sudo pkg install cmake git icu libunwind bash python2 krb5 lttng-ust llvm60```
+```sudo pkg install cmake git icu libunwind bash python2 krb5 lttng-ust llvm60 git```
 
-some scripts still assume /bin/bash exists. To workaround it for now do:
+
+some scripts may still assume /bin/bash exists. To workaround it for now do of needed:
 ```
 sudo ln -s /usr/local/bin/bash /bin/bash
+```
+
+This is certainly undesirable and it should be avoided if possible.
 
 # get bootstrap cli
-curl  https://jfree.blob.core.windows.net/freebsd/dotnet.tar -O /tmp/dotnet.tar
 ```
+mkdir ~/dotnet
+cd ~/dotnet
+curl https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-sdk-latest-freebsd-x64.tar.gz | tar xfz - 
+```
+As of summer 2019 this is no longer good enough to build all repos. If that is your case jump to section [Updating CLI](#updating--bootstrap-cli)
 
 
 ## Getting sources
@@ -84,7 +94,7 @@ If build breaks look for pending PRs with FreeBSD tag or label and pull pending 
 ## Building
 
 ```
-# allow to load assemblies built for Linux
+# allow to load assemblies built for Linux (if Needed) 
 export COMPlus_ZapDisable=1
 export COMPlus_ReadyToRun=0
 # FreeBSD has all CA certificates in single file. Without this, restore fails. 
@@ -126,3 +136,107 @@ You can pass
 ## Running CoreFX tests
 
 Follow steps above to build at least corefx and it's dependencies. 
+
+TBD
+
+## Updating  bootstrap CLI.
+
+As build changes, previous versions of CLI may not be good enough any more. Changes in runtime or build dependency on 3.0 JSON are some example of braking changes. Following steps outline steps to update published CLI to what build needs. It will require other system where builds is supported. As close similarity and availability Linux will be used in examples bellow but Windows or MacOS should also yield same result. 
+
+Often build would ask for slightly different version without actually  have real dependency on it (that is part of rolling updates across repos).
+One can cheat in this case and simply:
+```
+ln -s ~/dotnet/sdk/old_version ~/dotnet/sdk/new_version
+```
+
+ 
+
+### Finding versions and commit hashes
+First we need to find what version are are trying to recreate. That is 'sdk' section in global.json in each repo. As of preview9ih time, this is set to 3.0.100-preview6-012264 and such version will be used in examples. One advantage of using release branches is that it is in coherent state e.g. all repos should need exactly same version. 
+
+Let's get SDK for supported OS. Sync code base to same version you are trying to build on FreeBSD. 
+```
+./eng/common/build.sh --restore
+Downloading 'https://dot.net/v1/dotnet-install.sh'
+dotnet-install: Downloading link: https://dotnetcli.azureedge.net/dotnet/Sdk/3.0.100-preview6-012264/dotnet-sdk-3.0.100-preview6-012264-linux-x64.tar.gz
+```
+
+When done, there should be build SDK installed in .dotnet directory. (Unless global .net cli is present and already has expected SDK version)
+
+Commit hash for SDK it self is:
+```
+$ cat .dotnet/sdk/3.0.100-preview6-012264/.version
+be3f0c1a03f80492d45396c9f5b855b10a8a0b79
+3.0.100-preview6-012264
+linux-x64
+```
+Commit hash for Runtime (core-setup):
+```
+$ cat .dotnet/shared/Microsoft.NETCore.App/3.0.0-preview6-27804-01/.version
+fdf81c6faf7c7e0463d191a3a1d36c25c201e5cb
+3.0.0-preview6-27804-01
+```
+Commit hash for CoreCLR:
+```
+$ strings .dotnet/shared/Microsoft.NETCore.App/3.0.0-preview6-27804-01/libcoreclr.so | grep @Commit:
+@(#)Version 4.700.19.30373 @Commit: 7ec87b0097fdd4400a8632a2eae56612914579ef
+```
+Commit hash for Core-FX:
+```
+strings .dotnet/shared/Microsoft.NETCore.App/3.0.0-preview6-27804-01/System.Native.so | grep @Commit:
+@(#)Version 4.700.19.30308 @Commit: d47cae744ddfb625db8e391cecb261e4c3d7bb1c
+```
+
+### Rebuild SDK
+If we need only changes to SDK (like to pick up new Roslyn or MSBuild, life is easy.
+
+get sources:
+```
+git clone https://github.com/dotnet/core-sdk
+cd core-sdk
+git checkout be3f0c1a03f80492d45396c9f5b855b10a8a0b79
+```
+
+Set variables and assemble SKD without crossgen. Last variable may or may not be needed depending if we want something like `preview6` in version or not. 
+```
+$ export DISABLE_CROSSGEN=true
+$ export CLIBUILD_SKIP_TESTS=true
+$ export DropSuffix=true
+$ ./build.sh --configuration Release
+```
+
+Outcome should be in `artifacts/bin/redist/Release/dotnet/sdk/3.0.100-preview6-012264/`
+
+```
+rsync -av artifacts/bin/redist/Release/dotnet/sdk/3.0.100-preview6-012264 bsd:~/dotnet/sdk
+```
+
+If we also need new runtime, we will need to rebuild CoreCLR and CoreFX as minimum.
+Note that the the repose are deeply intertwine and needs to be built together.
+Release branch should have compatible repro as well as following hashes should work.
+
+### Building CoreCLR
+```
+git clone https://github.com/dotnet/coreclr
+cd coreclr
+git checkout 7ec87b0097fdd4400a8632a2eae56612914579ef
+```
+
+and build 
+```
+mkdir -p .dotnet
+#  (cd .dotnet/| curl https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-sdk-latest-freebsd-x64.tar.gz | tar xfz - )
+ln -s .dotnet/sdk/3.0.100-preview-010021 .dotnet/sdk/XXXXXX (from global.json)
+./build.sh -clang6.0 -skiptests -Release /p:SourceRevisionId=7ec87b0097fdd4400a8632a2eae56612914579ef
+```
+
+There may be some LibGit2Sharp errors but the build should finish and produce artifacts in `bin/Product/FreeBSD.x64.Release`
+
+If the build fail you can:
+- try to sync to head or newer version
+- use older compiler (needs cleaning). Usually it is less picky about errors
+- LibGit2Sharp - TBD
+
+
+
+
