@@ -29,7 +29,7 @@ curl https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-sdk-latest
 export DotNetCoreSdkDir=~/dotnet
 ```
 As of summer 2019 this is no longer good enough to build all repos. If that is your case jump to section [Updating CLI](#updating--bootstrap-cli)
-
+Binary snapshot can be obtained from https://github.com/wfurt/blob as dotnet-sdk-freebsd-x64-latest.tgz
 
 ## Getting sources
 master of source-build pulls in source code of specific snapshot instead of tip of master branches. 
@@ -57,7 +57,7 @@ mkdir -p src/corefx/.dotnet
 (cd src/corefx/.dotnet; tar xf /tmp/dotnet.tar)
 ```
 now edit src/corefx/global.json and set tool:dotnet to"3.0.100-preview1-009019"
-That should make Arcade happy and it should skip attempt to download and install SDK from Internel.
+That should make Arcade happy and it should skip attempt to download and install SDK from Internet.
 
 
 and apply following patch (to get https://github.com/dotnet/source-build/pull/631)
@@ -262,6 +262,10 @@ git checkout d47cae744ddfb625db8e391cecb261e4c3d7bb1c
 As this has very little platform dependency it is unlikely this needs to be touched. 
 If we want to do this to pick up fix or for consistency than ... TBD
 
+```
+src/corehost/build.sh  --configuration Release  --arch x64 --hostver "3.0.0" --apphostver "3.0.0" --fxrver "3.0.0" --policyver "3.0.0" --commithash `git rev-parse HEAD` -portable
+
+```
 
 #### Constructing updated runtime
 We will use existing CLI as baseline:
