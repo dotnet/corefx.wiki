@@ -26,6 +26,7 @@ This is certainly undesirable and it should be avoided if possible.
 mkdir ~/dotnet
 cd ~/dotnet
 curl https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-sdk-latest-freebsd-x64.tar.gz | tar xfz - 
+export DotNetCoreSdkDir=~/dotnet
 ```
 As of summer 2019 this is no longer good enough to build all repos. If that is your case jump to section [Updating CLI](#updating--bootstrap-cli)
 
@@ -187,7 +188,7 @@ strings .dotnet/shared/Microsoft.NETCore.App/3.0.0-preview6-27804-01/System.Nati
 @(#)Version 4.700.19.30308 @Commit: d47cae744ddfb625db8e391cecb261e4c3d7bb1c
 ```
 
-### Rebuild SDK
+### Rebuild SDK (Roslyn, msbuild, etc)
 If we need only changes to SDK (like to pick up new Roslyn or MSBuild, life is easy.
 
 get sources:
@@ -197,25 +198,26 @@ cd core-sdk
 git checkout be3f0c1a03f80492d45396c9f5b855b10a8a0b79
 ```
 
-Set variables and assemble SKD without crossgen. Last variable may or may not be needed depending if we want something like `preview6` in version or not. 
+Set variables and assemble SKD without crossgen. (set DropSuffix=true to strip  `preview6` from version). 
 ```
-$ export DISABLE_CROSSGEN=true
-$ export CLIBUILD_SKIP_TESTS=true
-$ export DropSuffix=true
-$ ./build.sh --configuration Release
+export DISABLE_CROSSGEN=true
+export CLIBUILD_SKIP_TESTS=true
+export DropSuffix=false
+./build.sh --configuration Release
 ```
-
+(
 Outcome should be in `artifacts/bin/redist/Release/dotnet/sdk/3.0.100-preview6-012264/`
 
 ```
 rsync -av artifacts/bin/redist/Release/dotnet/sdk/3.0.100-preview6-012264 bsd:~/dotnet/sdk
 ```
 
+### Rebuilding Runtime
 If we also need new runtime, we will need to rebuild CoreCLR and CoreFX as minimum.
 Note that the the repose are deeply intertwine and needs to be built together.
 Release branch should have compatible repro as well as following hashes should work.
 
-### Building CoreCLR
+#### Building CoreCLR
 ```
 git clone https://github.com/dotnet/coreclr
 cd coreclr
@@ -225,9 +227,10 @@ git checkout 7ec87b0097fdd4400a8632a2eae56612914579ef
 and build 
 ```
 mkdir -p .dotnet
-#  (cd .dotnet/| curl https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-sdk-latest-freebsd-x64.tar.gz | tar xfz - )
-ln -s .dotnet/sdk/3.0.100-preview-010021 .dotnet/sdk/XXXXXX (from global.json)
-./build.sh -clang6.0 -skiptests -Release /p:SourceRevisionId=7ec87b0097fdd4400a8632a2eae56612914579ef
+curl https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-sdk-latest-freebsd-x64.tar.gz | tar xfz - -C .dotnet
+ln -s 3.0.100-preview-010021 .dotnet/sdk/3.0.100-preview6-012264  # (from global.json)
+ln -s 3.0.0-preview-27218-01 .dotnet/shared/Microsoft.NETCore.App/3.0.0-preview6-27804-01
+./build.sh -clang6.0 -skiptests -skipmanagedtools -Release /p:SourceRevisionId=7ec87b0097fdd4400a8632a2eae56612914579ef
 ```
 
 There may be some LibGit2Sharp errors but the build should finish and produce artifacts in `bin/Product/FreeBSD.x64.Release`
@@ -237,6 +240,47 @@ If the build fail you can:
 - use older compiler (needs cleaning). Usually it is less picky about errors
 - LibGit2Sharp - TBD
 
+#### Building CoreFX
+This has two parts. We need to build managed bits on supported OS. For example on Linux:
+
+```
+git clone https://github.com/dotnet/corefx
+cd corefx
+git checkout d47cae744ddfb625db8e391cecb261e4c3d7bb1c
+./build.sh -c Release /p:osgroup=FreeBSD
+```
+
+on FreeBSD we need to build native bits:
+```
+git clone https://github.com/dotnet/corefx
+cd corefx
+git checkout d47cae744ddfb625db8e391cecb261e4c3d7bb1c
+./src/Native/build-native.sh --clang6.0 -release
+```
+
+#### Building core-setup
+As this has very little platform dependency it is unlikely this needs to be touched. 
+If we want to do this to pick up fix or for consistency than ... TBD
 
 
+#### Constructing updated runtime
+We will use existing CLI as baseline:
+```
+cd ~/dotnet/shared/Microsoft.NETCore.App
+rsync -av 3.0.0-preview-27218-01/ 3.0.0-preview6-27804-01
+```
+get CoreFX and CoreCLR updated bits (corefx needs to come first as Wildcard brings Linux ):
+```
+rsync -av LINUXHOST/corefx/artifacts/bin/runtime/netcoreapp-FreeBSD-Release-x64/*dll 3.0.0-preview6-27804-01
+rsync -av corefx/artifacts/bin/native/FreeBSD-x64-Release/*so 3.0.0-preview6-27804-01
+rsync -av coreclr/bin/Product/FreeBSD.x64.Release/*  3.0.0-preview6-27804-01
+```
+
+if missing add following section to `Microsoft.NETCore.App.deps.json`
+```
+          "runtimes/freebsd-x64/lib/netcoreapp3.0/System.Runtime.CompilerServices.Unsafe.dll": {
+            "assemblyVersion": "4.0.5.0",
+            "fileVersion": "4.0.0.0"
+          },
+```
 
