@@ -95,12 +95,6 @@ If build breaks look for pending PRs with FreeBSD tag or label and pull pending 
 ## Building
 
 ```
-# allow to load assemblies built for Linux (if Needed) 
-export COMPlus_ZapDisable=1
-export COMPlus_ReadyToRun=0
-# FreeBSD has all CA certificates in single file. Without this, restore fails. 
-export  SSL_CERT_FILE=/usr/local/share/certs/ca-root-nss.crt
-
 # point to bootstrap cli
 export DotNetBootstrapCliTarPath=/tmp/dotnet.tar
 echo "3.0.100-preview1-009019" > DotnetCLIVersion.txt # version needs to match SDK version from DotNetBootstrapCliTarPath
@@ -110,10 +104,7 @@ echo "3.0.0-preview1-03316-04" > BuildToolsVersion.txt
 export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
-# To find lldb.h and build sos plugin.
-export LLDB_LIB=lldb
-export LLDB_INCLUDE_DIR=/usr/local/llvm60/include
-export LLVM_HOME=/usr/local/llvm60
+
 ./build.sh
 ```
 
