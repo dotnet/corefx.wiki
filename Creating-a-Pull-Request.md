@@ -2,8 +2,6 @@
 
 # Creating a Pull Request
 
-## Overview
-
 This page describes how to create a pull request to the [corefx](https://github.com/dotnet/corefx) project. The prerequisites for doing this 
 are:
 
@@ -34,9 +32,9 @@ Once you have successfully done those things feel free to proceed here!
 6. Commit to your local repository
 7. Push the changes remotely
 
-   This is a little different than other development you may have done. We are going to do a pull request across repositories. From the branch on my fork, to master on corefx.
-8. Open github
-9. See button to PR from your branch on your remote fork to master branch on corefx repository
+   This is a little different than other development you may have done. We are going to do a pull request across repositories. From the branch on my fork, to master on CoreFX.
+8. Open GitHub
+9. See button to PR from your branch on your remote fork to master branch on CoreFX repository
 10. Click button to create Pull Request
 11. Write up the details of your pull request and submit!
 
@@ -52,7 +50,7 @@ on the remote and run the tests again.
 
 **Q: I am getting a lot of feedback, is this bad?**
 
-A: Nope! Almost all of the tickets going into corefx have feedback for how they can be improved. The team appreciates your contributions and expects that people will need feedback. It's not a 
+A: Nope! Almost all of the tickets going into CoreFX have feedback for how they can be improved. The team appreciates your contributions and expects that people will need feedback. It's not a 
 negative reflection on you or your skills. It takes everyone time to learn new coding standards and how everything works, especially when also contributing to a repository for the first time.
 
 **Q: The steps in this document aren't working, how can I update them?**
