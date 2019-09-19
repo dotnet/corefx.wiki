@@ -44,4 +44,6 @@ The status of each feature indicates:
 | ----- | ------- |
 | [#31751](../issues/31751) | Huffman decoding |
 | [#31309](../issues/31309) | HPACK static table decoding |
-| [#35387](../issues/35387) | Smarter usage of WINDOW_UPDATE frames | medium/high |
+| [#41221](../issues/41221) | General HPACK decoder optimizations |
+| [#35387](../issues/35387) | Smarter usage of WINDOW_UPDATE frames |
+| n/a | Create benchmarks and profile |
