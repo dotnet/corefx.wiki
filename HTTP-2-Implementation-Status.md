@@ -1,20 +1,23 @@
-# HTTP/2 Status
-
-This page tracks our progress on implementing HTTP/2 support in `HttpClient`
+This page tracks our progress on implementing HTTP/2 support in `HttpClient`.
 
 ## RFC support
 
+The status of each feature indicates:
+- Pending: consensus has not yet been reached on if the feature should be implemented.
+- Unplanned: issue discussion has indicated use cases have not yet met the bar for support in `HttpClient`.
+- Planned: the feature is planned or actively being worked on.
+
 | Status | Issue | Area | Feature | Effort |
 | ------ | ----- | ---- | ------- | -----: |
-| undecided | [#41208](../issues/41208) | Headers | Dynamic receiving | low |
-| undecided | [#41209](../issues/41209) | Headers | Dynamic sending | medium/high |
-| undecided | [#31308](../issues/31308) | Headers | Huffman coding | medium |
-| undecided | [#31299](../issues/31299) | Streams | Flow control | medium |
-| undecided | [#38559](../issues/38559) | Streams | General-purpose bidirectional content | medium |
-| undecided | [#41212](../issues/41212) | Streams | Prioritization and dependencies | high |
-| undecided | [#34192](../issues/34192) | Streams | Server push | high |
-| undecided | [#41213](../issues/41213) | Proxy | CONNECT over HTTP2 | medium |
-| undecided | [#41215](../issues/41215) | Security | Frame padding | medium |
+| pending | [#41208](../issues/41208) | Headers | Dynamic receiving | low |
+| pending | [#41209](../issues/41209) | Headers | Dynamic sending | medium/high |
+| pending | [#31308](../issues/31308) | Headers | Huffman coding | medium |
+| pending | [#31299](../issues/31299) | Streams | Flow control | medium |
+| pending | [#38559](../issues/38559) | Streams | General-purpose bidirectional content | medium |
+| pending | [#41212](../issues/41212) | Streams | Prioritization and dependencies | high |
+| pending | [#34192](../issues/34192) | Streams | Server push | high |
+| pending | [#41213](../issues/41213) | Proxy | CONNECT over HTTP2 | medium |
+| pending | [#41215](../issues/41215) | Security | Frame padding | medium |
 
 ## General architecture
 
