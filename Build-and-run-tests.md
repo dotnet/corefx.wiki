@@ -53,7 +53,7 @@ To avoid downloading GBs again, just move the directory to its new place when yo
 
 ## Incremental Build or Run tests
 
-To rebuild a particular library, run `msbuild` from its 'src' subdirectory. To run tests once, run `msbuild` from its 'tests' subdirectory. On Windows msbuild should be in PATH when running from Developer command prompt. On Unix, there is wrapper script in {build_root}/eng/common/msbuild.sh 
+To rebuild a particular library, run `msbuild` from its 'src' subdirectory. To run tests once, run `msbuild` from its 'tests' subdirectory. On Windows msbuild should be in PATH when running from Developer command prompt.
 
 Example:
 
@@ -108,6 +108,8 @@ For example:
 dotnet msbuild /t:rebuildandtest /p:XunitMethodName=System.MemoryTests.ReadOnlyMemoryTests.ToStringChar_Empty
 ```
 It is not necessary to use `/t:rebuildandtest` to force tests to re-run. If you want to skip the build and simply run tests again, use `/t:test /p:ForceRunTests=true`.
+
+The `BuildAndTest`, `RebuildAndTest` and `Test` targets are only available in the test csproj files. Make sure to run this command either on the `test` subdirectory, or invoking it directly on the test csproj file.
 
 Or, you can eliminate the MSBuild wrapper and run the XUnit command directly. The console output shows you how, for example,
 ```
