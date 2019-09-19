@@ -26,7 +26,6 @@ The status of each feature indicates:
 | [#40514](../issues/40514) | MaxConnectionsPerServer | medium |
 | [#39049](../issues/39049) | Duplex cancellation behavior | medium/high |
 | [#38759](../issues/38759) | Post-header exception surface location | medium |
-| [#35387](../issues/35387) | Smarter usage of WINDOW_UPDATE frames | medium/high |
 
 ## Test coverage
 
@@ -45,3 +44,4 @@ The status of each feature indicates:
 | ----- | ------- |
 | [#31751](../issues/31751) | Huffman decoding |
 | [#31309](../issues/31309) | HPACK static table decoding |
+| [#35387](../issues/35387) | Smarter usage of WINDOW_UPDATE frames | medium/high |
