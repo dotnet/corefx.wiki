@@ -9,15 +9,15 @@ The status of each feature indicates:
 
 | Status | Issue | Area | Feature | Effort |
 | ------ | ----- | ---- | ------- | -----: |
-| pending | [#41208](../issues/41208) | Headers | Dynamic receiving | low |
-| pending | [#41209](../issues/41209) | Headers | Dynamic sending | medium/high |
-| pending | [#31308](../issues/31308) | Headers | Huffman coding | medium |
+| planned | [#41208](../issues/41208) | Headers | Dynamic receiving | low |
+| planned | [#41209](../issues/41209) | Headers | Dynamic sending | medium/high |
+| planned | [#31308](../issues/31308) | Headers | Huffman coding | medium |
 | pending | [#31299](../issues/31299) | Streams | Flow control | medium |
 | pending | [#38559](../issues/38559) | Streams | General-purpose bidirectional content | medium |
-| pending | [#41212](../issues/41212) | Streams | Prioritization and dependencies | high |
-| pending | [#34192](../issues/34192) | Streams | Server push | high |
-| pending | [#41213](../issues/41213) | Proxy | CONNECT over HTTP2 | medium |
-| pending | [#41215](../issues/41215) | Security | Frame padding | medium |
+| unplanned | [#41212](../issues/41212) | Streams | Prioritization and dependencies | high |
+| unplanned | [#34192](../issues/34192) | Streams | Server push | high |
+| unplanned | [#41213](../issues/41213) | Proxy | CONNECT over HTTP2 | medium |
+| unplanned | [#41215](../issues/41215) | Security | Frame padding | medium |
 
 ## General architecture
 
