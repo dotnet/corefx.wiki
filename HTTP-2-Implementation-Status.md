@@ -12,7 +12,7 @@ The status of each feature indicates:
 | planned | [#41208](../issues/41208) | Headers | Dynamic receiving | low |
 | planned | [#41209](../issues/41209) | Headers | Dynamic sending | medium/high |
 | planned | [#31308](../issues/31308) | Headers | Huffman coding | medium |
-| pending | [#31299](../issues/31299) | Streams | Flow control | medium |
+| pending | [#31299](../issues/31299) and [#35388](../issues/35388) | Streams | Flow control | medium |
 | pending | [#38559](../issues/38559) | Streams | General-purpose bidirectional content | medium |
 | unplanned | [#41212](../issues/41212) | Streams | Prioritization and dependencies | high |
 | unplanned | [#34192](../issues/34192) | Streams | Server push | high |
