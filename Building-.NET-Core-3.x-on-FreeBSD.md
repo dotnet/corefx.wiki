@@ -62,7 +62,7 @@ That should make Arcade happy and it should skip attempt to download and install
 
 
 and apply following patch (to get https://github.com/dotnet/source-build/pull/631)
-```
+```diff
 [toweinfu@toweinfu-fbsd /usr/home/toweinfu/source-build]$ git diff repos/
 diff --git a/repos/core-setup.proj b/repos/core-setup.proj
 index 768b6fb..c02f76f 100644
