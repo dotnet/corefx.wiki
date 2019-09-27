@@ -2,22 +2,19 @@ This page tracks our progress on implementing HTTP/2 support in `HttpClient`.
 
 ## RFC support
 
-The status of each feature indicates:
-- Pending: consensus has not yet been reached on if the feature should be implemented.
-- Unplanned: issue discussion has indicated use cases have not yet met the bar for support in `HttpClient`.
-- Planned: the feature is planned or actively being worked on.
-
 | Status | Issue | Area | Feature | Effort |
 | ------ | ----- | ---- | ------- | -----: |
 | planned | [#41208](../issues/41208) | Headers | Dynamic receiving | low |
 | planned | [#41209](../issues/41209) | Headers | Dynamic sending | medium/high |
 | planned | [#31308](../issues/31308) | Headers | Huffman coding | medium |
-| pending | [#31299](../issues/31299) and [#35388](../issues/35388) | Streams | Flow control | medium |
-| pending | [#38559](../issues/38559) | Streams | General-purpose bidirectional content | medium |
+| planned | [#31299](../issues/31299) and [#35388](../issues/35388) | Streams | Flow control | medium |
+| planned | [#38559](../issues/38559) | Streams | General-purpose bidirectional content | medium |
 | unplanned | [#41212](../issues/41212) | Streams | Prioritization and dependencies | high |
 | unplanned | [#34192](../issues/34192) | Streams | Server push | high |
 | unplanned | [#41213](../issues/41213) | Proxy | CONNECT over HTTP2 | medium |
 | unplanned | [#41215](../issues/41215) | Security | Frame padding | medium |
+
+For unplanned features, discussion has not yet indicated enough interest. We would encourage giving clear usage scenarios on the issues if these are important for you.
 
 ## General architecture
 
